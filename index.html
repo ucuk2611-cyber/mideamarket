@@ -88,6 +88,7 @@ header input{max-width:520px}
 <textarea id="cm" rows="2" placeholder="Комментарий (необязательно)"></textarea>
 <div class="acts">
 <button class="btn" id="pdf">Скачать PDF</button>
+<button class="btn g" id="xls">Скачать Excel</button>
 <a class="btn g" id="wa" target="_blank" rel="noopener">Отправить списком в WhatsApp</a>
 <button class="btn g" id="back">Вернуться в каталог</button>
 </div>
@@ -96,6 +97,7 @@ header input{max-width:520px}
 <div id="lb" hidden><img alt=""><div class="cap"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 let D={items:[],groups:[]},byId={};
 let WA='';
@@ -173,21 +175,32 @@ async function makePdf(){
   doc.setDrawColor(215);doc.line(L,y+h-.5,R,y+h-.5);y+=h});
  if(y+22>284){doc.addPage();y=14}
  doc.setFont('PF','bold');doc.setFontSize(13);doc.setTextColor(0);doc.text('Итого: '+pm(total()),R,y+7,{align:'right'});
- doc.setFont('PF','normal');doc.setFontSize(8.5);doc.setTextColor(100);doc.text('Предварительный расчёт по розничным ценам. Наличие и итоговую стоимость подтвердит менеджер.',L,y+14);
+ doc.setFont('PF','normal');doc.setFontSize(8.5);doc.setTextColor(100);doc.text('Предварительный расчёт по оптовым ценам (с НДС). Наличие и итоговую стоимость подтвердит менеджер.',L,y+14);
  return doc.output('blob')}
 
-$('#pdf').onclick=async()=>{const m=$('#msg'),b=$('#pdf');m.textContent='';
+function makeXlsx(){const X=window.XLSX,a=sel(),n=a.length+1;
+ const ws=X.utils.aoa_to_sheet([['Артикул','Наименование','Кол-во','Цена','Сумма']].concat(a.map(x=>[x.m,x.t,qty[x.id],x.p,x.p*qty[x.id]])));
+ X.utils.sheet_add_aoa(ws,[['','','','Итого',total()]],{origin:'A'+(n+2)});
+ X.utils.sheet_add_aoa(ws,[['Дата',new Date().toLocaleDateString('ru-RU')],['Клиент',$('#nm').value.trim()],['Телефон',$('#ph').value.trim()],['Комментарий',$('#cm').value.trim()]],{origin:'G1'});
+ ws['!cols']=[{wch:22},{wch:44},{wch:8},{wch:12},{wch:14},{wch:3},{wch:14},{wch:30}];
+ const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Заказ');
+ return new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+
+async function giveFile(blob,name,m){
+ const f=new File([blob],name,{type:blob.type});
+ if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){
+  try{await navigator.share({files:[f]});m.textContent='Готово. Выберите WhatsApp и отправьте файл нам.';return}catch(x){if(x.name==='AbortError')return}}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+ m.textContent='Файл сохранён на устройство. Отправьте его нам.'}
+const fname=ext=>'Заказ_Midea_'+($('#nm').value||'клиент').replace(/[^\wА-Яа-яЁё-]+/g,'_')+'.'+ext;
+function run(btn,label,job){return async()=>{const m=$('#msg');m.textContent='';
  if(!sel().length){m.textContent='Сначала выберите позиции в каталоге.';return}
- if(!window.jspdf){m.textContent='Модуль PDF не загрузился. Проверьте интернет и обновите страницу.';return}
- b.disabled=true;b.textContent='Готовлю PDF…';
- try{const blob=await Promise.race([makePdf(),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),45000))]);
-  const name='Заказ_Midea_'+($('#nm').value||'клиент').replace(/[^\wА-Яа-яЁё-]+/g,'_')+'.pdf',f=new File([blob],name,{type:'application/pdf'});
-  if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){
-   try{await navigator.share({files:[f]});m.textContent='Готово. Выберите WhatsApp и отправьте файл нам.';return}catch(x){if(x.name==='AbortError')return}}
-  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
-  m.textContent='PDF сохранён на устройство. Отправьте файл нам в WhatsApp.';
- }catch(x){console.error(x);m.textContent='Не удалось создать PDF ('+(x&&x.message||'ошибка')+'). Повторите или отправьте список через WhatsApp.'}
- finally{b.disabled=false;b.textContent='Скачать PDF'}};
+ btn.disabled=true;btn.textContent='Готовлю…';
+ try{await job(m)}catch(x){console.error(x);m.textContent='Не удалось создать файл ('+(x&&x.message||'ошибка')+'). Повторите или отправьте список через WhatsApp.'}
+ finally{btn.disabled=false;btn.textContent=label}}}
+$('#pdf').onclick=run($('#pdf'),'Скачать PDF',async m=>{if(!window.jspdf)throw new Error('нет модуля PDF');
+ const blob=await Promise.race([makePdf(),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),45000))]);await giveFile(blob,fname('pdf'),m)});
+$('#xls').onclick=run($('#xls'),'Скачать Excel',async m=>{if(!window.XLSX)throw new Error('нет модуля Excel');await giveFile(makeXlsx(),fname('xlsx'),m)});
 
 $('#lb').onclick=()=>{$('#lb').hidden=true};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').hidden=true});
