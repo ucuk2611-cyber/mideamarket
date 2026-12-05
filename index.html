@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Каталог Midea — встраиваемая техника</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f3f6;--sf:#fff;--ink:#12171d;--mut:#5a6572;--ln:#dde2e8;--ac:#0b57d0;--acs:#e6eefc;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1317;--sf:#181e25;--ink:#eef1f4;--mut:#99a4b0;--ln:#2a323b;--ac:#6ea0ff;--acs:#1b2a44;--on:#0b1220;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1317;--sf:#181e25;--ink:#eef1f4;--mut:#99a4b0;--ln:#2a323b;--ac:#6ea0ff;--acs:#1b2a44;--on:#0b1220;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Manrope,system-ui,sans-serif;padding-bottom:90px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--sf);border-bottom:1px solid var(--ln);padding:12px 14px 8px}
+h1{font-size:18px;font-weight:800;margin:0 0 8px}
+input,textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}
+.chip{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--ink);padding:7px 12px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+main{max-width:1000px;margin:0 auto;padding:10px;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
+.it{display:flex;gap:10px;background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--ln);border-radius:10px;padding:10px}
+.it.sel{border-left-color:var(--ac)}
+.it.promo{background:var(--acs);border-color:var(--ac)}
+.it img{width:76px;height:110px;object-fit:contain;background:#fff;border-radius:6px;flex:none}
+.bd{flex:1;min-width:0}
+.m{font-weight:800;font-size:14px;overflow-wrap:anywhere}
+.nw{color:var(--ac);font-size:11px;font-weight:800;margin-left:4px}
+.t{color:var(--mut);font-size:12px}
+.d{font-size:12.5px;color:var(--mut);margin:4px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.d.open{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.pr{font-weight:800;font-size:16px}
+.q{display:flex;align-items:center;border:1px solid var(--ln);border-radius:999px;background:var(--sf)}
+.q button{width:36px;height:36px;border:0;background:none;color:var(--ac);font-size:20px;font-weight:800;cursor:pointer}
+.q span{min-width:24px;text-align:center;font-weight:800}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--sf);border-top:1px solid var(--ln);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar b{font-size:17px}
+.btn{border:0;border-radius:10px;background:var(--ac);color:var(--on);font:inherit;font-weight:800;padding:12px 16px;cursor:pointer;text-decoration:none;text-align:center;display:block}
+.btn.g{background:var(--acs);color:var(--ac)}
+.btn:disabled{opacity:.6}
+#ord{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;display:none;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px))}
+#ord .in{max-width:620px;margin:0 auto;display:grid;gap:10px}
+.ln{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 10px}
+.ln .m{font-size:13px}
+#msg{color:var(--mut);font-size:13px;min-height:18px}
+.acts{display:grid;gap:8px}
+#shw{position:fixed;left:-9999px;top:0}
+#sheet{width:700px;background:#fff;color:#000;font:13px/1.35 Arial,Helvetica,sans-serif;padding:8px}
+#sheet table{width:100%;border-collapse:collapse;margin-top:12px}
+#sheet th,#sheet td{border-bottom:1px solid #ccc;padding:6px 4px;text-align:left;vertical-align:middle}
+#sheet tr{page-break-inside:avoid}
+#sheet img{width:36px;height:52px;object-fit:contain}
+</style>
+</head>
+<body>
+<header>
+<h1>Каталог Midea · встраиваемая техника</h1>
+<input id="s" type="search" placeholder="Поиск по модели или названию" autocomplete="off">
+<div class="chips" id="chips"></div>
+</header>
+<main id="list"></main>
+<div class="bar"><div><div style="font-size:12px;color:var(--mut)" id="cnt">Ничего не выбрано</div><b id="tot">0 ₽</b></div><button class="btn" id="open">Мой заказ</button></div>
+
+<section id="ord"><div class="in">
+<h1>Ваш заказ</h1>
+<div id="lines"></div>
+<input id="nm" placeholder="Ваше имя">
+<input id="ph" type="tel" placeholder="Телефон">
+<textarea id="cm" rows="2" placeholder="Комментарий (необязательно)"></textarea>
+<div class="acts">
+<button class="btn" id="pdf">Скачать PDF</button>
+<a class="btn g" id="wa" target="_blank" rel="noopener">Отправить списком в WhatsApp</a>
+<button class="btn g" id="back">Вернуться в каталог</button>
+</div>
+<div id="msg"></div>
+</div></section>
+<div id="shw"><div id="sheet"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+let D={items:[],groups:[]},byId={};
+let WA='';
+const $=s=>document.querySelector(s);
+const money=n=>n.toLocaleString('ru-RU')+'\u00a0₽';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let qty={},grp='Все',qs='';
+try{qty=JSON.parse(localStorage.getItem('midea_q')||'{}')}catch(e){}
+const keep=()=>{try{localStorage.setItem('midea_q',JSON.stringify(qty))}catch(e){}};
+const sel=()=>D.items.filter(x=>qty[x.id]>0);
+const total=()=>sel().reduce((a,x)=>a+x.p*qty[x.id],0);
+
+function bar(){const n=sel().reduce((a,x)=>a+qty[x.id],0);
+ $('#cnt').textContent=n?'Выбрано: '+n+' шт.':'Ничего не выбрано';$('#tot').textContent=money(total())}
+function upd(id){const r=document.querySelector('.it[data-id="'+id+'"]');
+ if(r){r.querySelector('.q span').textContent=qty[id]||0;r.classList.toggle('sel',qty[id]>0)}
+ keep();bar();if($('#ord').style.display==='block')lines()}
+function chg(id,dlt){qty[id]=Math.max(0,(qty[id]||0)+dlt);if(!qty[id])delete qty[id];upd(id)}
+
+function row(x){return '<article class="it'+(x.id==='combo'?' promo':'')+(qty[x.id]?' sel':'')+'" data-id="'+x.id+'">'+(x.i?'<img src="'+esc(x.i)+'" alt="" loading="lazy">':'<div style="width:76px;height:110px;flex:none"></div>')+'<div class="bd"><div class="m">'+esc(x.m)+(x.n?'<span class="nw">Новинка</span>':'')+'</div><div class="t">'+esc(x.t)+'</div><div class="d">'+esc(x.d)+'</div><div class="row"><span class="pr">'+money(x.p)+'</span><div class="q"><button data-a="-1" aria-label="Меньше">−</button><span>'+(qty[x.id]||0)+'</span><button data-a="1" aria-label="Больше">+</button></div></div></div></article>'}
+function draw(){const k=qs.trim().toLowerCase();
+ const a=D.items.filter(x=>(grp==='Все'||x.g===grp)&&(!k||(x.m+' '+x.t+' '+x.d).toLowerCase().includes(k)));
+ $('#list').innerHTML=a.length?a.map(row).join(''):'<p style="padding:14px;color:var(--mut)">Ничего не найдено. Измените запрос или выберите другую категорию.</p>'}
+function chips(){$('#chips').innerHTML=['Все'].concat(D.groups).map(g=>'<button class="chip'+(g===grp?' on':'')+'" data-g="'+esc(g)+'">'+esc(g)+'</button>').join('')}
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(b){grp=b.dataset.g;chips();draw()}};
+$('#s').oninput=e=>{qs=e.target.value;draw()};
+$('#list').onclick=e=>{const r=e.target.closest('.it');if(!r)return;const b=e.target.closest('button[data-a]');
+ if(b)chg(r.dataset.id,+b.dataset.a);else if(e.target.closest('.d'))e.target.closest('.d').classList.toggle('open')};
+
+function lines(){const a=sel();
+ $('#lines').innerHTML=a.length?a.map(x=>'<div class="ln" data-id="'+x.id+'"><div style="min-width:0"><div class="m">'+esc(x.m)+'</div><div class="t">'+money(x.p)+' × '+qty[x.id]+' = '+money(x.p*qty[x.id])+'</div></div><div class="q"><button data-a="-1" aria-label="Меньше">−</button><span>'+qty[x.id]+'</span><button data-a="1" aria-label="Больше">+</button></div></div>').join('')+'<div style="text-align:right;font-size:18px;font-weight:800;margin-top:6px">Итого: '+money(total())+'</div>':'<p style="color:var(--mut)">Пока ничего не выбрано. Вернитесь в каталог и нажмите «+» у нужных позиций.</p>';
+ wa()}
+$('#lines').onclick=e=>{const r=e.target.closest('.ln'),b=e.target.closest('button[data-a]');if(r&&b)chg(r.dataset.id,+b.dataset.a)};
+$('#open').onclick=()=>{$('#ord').style.display='block';$('#msg').textContent='';lines()};
+$('#back').onclick=()=>{$('#ord').style.display='none'};
+['#nm','#ph','#cm'].forEach(s=>$(s).oninput=wa);
+
+function orderText(){const a=sel();
+ let t='Заказ по каталогу Midea'+($('#nm').value?'\nИмя: '+$('#nm').value:'')+($('#ph').value?'\nТелефон: '+$('#ph').value:'')+'\n\n';
+ t+=a.map((x,i)=>(i+1)+'. '+x.m+' — '+qty[x.id]+' × '+money(x.p)+' = '+money(x.p*qty[x.id])).join('\n');
+ t+='\n\nИтого: '+money(total());if($('#cm').value)t+='\nКомментарий: '+$('#cm').value;return t}
+function wa(){$('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(orderText())}
+
+function sheetHtml(){const a=sel(),d=new Date().toLocaleDateString('ru-RU');
+ const rows=a.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+(x.i?'<img src="'+esc(x.i)+'">':'')+'</td><td><b>'+esc(x.m)+'</b><br>'+esc(x.t)+'</td><td>'+qty[x.id]+'</td><td>'+money(x.p)+'</td><td>'+money(x.p*qty[x.id])+'</td></tr>').join('');
+ return '<h2 style="margin:0 0 4px;font-size:20px">Заказ · каталог Midea</h2><div>Дата: '+d+'</div>'+
+ ($('#nm').value?'<div>Клиент: '+esc($('#nm').value)+'</div>':'')+($('#ph').value?'<div>Телефон: '+esc($('#ph').value)+'</div>':'')+($('#cm').value?'<div>Комментарий: '+esc($('#cm').value)+'</div>':'')+
+ '<table><tr><th>№</th><th>Фото</th><th>Модель</th><th>Кол-во</th><th>Цена</th><th>Сумма</th></tr>'+rows+'</table><h3 style="text-align:right;margin:12px 0 4px">Итого: '+money(total())+'</h3><div style="color:#555;font-size:11px">Предварительный расчёт по розничным ценам. Наличие и итоговую стоимость подтвердит менеджер.</div>'}
+
+$('#pdf').onclick=async()=>{const m=$('#msg'),b=$('#pdf');m.textContent='';
+ if(!sel().length){m.textContent='Сначала выберите позиции в каталоге.';return}
+ if(!window.html2pdf){m.textContent='Модуль PDF не загрузился. Проверьте интернет и повторите.';return}
+ b.disabled=true;b.textContent='Готовлю PDF…';
+ try{const el=$('#sheet');el.innerHTML=sheetHtml();
+  const blob=await html2pdf().set({margin:8,image:{type:'jpeg',quality:.9},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css']}}).from(el).outputPdf('blob');
+  const name='Заказ_Midea_'+($('#nm').value||'клиент').replace(/[^\wА-Яа-яЁё-]+/g,'_')+'.pdf',f=new File([blob],name,{type:'application/pdf'});
+  if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){
+   try{await navigator.share({files:[f]});m.textContent='Готово. Выберите WhatsApp и отправьте файл нам.';return}catch(x){if(x.name==='AbortError')return}}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+  m.textContent='PDF сохранён на устройство. Отправьте файл нам в WhatsApp.';
+ }catch(x){m.textContent='Не удалось создать PDF. Повторите или отправьте список через WhatsApp.'}
+ finally{b.disabled=false;b.textContent='Скачать PDF';$('#sheet').innerHTML=''}};
+
+fetch('data/catalog.json?'+Date.now()).then(r=>r.json()).then(j=>{
+ const gs=j.groups||[],used=[...new Set(j.items.map(x=>x.g))];
+ D={items:j.items,groups:gs.filter(g=>used.includes(g)).concat(used.filter(g=>!gs.includes(g)))};
+ D.items.sort((p,q)=>D.groups.indexOf(p.g)-D.groups.indexOf(q.g));
+ byId=Object.fromEntries(D.items.map(x=>[x.id,x]));
+ Object.keys(qty).forEach(k=>{if(!byId[k]||!(qty[k]>0))delete qty[k]});
+ const st=j.set||{};WA=st.wa||'';if(st.title){document.title=st.title;document.querySelector('h1').textContent=st.title}
+ chips();draw();bar()}).catch(()=>{$('#list').innerHTML='<p style="padding:14px">Не удалось загрузить каталог. Откройте сайт по ссылке с хостинга, а не как файл на компьютере.</p>'});
+</script>
+</body>
+</html>
