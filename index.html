@@ -73,11 +73,17 @@ main{max-width:1320px;padding:20px;gap:16px;grid-template-columns:repeat(auto-fi
 header{padding:14px 24px 10px}
 header input{max-width:520px}
 }
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.top h1{margin:0}
+.lg{border:1px solid var(--ln);background:none;color:var(--ac);border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.lg.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+#lgm{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+#lgm[hidden]{display:none}
+.box{background:var(--sf);border-radius:14px;padding:18px;width:100%;max-width:360px;display:grid;gap:10px}
 </style>
 </head>
 <body>
 <header>
-<h1>Каталог Midea · встраиваемая техника</h1>
+<div class="top"><h1>Каталог Midea · встраиваемая техника</h1><button class="lg" id="lg" hidden>Оптовый вход</button></div>
 <input id="s" type="search" placeholder="Поиск по модели или названию" autocomplete="off">
 <div class="chips" id="chips"></div>
 </header>
@@ -98,6 +104,7 @@ header input{max-width:520px}
 </div>
 <div id="msg"></div>
 </div></section>
+<div id="lgm" hidden><div class="box"><h2 style="margin:0;font-size:17px">Вход для оптовых клиентов</h2><input id="lu" placeholder="Логин" autocomplete="username" autocapitalize="none"><input id="lp" type="password" placeholder="Пароль" autocomplete="current-password"><button class="btn" id="lgo">Войти</button><button class="btn g" id="lgc">Отмена</button><div id="lgmsg" style="font-size:13px;color:var(--mut);min-height:18px"></div></div></div>
 <div id="lb" hidden><img alt=""><div class="cap"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -112,7 +119,7 @@ let qty={},grp='Все',qs='';
 try{qty=JSON.parse(localStorage.getItem('midea_q')||'{}')}catch(e){}
 const keep=()=>{try{localStorage.setItem('midea_q',JSON.stringify(qty))}catch(e){}};
 const sel=()=>D.items.filter(x=>qty[x.id]>0);
-const total=()=>sel().reduce((a,x)=>a+x.p*qty[x.id],0);
+const total=()=>sel().reduce((a,x)=>a+pr(x)*qty[x.id],0);
 
 function fmtDesc(s){
  s=String(s||'');
@@ -146,6 +153,28 @@ function fmtDesc(s){
 const full=x=>(x.t?x.t+' ':'')+x.m;
 function descHtml(d){return fmtDesc(d).map(l=>{const i=l.indexOf(': ');return i>0&&i<46?'<div><span class="k">'+esc(l.slice(0,i))+':</span> '+esc(l.slice(i+2))+'</div>':'<div>'+esc(l)+'</div>'}).join('')}
 
+const _en=new TextEncoder(),_de=new TextDecoder();
+const b2a=b=>btoa(String.fromCharCode.apply(null,new Uint8Array(b)));
+const a2b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function dkey(u,p,salt){const k=await crypto.subtle.importKey('raw',_en.encode(u.trim().toLowerCase()+'\n'+p.trim()),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function unseal(o,u,p){const k=await dkey(u,p,a2b(o.s));return JSON.parse(_de.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a2b(o.i)},k,a2b(o.d))))}
+async function seal(m,u,p){const s=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await dkey(u,p,s);return{v:1,s:b2a(s),i:b2a(iv),d:b2a(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,_en.encode(JSON.stringify(m))))}}
+let W=null,OPT=null;
+const pr=x=>(W&&W[x.id]>0)?W[x.id]:x.p;
+function mode(){const b=$('#lg');b.textContent=W?'Опт · Выйти':'Оптовый вход';b.classList.toggle('on',!!W);draw();bar();if($('#ord').style.display==='block')lines()}
+async function loadOpt(){let o=null;try{const r=await fetch('data/opt.enc.json?'+Date.now());o=r.ok?await r.json():null}catch(e){}
+ OPT=o;$('#lg').hidden=!o;if(!o)return;
+ try{const a=JSON.parse(localStorage.getItem('midea_auth')||'null');if(a){W=await unseal(o,a[0],a[1]);mode()}}catch(e){W=null}}
+$('#lg').onclick=()=>{if(W){W=null;try{localStorage.removeItem('midea_auth')}catch(e){}mode()}else{$('#lgm').hidden=false;$('#lgmsg').textContent='';$('#lu').focus()}};
+$('#lgc').onclick=()=>{$('#lgm').hidden=true};
+async function doLogin(){const m=$('#lgmsg'),u=$('#lu').value,p=$('#lp').value;
+ if(!u.trim()||!p.trim()){m.textContent='Введите логин и пароль.';return}
+ if(!window.crypto||!crypto.subtle){m.textContent='Вход работает только на защищённой странице (https).';return}
+ m.textContent='Проверяю…';
+ try{W=await unseal(OPT,u,p);try{localStorage.setItem('midea_auth',JSON.stringify([u,p]))}catch(e){}$('#lgm').hidden=true;$('#lp').value='';mode()}
+ catch(e){W=null;m.textContent='Неверный логин или пароль.'}}
+$('#lgo').onclick=doLogin;$('#lp').onkeydown=e=>{if(e.key==='Enter')doLogin()};
+
 function bar(){const n=sel().reduce((a,x)=>a+qty[x.id],0);
  $('#cnt').textContent=n?'Выбрано: '+n+' шт.':'Ничего не выбрано';$('#tot').textContent=money(total())}
 function upd(id){const r=document.querySelector('.it[data-id="'+id+'"]');
@@ -153,7 +182,7 @@ function upd(id){const r=document.querySelector('.it[data-id="'+id+'"]');
  keep();bar();if($('#ord').style.display==='block')lines()}
 function chg(id,dlt){qty[id]=Math.max(0,(qty[id]||0)+dlt);if(!qty[id])delete qty[id];upd(id)}
 
-function row(x){return '<article class="it'+(x.id==='combo'?' promo':'')+(qty[x.id]?' sel':'')+'" data-id="'+x.id+'">'+(x.i?'<img src="'+esc(x.i)+'" alt="" loading="lazy">':'<div class="ph"></div>')+'<div class="bd"><div class="m">'+esc(x.m)+(x.n?'<span class="nw">Новинка</span>':'')+'</div><div class="t">'+esc(x.t)+'</div><div class="d"><div class="dl">'+descHtml(x.d)+'</div></div><div class="row"><span class="pr">'+money(x.p)+'</span><div class="q"><button data-a="-1" aria-label="Меньше">−</button><span>'+(qty[x.id]||0)+'</span><button data-a="1" aria-label="Больше">+</button></div></div></div></article>'}
+function row(x){return '<article class="it'+(x.id==='combo'?' promo':'')+(qty[x.id]?' sel':'')+'" data-id="'+x.id+'">'+(x.i?'<img src="'+esc(x.i)+'" alt="" loading="lazy">':'<div class="ph"></div>')+'<div class="bd"><div class="m">'+esc(x.m)+(x.n?'<span class="nw">Новинка</span>':'')+'</div><div class="t">'+esc(x.t)+'</div><div class="d"><div class="dl">'+descHtml(x.d)+'</div></div><div class="row"><span class="pr">'+money(pr(x))+'</span><div class="q"><button data-a="-1" aria-label="Меньше">−</button><span>'+(qty[x.id]||0)+'</span><button data-a="1" aria-label="Больше">+</button></div></div></div></article>'}
 function draw(){const k=qs.trim().toLowerCase();
  const a=D.items.filter(x=>(grp==='Все'||x.g===grp)&&(!k||(x.m+' '+x.t+' '+x.d).toLowerCase().includes(k)));
  $('#list').innerHTML=a.length?a.map(row).join(''):'<p style="padding:14px;color:var(--mut)">Ничего не найдено. Измените запрос или выберите другую категорию.</p>'}
@@ -161,12 +190,12 @@ function chips(){$('#chips').innerHTML=['Все'].concat(D.groups).map(g=>'<butt
 $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(b){grp=b.dataset.g;chips();draw()}};
 $('#s').oninput=e=>{qs=e.target.value;draw()};
 $('#list').onclick=e=>{const r=e.target.closest('.it');if(!r)return;
- if(e.target.tagName==='IMG'){const x=byId[r.dataset.id];$('#lb img').src=x.i;$('#lb .cap').textContent=full(x)+' · '+money(x.p);$('#lb').hidden=false;return}
+ if(e.target.tagName==='IMG'){const x=byId[r.dataset.id];$('#lb img').src=x.i;$('#lb .cap').textContent=full(x)+' · '+money(pr(x));$('#lb').hidden=false;return}
  const b=e.target.closest('button[data-a]');
  if(b)chg(r.dataset.id,+b.dataset.a);else if(e.target.closest('.d'))e.target.closest('.d').classList.toggle('open')};
 
 function lines(){const a=sel();
- $('#lines').innerHTML=a.length?a.map(x=>'<div class="ln" data-id="'+x.id+'"><div style="min-width:0"><div class="m">'+esc(full(x))+'</div><div class="t">'+money(x.p)+' × '+qty[x.id]+' = '+money(x.p*qty[x.id])+'</div></div><div class="q"><button data-a="-1" aria-label="Меньше">−</button><span>'+qty[x.id]+'</span><button data-a="1" aria-label="Больше">+</button></div></div>').join('')+'<div style="text-align:right;font-size:18px;font-weight:800;margin-top:6px">Итого: '+money(total())+'</div>':'<p style="color:var(--mut)">Пока ничего не выбрано. Вернитесь в каталог и нажмите «+» у нужных позиций.</p>';
+ $('#lines').innerHTML=a.length?a.map(x=>'<div class="ln" data-id="'+x.id+'"><div style="min-width:0"><div class="m">'+esc(full(x))+'</div><div class="t">'+money(pr(x))+' × '+qty[x.id]+' = '+money(pr(x)*qty[x.id])+'</div></div><div class="q"><button data-a="-1" aria-label="Меньше">−</button><span>'+qty[x.id]+'</span><button data-a="1" aria-label="Больше">+</button></div></div>').join('')+'<div style="text-align:right;font-size:18px;font-weight:800;margin-top:6px">Итого: '+money(total())+'</div>':'<p style="color:var(--mut)">Пока ничего не выбрано. Вернитесь в каталог и нажмите «+» у нужных позиций.</p>';
  wa()}
 $('#lines').onclick=e=>{const r=e.target.closest('.ln'),b=e.target.closest('button[data-a]');if(r&&b)chg(r.dataset.id,+b.dataset.a)};
 $('#open').onclick=()=>{$('#ord').style.display='block';$('#msg').textContent='';lines()};
@@ -175,7 +204,7 @@ $('#back').onclick=()=>{$('#ord').style.display='none'};
 
 function orderText(){const a=sel();
  let t='Заказ по каталогу Midea'+($('#nm').value?'\nИмя: '+$('#nm').value:'')+($('#ph').value?'\nТелефон: '+$('#ph').value:'')+'\n\n';
- t+=a.map((x,i)=>(i+1)+'. '+full(x)+' — '+qty[x.id]+' × '+money(x.p)+' = '+money(x.p*qty[x.id])).join('\n');
+ t+=a.map((x,i)=>(i+1)+'. '+full(x)+' — '+qty[x.id]+' × '+money(pr(x))+' = '+money(pr(x)*qty[x.id])).join('\n');
  t+='\n\nИтого: '+money(total());if($('#cm').value)t+='\nКомментарий: '+$('#cm').value;return t}
 function wa(){$('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(orderText())}
 
@@ -206,16 +235,16 @@ async function makePdf(){
   const p=pics[x.id];if(p){const k=Math.min(16/p.w,20/p.h),w=p.w*k,hh=p.h*k;doc.addImage(p.d,'JPEG',L+8+(16-w)/2,y+1.5+(20-hh)/2,w,hh)}
   let ty=y+5.5;doc.setFont('PF','bold');doc.setFontSize(9.5);t1.forEach(l=>{doc.text(l,L+28,ty);ty+=4.3});
   doc.setFont('PF','normal');doc.setFontSize(8.5);doc.setTextColor(90);t2.forEach(l=>{doc.text(l,L+28,ty);ty+=4.3});doc.setTextColor(0);
-  doc.setFontSize(9.5);doc.text(String(i+1),L,y+5.5);doc.text(String(qty[x.id]),146,y+5.5,{align:'right'});doc.text(pm(x.p),172,y+5.5,{align:'right'});
-  doc.setFont('PF','bold');doc.text(pm(x.p*qty[x.id]),R,y+5.5,{align:'right'});
+  doc.setFontSize(9.5);doc.text(String(i+1),L,y+5.5);doc.text(String(qty[x.id]),146,y+5.5,{align:'right'});doc.text(pm(pr(x)),172,y+5.5,{align:'right'});
+  doc.setFont('PF','bold');doc.text(pm(pr(x)*qty[x.id]),R,y+5.5,{align:'right'});
   doc.setDrawColor(215);doc.line(L,y+h-.5,R,y+h-.5);y+=h});
  if(y+22>284){doc.addPage();y=14}
  doc.setFont('PF','bold');doc.setFontSize(13);doc.setTextColor(0);doc.text('Итого: '+pm(total()),R,y+7,{align:'right'});
- doc.setFont('PF','normal');doc.setFontSize(8.5);doc.setTextColor(100);doc.text('Предварительный расчёт по оптовым ценам (с НДС). Наличие и итоговую стоимость подтвердит менеджер.',L,y+14);
+ doc.setFont('PF','normal');doc.setFontSize(8.5);doc.setTextColor(100);doc.text('Предварительный расчёт по '+(W?'оптовым ценам (с НДС)':'розничным ценам')+'. Наличие и итоговую стоимость подтвердит менеджер.',L,y+14);
  return doc.output('blob')}
 
 function makeXlsx(){const X=window.XLSX,a=sel(),n=a.length+1;
- const ws=X.utils.aoa_to_sheet([['Артикул','Наименование','Кол-во','Цена','Сумма']].concat(a.map(x=>[x.m,full(x),qty[x.id],x.p,x.p*qty[x.id]])));
+ const ws=X.utils.aoa_to_sheet([['Артикул','Наименование','Кол-во','Цена','Сумма']].concat(a.map(x=>[x.m,full(x),qty[x.id],pr(x),pr(x)*qty[x.id]])));
  X.utils.sheet_add_aoa(ws,[['','','','Итого',total()]],{origin:'A'+(n+2)});
  X.utils.sheet_add_aoa(ws,[['Дата',new Date().toLocaleDateString('ru-RU')],['Клиент',$('#nm').value.trim()],['Телефон',$('#ph').value.trim()],['Комментарий',$('#cm').value.trim()]],{origin:'G1'});
  ws['!cols']=[{wch:22},{wch:44},{wch:8},{wch:12},{wch:14},{wch:3},{wch:14},{wch:30}];
@@ -248,7 +277,7 @@ fetch('data/catalog.json?'+Date.now()).then(r=>r.json()).then(j=>{
  byId=Object.fromEntries(D.items.map(x=>[x.id,x]));
  Object.keys(qty).forEach(k=>{if(!byId[k]||!(qty[k]>0))delete qty[k]});
  const st=j.set||{};WA=st.wa||'';TITLE=st.title||'';if(st.title){document.title=st.title;document.querySelector('h1').textContent=st.title}
- chips();draw();bar()}).catch(()=>{$('#list').innerHTML='<p style="padding:14px">Не удалось загрузить каталог. Откройте сайт по ссылке с хостинга, а не как файл на компьютере.</p>'});
+ chips();draw();bar();loadOpt()}).catch(()=>{$('#list').innerHTML='<p style="padding:14px">Не удалось загрузить каталог. Откройте сайт по ссылке с хостинга, а не как файл на компьютере.</p>'});
 </script>
 </body>
 </html>
