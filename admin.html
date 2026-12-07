@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Редактор каталога</title>
+<style>
+body{margin:0;font:14px/1.4 system-ui,Arial,sans-serif;background:#f1f3f6;color:#12171d}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #dde2e8;padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,input,textarea,select{font:inherit}
+select{padding:8px;border:1px solid #dde2e8;border-radius:8px;background:#fff}
+button,.bl{border:0;border-radius:8px;padding:9px 14px;background:#0b57d0;color:#fff;font-weight:700;cursor:pointer}
+button.g,.bl{background:#e6eefc;color:#0b57d0}
+button.r{background:#fde8e8;color:#b42318}
+button:disabled{opacity:.5;cursor:default}
+.bl{display:inline-block;padding:6px 10px;font-size:12px;margin-top:4px}
+input,textarea{border:1px solid #dde2e8;border-radius:8px;padding:8px;box-sizing:border-box;width:100%}
+header input{width:200px}
+#info{padding:10px 14px;color:#5a6572}
+#set{display:flex;gap:8px;padding:0 14px 10px;flex-wrap:wrap;max-width:1100px;margin:auto}
+#set div{flex:1;min-width:220px}
+#rows{padding:0 14px 40px;display:grid;gap:8px;max-width:1100px;margin:auto}
+.p{background:#fff;border:1px solid #dde2e8;border-radius:10px;padding:10px;display:grid;grid-template-columns:96px 1fr;gap:10px}
+.p.ch{border-color:#0b57d0}
+.p img{width:96px;height:120px;object-fit:contain;background:#f1f3f6;border-radius:6px;display:block}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.w{grid-column:1/-1}
+label{font-size:12px;color:#5a6572;display:block}
+</style></head>
+<body>
+<header>
+<select id="br"><option value="midea">Midea</option><option value="reex">Reex</option></select>
+<button id="dir" class="g">Открыть папку сайта</button>
+<label class="bl" style="margin:0">Загрузить catalog.json<input id="file" type="file" accept=".json" hidden></label>
+<button id="add" disabled>+ Добавить товар</button>
+<button id="save" disabled>Сохранить</button>
+<input id="q" type="search" placeholder="Поиск по каталогу">
+</header>
+<div id="info">Нажмите «Открыть папку сайта» и выберите папку, где лежит index.html. Работает в Chrome и Edge на компьютере. В других браузерах используйте «Загрузить catalog.json».</div>
+<div id="set" hidden>
+<div><label>Заголовок сайта</label><input id="ttl"></div>
+<div><label>Номер WhatsApp для заказов (только цифры, например 79991234567)</label><input id="wa" inputmode="numeric"></div>
+<div class="cr" hidden><label>Логин для оптовых цен</label><input id="lu" autocomplete="off"></div>
+<div class="cr" hidden><label>Пароль для оптовых цен (длинный, от 10 знаков)</label><input id="lp" autocomplete="off"></div>
+</div>
+<datalist id="gl"></datalist>
+<div id="rows"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const _en=new TextEncoder(),_de=new TextDecoder();
+const b2a=b=>btoa(String.fromCharCode.apply(null,new Uint8Array(b)));
+const a2b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function dkey(u,p,salt){const k=await crypto.subtle.importKey('raw',_en.encode(u.trim().toLowerCase()+'\n'+p.trim()),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function unseal(o,u,p){const k=await dkey(u,p,a2b(o.s));return JSON.parse(_de.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a2b(o.i)},k,a2b(o.d))))}
+async function seal(m,u,p){const s=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await dkey(u,p,s);return{v:1,s:b2a(s),i:b2a(iv),d:b2a(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,_en.encode(JSON.stringify(m))))}}
+
+let W={},OK=false,warn='',CR=null;
+const BR={midea:{cat:'data/catalog.json',opt:'data/opt.enc.json'},reex:{cat:'data/reex.json',opt:'data/reex.opt.enc.json'}};let cur='midea';
+async function loadOpt(){W={};OK=false;warn='';let o;
+ try{o=JSON.parse(await(await rd(BR[cur].opt)).text())}catch(e){OK=true;if(CR){$('#lu').value=CR[0];$('#lp').value=CR[1]}else warn=' Оптового файла пока нет: задайте логин и пароль для оптовых цен ниже.';return}
+ if(CR){try{W=await unseal(o,CR[0],CR[1]);OK=true;$('#lu').value=CR[0];$('#lp').value=CR[1];return}catch(e){}}
+ const u=prompt('Логин для оптовых цен:'),p=u===null?null:prompt('Пароль для оптовых цен:');
+ if(p===null){warn=' Оптовые цены не открыты: логин и пароль не введены.';return}
+ try{W=await unseal(o,u,p);OK=true;$('#lu').value=u.trim();$('#lp').value=p.trim();CR=[u,p]}catch(e){warn=' Логин или пароль неверные: оптовые цены не открыты (файл с ними не изменится).'}}
+let S={items:[],set:{},groups:[]},dir=null,pend={},dirty=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg=t=>$('#info').textContent=t;
+if(!('showDirectoryPicker' in window))$('#dir').style.display='none';
+
+async function rd(path){let d=dir;const p=path.split('/');for(const n of p.slice(0,-1))d=await d.getDirectoryHandle(n);return(await d.getFileHandle(p[p.length-1])).getFile()}
+async function wr(path,data){let d=dir;const p=path.split('/');for(const n of p.slice(0,-1))d=await d.getDirectoryHandle(n,{create:true});const w=await(await d.getFileHandle(p[p.length-1],{create:true})).createWritable();await w.write(data);await w.close()}
+
+$('#dir').onclick=async()=>{try{dir=await showDirectoryPicker({mode:'readwrite'});S=JSON.parse(await(await rd(BR[cur].cat)).text());await loadOpt();start('Папка открыта. Правки сохраняются кнопкой «Сохранить» прямо в неё.'+warn)}catch(e){if(e.name!=='AbortError')msg('Не нашёл data/catalog.json. Выберите папку, в которой лежит index.html.')}};
+$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{S=JSON.parse(await f.text());dir=null;OK=false;W={};warn='';start('Файл загружен. После правок «Сохранить» скачает архив для замены в папке сайта.')}catch(x){msg('Не удалось прочитать файл catalog.json.')}};
+function start(t){S.set=S.set||{};S.items=S.items||[];pend={};dirty=false;$('#ttl').value=S.set.title||'';$('#wa').value=S.set.wa||'';$('#set').hidden=false;$('#add').disabled=false;$('#save').disabled=true;document.querySelectorAll('.cr').forEach(e=>e.hidden=!OK);msg(t);render()}
+
+function row(it){return '<div class="p" data-id="'+esc(it.id)+'"><div><img alt=""><label class="bl"><input type="file" accept="image/*" data-k="ph" hidden>Заменить фото</label></div><div class="f">'+
+ '<div><label>Модель</label><input data-k="m" value="'+esc(it.m)+'"></div>'+
+ '<div><label>Категория (кнопка-фильтр)</label><input data-k="g" list="gl" value="'+esc(it.g)+'"></div>'+
+ '<div><label>Цена розн., ₽</label><input data-k="p" type="number" min="0" value="'+(+it.p||0)+'"></div>'+(OK?'<div><label>Цена опт., ₽</label><input data-k="w" type="number" min="0" value="'+(W[it.id]||'')+'"></div>':'')+
+ '<div class="w"><label>Название (серая строка в карточке)</label><input data-k="t" value="'+esc(it.t)+'"></div>'+
+ '<div class="w"><label>Описание (каждая характеристика с новой строки; если написать одной строкой, сайт разобьёт её сам)</label><textarea data-k="d" rows="6">'+esc(it.d)+'</textarea></div>'+
+ '<div class="w"><label style="display:inline-block;margin-right:12px;font-size:14px;color:inherit"><input type="checkbox" data-k="n" style="width:auto"'+(it.n?' checked':'')+'> Новинка</label><button class="r" data-del>Удалить товар</button></div></div></div>'}
+async function th(it,img){if(pend[it.i]){img.src=URL.createObjectURL(pend[it.i]);return}if(!it.i)return;if(dir){try{img.src=URL.createObjectURL(await rd(it.i))}catch(e){}}else img.src=it.i}
+function render(){const k=$('#q').value.trim().toLowerCase();
+ const a=S.items.filter(x=>!k||((x.m||'')+' '+(x.t||'')).toLowerCase().includes(k));
+ $('#rows').innerHTML=a.map(row).join('');
+ $('#rows').querySelectorAll('.p').forEach(c=>th(S.items.find(x=>x.id===c.dataset.id),c.querySelector('img')));
+ $('#gl').innerHTML=[...new Set(S.items.map(x=>x.g).filter(Boolean))].map(g=>'<option value="'+esc(g)+'">').join('')}
+$('#q').oninput=render;
+const sv=()=>{dirty=true;$('#save').disabled=false;msg('Есть несохранённые изменения.')};
+const find=el=>S.items.find(x=>x.id===el.closest('.p').dataset.id);
+
+$('#rows').oninput=e=>{const t=e.target;if(!t.dataset.k||t.type==='file')return;const it=find(t);
+ if(t.dataset.k==='w')W[it.id]=Math.max(0,Math.round(+t.value||0));else it[t.dataset.k]=t.dataset.k==='p'?Math.max(0,Math.round(+t.value||0)):t.type==='checkbox'?t.checked:t.value;t.closest('.p').classList.add('ch');sv()};
+$('#rows').onclick=e=>{if(e.target.dataset.del===undefined)return;const it=find(e.target);
+ if(confirm('Удалить «'+(it.m||'без названия')+'» из каталога?')){S.items=S.items.filter(x=>x!==it);sv();render()}};
+$('#rows').onchange=async e=>{const t=e.target;if(t.dataset.k!=='ph'||!t.files[0])return;const c=t.closest('.p'),it=find(t);
+ const bm=await createImageBitmap(t.files[0]),k=Math.min(1,1000/Math.max(bm.width,bm.height)),cv=document.createElement('canvas');
+ cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(bm,0,0,cv.width,cv.height);
+ const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85)),name='photos/'+it.id+'-'+Date.now().toString(36)+'.jpg';
+ pend[name]=b;it.i=name;c.querySelector('img').src=URL.createObjectURL(b);c.classList.add('ch');sv()};
+$('#add').onclick=()=>{S.items.unshift({id:'n'+Date.now().toString(36),m:'',t:'',g:'',d:'',p:0,i:'',n:false});$('#q').value='';sv();render();scrollTo(0,0)};
+
+$('#save').onclick=async()=>{S.set.title=$('#ttl').value.trim();S.set.wa=$('#wa').value.replace(/\D/g,'');
+ S.groups=[...new Set((S.groups||[]).concat(S.items.map(x=>x.g)))].filter(g=>g&&S.items.some(x=>x.g===g));
+ const used=Object.keys(pend).filter(k=>S.items.some(x=>x.i===k)),json=JSON.stringify(S,null,1);
+ try{
+  if(dir){for(const k of used)await wr(k,pend[k]);await wr(BR[cur].cat,json);let ex='';if(OK){const u=$('#lu').value.trim(),p=$('#lp').value.trim();if(u&&p){const m={};S.items.forEach(x=>{if(W[x.id]>0)m[x.id]=W[x.id]});await wr(BR[cur].opt,JSON.stringify(await seal(m,u,p)))}else ex=' Внимание: логин и пароль для оптовых цен не заданы, оптовые цены не сохранены.'}msg('Сохранено в папку сайта.'+ex+' Теперь загрузите обновлённую папку на хостинг.')}
+  else{const z=new JSZip();z.file(BR[cur].cat,json);used.forEach(k=>z.file(k,pend[k]));
+   const a=document.createElement('a');a.href=URL.createObjectURL(await z.generateAsync({type:'blob'}));a.download='catalog-update.zip';a.click();
+   msg('Скачан архив catalog-update.zip. Распакуйте его в папку сайта с заменой файлов и загрузите на хостинг.')}
+  dirty=false;$('#save').disabled=true;
+ }catch(e){msg('Не удалось сохранить: '+e.message)}};
+$('#br').onchange=async e=>{const nm=e.target.selectedOptions[0].text;
+ if(dirty&&!confirm('Есть несохранённые изменения. Переключить раздел без сохранения?')){e.target.value=cur;return}
+ cur=e.target.value;pend={};dirty=false;
+ if(dir){try{S=JSON.parse(await(await rd(BR[cur].cat)).text());await loadOpt();start('Раздел «'+nm+'» открыт.'+warn)}catch(x){msg('Не нашёл файл '+BR[cur].cat+' в папке сайта.')}}
+ else msg('Выбран раздел «'+nm+'». Загрузите его файл '+BR[cur].cat.split('/')[1]+'.')};
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+</script>
+</body></html>

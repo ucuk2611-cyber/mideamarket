@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Каталог Midea — встраиваемая техника</title>
+<title>Каталог встраиваемой техники</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f1f3f6;--sf:#fff;--ink:#12171d;--mut:#5a6572;--ln:#dde2e8;--ac:#0b57d0;--acs:#e6eefc;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -79,11 +79,15 @@ header input{max-width:520px}
 #lgm{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
 #lgm[hidden]{display:none}
 .box{background:var(--sf);border-radius:14px;padding:18px;width:100%;max-width:360px;display:grid;gap:10px}
+.tabs{display:flex;gap:4px;margin:0 0 8px}
+.tab{flex:1;padding:9px 6px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.tab.on{color:var(--ac);border-bottom-color:var(--ac)}
 </style>
 </head>
 <body>
 <header>
-<div class="top"><h1>Каталог Midea · встраиваемая техника</h1><button class="lg" id="lg" hidden>Оптовый вход</button></div>
+<div class="top"><h1>Каталог встраиваемой техники</h1><button class="lg" id="lg" hidden>Оптовый вход</button></div>
+<div class="tabs" id="tabs"></div>
 <input id="s" type="search" placeholder="Поиск по модели или названию" autocomplete="off">
 <div class="chips" id="chips"></div>
 </header>
@@ -110,7 +114,7 @@ header input{max-width:520px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
-let D={items:[],groups:[]},byId={};
+let D={items:[],groups:[]},byId={};const TAG={midea:'',reex:'REEX '};let brand='midea',G={};
 let WA='';
 const $=s=>document.querySelector(s);
 const money=n=>n.toLocaleString('ru-RU')+'\u00a0₽';
@@ -150,7 +154,7 @@ function fmtDesc(s){
   }else x=x.replace(/\s*:\s*/,': ');
   return x.charAt(0).toUpperCase()+x.slice(1)})}
 
-const full=x=>(x.t?x.t+' ':'')+x.m;
+const full=x=>(x.t?x.t+' ':'')+(TAG[x.b]||'')+x.m;
 function descHtml(d){return fmtDesc(d).map(l=>{const i=l.indexOf(': ');return i>0&&i<46?'<div><span class="k">'+esc(l.slice(0,i))+':</span> '+esc(l.slice(i+2))+'</div>':'<div>'+esc(l)+'</div>'}).join('')}
 
 const _en=new TextEncoder(),_de=new TextDecoder();
@@ -159,24 +163,25 @@ const a2b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function dkey(u,p,salt){const k=await crypto.subtle.importKey('raw',_en.encode(u.trim().toLowerCase()+'\n'+p.trim()),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function unseal(o,u,p){const k=await dkey(u,p,a2b(o.s));return JSON.parse(_de.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a2b(o.i)},k,a2b(o.d))))}
 async function seal(m,u,p){const s=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await dkey(u,p,s);return{v:1,s:b2a(s),i:b2a(iv),d:b2a(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,_en.encode(JSON.stringify(m))))}}
-let W=null,OPT=null;
+let W=null,OPTS=[];
 const pr=x=>(W&&W[x.id]>0)?W[x.id]:x.p;
 function mode(){const b=$('#lg');b.textContent=W?'Опт · Выйти':'Оптовый вход';b.classList.toggle('on',!!W);draw();bar();if($('#ord').style.display==='block')lines()}
-async function loadOpt(){let o=null;try{const r=await fetch('data/opt.enc.json?'+Date.now());o=r.ok?await r.json():null}catch(e){}
- OPT=o;$('#lg').hidden=!o;if(!o)return;
- try{const a=JSON.parse(localStorage.getItem('midea_auth')||'null');if(a){W=await unseal(o,a[0],a[1]);mode()}}catch(e){W=null}}
+async function unsealAll(u,p){const r=await Promise.allSettled(OPTS.map(o=>unseal(o,u,p)));const ok=r.filter(x=>x.status==='fulfilled').map(x=>x.value);if(!ok.length)throw new Error('bad');return Object.assign({},...ok)}
+async function loadOpt(){OPTS=[];for(const b of BRANDS){try{const r=await fetch(b.opt+'?'+Date.now());if(r.ok)OPTS.push(await r.json())}catch(e){}}
+ $('#lg').hidden=!OPTS.length;if(!OPTS.length)return;
+ try{const a=JSON.parse(localStorage.getItem('midea_auth')||'null');if(a){W=await unsealAll(a[0],a[1]);mode()}}catch(e){W=null}}
 $('#lg').onclick=()=>{if(W){W=null;try{localStorage.removeItem('midea_auth')}catch(e){}mode()}else{$('#lgm').hidden=false;$('#lgmsg').textContent='';$('#lu').focus()}};
 $('#lgc').onclick=()=>{$('#lgm').hidden=true};
 async function doLogin(){const m=$('#lgmsg'),u=$('#lu').value,p=$('#lp').value;
  if(!u.trim()||!p.trim()){m.textContent='Введите логин и пароль.';return}
  if(!window.crypto||!crypto.subtle){m.textContent='Вход работает только на защищённой странице (https).';return}
  m.textContent='Проверяю…';
- try{W=await unseal(OPT,u,p);try{localStorage.setItem('midea_auth',JSON.stringify([u,p]))}catch(e){}$('#lgm').hidden=true;$('#lp').value='';mode()}
+ try{W=await unsealAll(u,p);try{localStorage.setItem('midea_auth',JSON.stringify([u,p]))}catch(e){}$('#lgm').hidden=true;$('#lp').value='';mode()}
  catch(e){W=null;m.textContent='Неверный логин или пароль.'}}
 $('#lgo').onclick=doLogin;$('#lp').onkeydown=e=>{if(e.key==='Enter')doLogin()};
 
 function bar(){const n=sel().reduce((a,x)=>a+qty[x.id],0);
- $('#cnt').textContent=n?'Выбрано: '+n+' шт.':'Ничего не выбрано';$('#tot').textContent=money(total())}
+ $('#cnt').textContent=n?'Выбрано: '+n+' шт.':'Ничего не выбрано';$('#tot').textContent=money(total());tabs()}
 function upd(id){const r=document.querySelector('.it[data-id="'+id+'"]');
  if(r){r.querySelector('.q span').textContent=qty[id]||0;r.classList.toggle('sel',qty[id]>0)}
  keep();bar();if($('#ord').style.display==='block')lines()}
@@ -184,9 +189,9 @@ function chg(id,dlt){qty[id]=Math.max(0,(qty[id]||0)+dlt);if(!qty[id])delete qty
 
 function row(x){return '<article class="it'+(x.id==='combo'?' promo':'')+(qty[x.id]?' sel':'')+'" data-id="'+x.id+'">'+(x.i?'<img src="'+esc(x.i)+'" alt="" loading="lazy">':'<div class="ph"></div>')+'<div class="bd"><div class="m">'+esc(x.m)+(x.n?'<span class="nw">Новинка</span>':'')+'</div><div class="t">'+esc(x.t)+'</div><div class="d"><div class="dl">'+descHtml(x.d)+'</div></div><div class="row"><span class="pr">'+money(pr(x))+'</span><div class="q"><button data-a="-1" aria-label="Меньше">−</button><span>'+(qty[x.id]||0)+'</span><button data-a="1" aria-label="Больше">+</button></div></div></div></article>'}
 function draw(){const k=qs.trim().toLowerCase();
- const a=D.items.filter(x=>(grp==='Все'||x.g===grp)&&(!k||(x.m+' '+x.t+' '+x.d).toLowerCase().includes(k)));
+ const a=D.items.filter(x=>x.b===brand&&(grp==='Все'||x.g===grp)&&(!k||(x.m+' '+x.t+' '+x.d).toLowerCase().includes(k)));
  $('#list').innerHTML=a.length?a.map(row).join(''):'<p style="padding:14px;color:var(--mut)">Ничего не найдено. Измените запрос или выберите другую категорию.</p>'}
-function chips(){$('#chips').innerHTML=['Все'].concat(D.groups).map(g=>'<button class="chip'+(g===grp?' on':'')+'" data-g="'+esc(g)+'">'+esc(g)+'</button>').join('')}
+function chips(){$('#chips').innerHTML=['Все'].concat(G[brand]||[]).map(g=>'<button class="chip'+(g===grp?' on':'')+'" data-g="'+esc(g)+'">'+esc(g)+'</button>').join('')}
 $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(b){grp=b.dataset.g;chips();draw()}};
 $('#s').oninput=e=>{qs=e.target.value;draw()};
 $('#list').onclick=e=>{const r=e.target.closest('.it');if(!r)return;
@@ -203,7 +208,7 @@ $('#back').onclick=()=>{$('#ord').style.display='none'};
 ['#nm','#ph','#cm'].forEach(s=>$(s).oninput=wa);
 
 function orderText(){const a=sel();
- let t='Заказ по каталогу Midea'+($('#nm').value?'\nИмя: '+$('#nm').value:'')+($('#ph').value?'\nТелефон: '+$('#ph').value:'')+'\n\n';
+ let t='Заказ по каталогу'+($('#nm').value?'\nИмя: '+$('#nm').value:'')+($('#ph').value?'\nТелефон: '+$('#ph').value:'')+'\n\n';
  t+=a.map((x,i)=>(i+1)+'. '+full(x)+' — '+qty[x.id]+' × '+money(pr(x))+' = '+money(pr(x)*qty[x.id])).join('\n');
  t+='\n\nИтого: '+money(total());if($('#cm').value)t+='\nКомментарий: '+$('#cm').value;return t}
 function wa(){$('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(orderText())}
@@ -221,7 +226,7 @@ async function makePdf(){
  doc.addFileToVFS('pf-r.ttf',FONTS[0]);doc.addFont('pf-r.ttf','PF','normal');
  doc.addFileToVFS('pf-b.ttf',FONTS[1]);doc.addFont('pf-b.ttf','PF','bold');
  const nm=$('#nm').value.trim(),ph=$('#ph').value.trim(),cm=$('#cm').value.trim();
- let y=16;doc.setFont('PF','bold');doc.setFontSize(16);doc.text('Заказ · '+(TITLE||'каталог Midea'),L,y);
+ let y=16;doc.setFont('PF','bold');doc.setFontSize(16);doc.text('Заказ · '+(TITLE||'каталог'),L,y);
  y+=7;doc.setFont('PF','normal');doc.setFontSize(10);
  ['Дата: '+new Date().toLocaleDateString('ru-RU')].concat(nm?['Клиент: '+nm]:[],ph?['Телефон: '+ph]:[],cm?['Комментарий: '+cm]:[]).forEach(t=>doc.splitTextToSize(t,R-L).forEach(l=>{doc.text(l,L,y);y+=5}));
  y+=3;
@@ -257,7 +262,7 @@ async function giveFile(blob,name,m){
   try{await navigator.share({files:[f]});m.textContent='Готово. Выберите WhatsApp и отправьте файл нам.';return}catch(x){if(x.name==='AbortError')return}}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
  m.textContent='Файл сохранён на устройство. Отправьте его нам.'}
-const fname=ext=>'Заказ_Midea_'+($('#nm').value||'клиент').replace(/[^\wА-Яа-яЁё-]+/g,'_')+'.'+ext;
+const fname=ext=>'Заказ_'+($('#nm').value||'клиент').replace(/[^\wА-Яа-яЁё-]+/g,'_')+'.'+ext;
 function run(btn,label,job){return async()=>{const m=$('#msg');m.textContent='';
  if(!sel().length){m.textContent='Сначала выберите позиции в каталоге.';return}
  btn.disabled=true;btn.textContent='Готовлю…';
@@ -270,13 +275,20 @@ $('#xls').onclick=run($('#xls'),'Скачать Excel',async m=>{if(!window.XLSX
 $('#lb').onclick=()=>{$('#lb').hidden=true};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').hidden=true});
 
-fetch('data/catalog.json?'+Date.now()).then(r=>r.json()).then(j=>{
- const gs=j.groups||[],used=[...new Set(j.items.map(x=>x.g))];
- D={items:j.items,groups:gs.filter(g=>used.includes(g)).concat(used.filter(g=>!gs.includes(g)))};
- D.items.sort((p,q)=>D.groups.indexOf(p.g)-D.groups.indexOf(q.g));
+const BRANDS=[{id:'midea',name:'Midea',cat:'data/catalog.json',opt:'data/opt.enc.json'},{id:'reex',name:'Reex',cat:'data/reex.json',opt:'data/reex.opt.enc.json'}];
+function tabs(){$('#tabs').innerHTML=BRANDS.map(b=>{const n=sel().filter(x=>x.b===b.id).reduce((a,x)=>a+qty[x.id],0);return '<button class="tab'+(b.id===brand?' on':'')+'" data-b="'+b.id+'">'+b.name+(n?' · '+n:'')+'</button>'}).join('')}
+$('#tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){brand=t.dataset.b;grp='Все';qs='';$('#s').value='';chips();draw();tabs()}};
+Promise.all(BRANDS.map(b=>fetch(b.cat+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>({b,j})).catch(()=>null))).then(res=>{
+ res=res.filter(Boolean);if(!res.length)throw 0;
+ D={items:[],groups:[]};G={};
+ res.forEach(({b,j})=>{const its=(j.items||[]).map(x=>Object.assign({},x,{b:b.id})),gs=j.groups||[],used=[...new Set(its.map(x=>x.g))];
+  G[b.id]=gs.filter(g=>used.includes(g)).concat(used.filter(g=>!gs.includes(g)));
+  its.sort((p,q)=>G[b.id].indexOf(p.g)-G[b.id].indexOf(q.g));D.items=D.items.concat(its);
+  if(!WA&&j.set&&j.set.wa)WA=j.set.wa});
+ TITLE='Каталог встраиваемой техники';
  byId=Object.fromEntries(D.items.map(x=>[x.id,x]));
  Object.keys(qty).forEach(k=>{if(!byId[k]||!(qty[k]>0))delete qty[k]});
- const st=j.set||{};WA=st.wa||'';TITLE=st.title||'';if(st.title){document.title=st.title;document.querySelector('h1').textContent=st.title}
+ if(!G[brand])brand=res[0].b.id;
  chips();draw();bar();loadOpt()}).catch(()=>{$('#list').innerHTML='<p style="padding:14px">Не удалось загрузить каталог. Откройте сайт по ссылке с хостинга, а не как файл на компьютере.</p>'});
 </script>
 </body>
