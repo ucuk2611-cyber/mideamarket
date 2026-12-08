@@ -114,7 +114,7 @@ header input{max-width:520px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
-let D={items:[],groups:[]},byId={};const TAG={midea:'',reex:'REEX '};let brand='midea',G={};
+let D={items:[],groups:[]},byId={};const TAG={midea:'',reex:'REEX ',gefest:'GEFEST '};let brand='midea',G={};
 let WA='';
 const $=s=>document.querySelector(s);
 const money=n=>n.toLocaleString('ru-RU')+'\u00a0₽';
@@ -275,7 +275,7 @@ $('#xls').onclick=run($('#xls'),'Скачать Excel',async m=>{if(!window.XLSX
 $('#lb').onclick=()=>{$('#lb').hidden=true};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').hidden=true});
 
-const BRANDS=[{id:'midea',name:'Midea',cat:'data/catalog.json',opt:'data/opt.enc.json'},{id:'reex',name:'Reex',cat:'data/reex.json',opt:'data/reex.opt.enc.json'}];
+const BRANDS=[{id:'midea',name:'Midea',cat:'data/catalog.json',opt:'data/opt.enc.json'},{id:'reex',name:'Reex',cat:'data/reex.json',opt:'data/reex.opt.enc.json'},{id:'gefest',name:'Gefest',cat:'data/gefest.json',opt:'data/gefest.opt.enc.json'}];
 function tabs(){$('#tabs').innerHTML=BRANDS.map(b=>{const n=sel().filter(x=>x.b===b.id).reduce((a,x)=>a+qty[x.id],0);return '<button class="tab'+(b.id===brand?' on':'')+'" data-b="'+b.id+'">'+b.name+(n?' · '+n:'')+'</button>'}).join('')}
 $('#tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){brand=t.dataset.b;grp='Все';qs='';$('#s').value='';chips();draw();tabs()}};
 Promise.all(BRANDS.map(b=>fetch(b.cat+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>({b,j})).catch(()=>null))).then(res=>{
