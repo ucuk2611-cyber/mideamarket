@@ -27,7 +27,7 @@ label{font-size:12px;color:#5a6572;display:block}
 </style></head>
 <body>
 <header>
-<select id="br"><option value="midea">Midea</option><option value="reex">Reex</option></select>
+<select id="br"><option value="midea">Midea</option><option value="reex">Reex</option><option value="gefest">Gefest</option></select>
 <button id="dir" class="g">Открыть папку сайта</button>
 <label class="bl" style="margin:0">Загрузить catalog.json<input id="file" type="file" accept=".json" hidden></label>
 <button id="add" disabled>+ Добавить товар</button>
@@ -53,7 +53,7 @@ async function unseal(o,u,p){const k=await dkey(u,p,a2b(o.s));return JSON.parse(
 async function seal(m,u,p){const s=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await dkey(u,p,s);return{v:1,s:b2a(s),i:b2a(iv),d:b2a(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,_en.encode(JSON.stringify(m))))}}
 
 let W={},OK=false,warn='',CR=null;
-const BR={midea:{cat:'data/catalog.json',opt:'data/opt.enc.json'},reex:{cat:'data/reex.json',opt:'data/reex.opt.enc.json'}};let cur='midea';
+const BR={midea:{cat:'data/catalog.json',opt:'data/opt.enc.json'},reex:{cat:'data/reex.json',opt:'data/reex.opt.enc.json'},gefest:{cat:'data/gefest.json',opt:'data/gefest.opt.enc.json'}};let cur='midea';
 async function loadOpt(){W={};OK=false;warn='';let o;
  try{o=JSON.parse(await(await rd(BR[cur].opt)).text())}catch(e){OK=true;if(CR){$('#lu').value=CR[0];$('#lp').value=CR[1]}else warn=' Оптового файла пока нет: задайте логин и пароль для оптовых цен ниже.';return}
  if(CR){try{W=await unseal(o,CR[0],CR[1]);OK=true;$('#lu').value=CR[0];$('#lp').value=CR[1];return}catch(e){}}
