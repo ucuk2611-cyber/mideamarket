@@ -40,6 +40,8 @@ label{font-size:12px;color:#5a6572;display:block}
 <div><label>Номер WhatsApp для заказов (только цифры, например 79991234567)</label><input id="wa" inputmode="numeric"></div>
 <div class="cr" hidden><label>Логин для оптовых цен</label><input id="lu" autocomplete="off"></div>
 <div class="cr" hidden><label>Пароль для оптовых цен (длинный, от 10 знаков)</label><input id="lp" autocomplete="off"></div>
+<div class="cr" hidden><label>Логин менеджера (вход для формирования предложений)</label><input id="ml" autocomplete="off"></div>
+<div class="cr" hidden><label>Пароль менеджера (пусто = не менять)</label><input id="mp" autocomplete="off"></div>
 </div>
 <datalist id="gl"></datalist>
 <div id="rows"></div>
@@ -105,7 +107,10 @@ $('#save').onclick=async()=>{S.set.title=$('#ttl').value.trim();S.set.wa=$('#wa'
  S.groups=[...new Set((S.groups||[]).concat(S.items.map(x=>x.g)))].filter(g=>g&&S.items.some(x=>x.g===g));
  const used=Object.keys(pend).filter(k=>S.items.some(x=>x.i===k)),json=JSON.stringify(S,null,1);
  try{
-  if(dir){for(const k of used)await wr(k,pend[k]);await wr(BR[cur].cat,json);let ex='';if(OK){const u=$('#lu').value.trim(),p=$('#lp').value.trim();if(u&&p){const m={};S.items.forEach(x=>{if(W[x.id]>0)m[x.id]=W[x.id]});await wr(BR[cur].opt,JSON.stringify(await seal(m,u,p)))}else ex=' Внимание: логин и пароль для оптовых цен не заданы, оптовые цены не сохранены.'}msg('Сохранено в папку сайта.'+ex+' Теперь загрузите обновлённую папку на хостинг.')}
+  if(dir){for(const k of used)await wr(k,pend[k]);await wr(BR[cur].cat,json);let ex='';if(OK){const u=$('#lu').value.trim(),p=$('#lp').value.trim();if(u&&p){const m={};S.items.forEach(x=>{if(W[x.id]>0)m[x.id]=W[x.id]});await wr(BR[cur].opt,JSON.stringify(await seal(m,u,p)));const ml=$('#ml').value.trim(),mp=$('#mp').value.trim();
+ if(ml&&mp){await wr('data/manager.json',JSON.stringify(await seal({u,p},ml,mp)));ex+=' Менеджерский вход обновлён.';$('#ml').value='';$('#mp').value=''}
+ else if(CR&&(u!==CR[0]||p!==CR[1]))ex+=' Вы изменили оптовые логин или пароль: задайте менеджерские логин и пароль заново, иначе менеджерский вход не откроет оптовые цены.';
+ CR=[u,p]}else ex=' Внимание: логин и пароль для оптовых цен не заданы, оптовые цены не сохранены.'}msg('Сохранено в папку сайта.'+ex+' Теперь загрузите обновлённую папку на хостинг.')}
   else{const z=new JSZip();z.file(BR[cur].cat,json);used.forEach(k=>z.file(k,pend[k]));
    const a=document.createElement('a');a.href=URL.createObjectURL(await z.generateAsync({type:'blob'}));a.download='catalog-update.zip';a.click();
    msg('Скачан архив catalog-update.zip. Распакуйте его в папку сайта с заменой файлов и загрузите на хостинг.')}

@@ -82,11 +82,16 @@ header input{max-width:520px}
 .tabs{display:flex;gap:4px;margin:0 0 8px}
 .tab{flex:1;padding:9px 6px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
 .tab.on{color:var(--ac);border-bottom-color:var(--ac)}
+.lg.del{color:#b42318;border-color:#f1c0bd}
+#kpm{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+#kpm[hidden]{display:none}
+.box{max-height:92vh;overflow:auto}
+select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 </style>
 </head>
 <body>
 <header>
-<div class="top"><h1>Каталог встраиваемой техники</h1><button class="lg" id="lg" hidden>Оптовый вход</button></div>
+<div class="top"><h1>Каталог встраиваемой техники</h1><div style="display:flex;gap:6px;flex-shrink:0"><button class="lg" id="px" hidden></button><button class="lg" id="lg" hidden>Вход</button></div></div>
 <div class="tabs" id="tabs"></div>
 <input id="s" type="search" placeholder="Поиск по модели или названию" autocomplete="off">
 <div class="chips" id="chips"></div>
@@ -95,12 +100,13 @@ header input{max-width:520px}
 <div class="bar"><div><div style="font-size:12px;color:var(--mut)" id="cnt">Ничего не выбрано</div><b id="tot">0 ₽</b></div><button class="btn" id="open">Мой заказ</button></div>
 
 <section id="ord"><div class="in">
-<h1>Ваш заказ</h1>
+<div class="top"><h1>Ваш заказ</h1><button class="lg del" id="clr">Очистить корзину</button></div>
 <div id="lines"></div>
 <input id="nm" placeholder="Ваше имя">
 <input id="ph" type="tel" placeholder="Телефон">
 <textarea id="cm" rows="2" placeholder="Комментарий (необязательно)"></textarea>
 <div class="acts">
+<button class="btn" id="kp" hidden>Предложение для клиента (PDF)</button>
 <button class="btn" id="pdf">Скачать PDF</button>
 <button class="btn g" id="xls">Скачать Excel</button>
 <a class="btn g" id="wa" target="_blank" rel="noopener">Отправить списком в WhatsApp</a>
@@ -108,7 +114,8 @@ header input{max-width:520px}
 </div>
 <div id="msg"></div>
 </div></section>
-<div id="lgm" hidden><div class="box"><h2 style="margin:0;font-size:17px">Вход для оптовых клиентов</h2><input id="lu" placeholder="Логин" autocomplete="username" autocapitalize="none"><input id="lp" type="password" placeholder="Пароль" autocomplete="current-password"><button class="btn" id="lgo">Войти</button><button class="btn g" id="lgc">Отмена</button><div id="lgmsg" style="font-size:13px;color:var(--mut);min-height:18px"></div></div></div>
+<div id="lgm" hidden><div class="box"><h2 style="margin:0;font-size:17px">Вход</h2><input id="lu" placeholder="Логин" autocomplete="username" autocapitalize="none"><input id="lp" type="password" placeholder="Пароль" autocomplete="current-password"><button class="btn" id="lgo">Войти</button><button class="btn g" id="lgc">Отмена</button><div id="lgmsg" style="font-size:13px;color:var(--mut);min-height:18px"></div></div></div>
+<div id="kpm" hidden><div class="box"><h2 style="margin:0;font-size:17px">Предложение для клиента</h2><input id="kn" placeholder="Для кого (имя или компания)"><input id="kc" placeholder="Ваши контакты (компания, телефон)"><label id="kpxw" hidden style="font-size:13px;color:var(--mut)">Цены в предложении<select id="kpx"><option value="0">Розничные</option><option value="1">Оптовые, с НДС</option></select></label><textarea id="kt" rows="3" placeholder="Условия или примечание (необязательно)"></textarea><button class="btn" id="kgo">Скачать предложение</button><button class="btn g" id="kcc">Отмена</button><div id="kmsg" style="font-size:13px;color:var(--mut);min-height:18px"></div></div></div>
 <div id="lb" hidden><img alt=""><div class="cap"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -163,21 +170,33 @@ const a2b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function dkey(u,p,salt){const k=await crypto.subtle.importKey('raw',_en.encode(u.trim().toLowerCase()+'\n'+p.trim()),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function unseal(o,u,p){const k=await dkey(u,p,a2b(o.s));return JSON.parse(_de.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a2b(o.i)},k,a2b(o.d))))}
 async function seal(m,u,p){const s=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await dkey(u,p,s);return{v:1,s:b2a(s),i:b2a(iv),d:b2a(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,_en.encode(JSON.stringify(m))))}}
-let W=null,OPTS=[];
-const pr=x=>(W&&W[x.id]>0)?W[x.id]:x.p;
-function mode(){const b=$('#lg');b.textContent=W?'Опт · Выйти':'Оптовый вход';b.classList.toggle('on',!!W);draw();bar();if($('#ord').style.display==='block')lines()}
+let W=null,OPTS=[],MGRF=null,MGR=false,useW=false;
+const wholesale=()=>!!(W&&useW);
+const pr=x=>(wholesale()&&W[x.id]>0)?W[x.id]:x.p;
+function mode(){const b=$('#lg');b.textContent=MGR?'Менеджер · Выйти':W?'Опт · Выйти':'Вход';b.classList.toggle('on',!!(W||MGR));
+ $('#px').hidden=!(MGR&&W);$('#px').textContent=useW?'Цены: опт':'Цены: розница';$('#kp').hidden=!MGR;
+ draw();bar();if($('#ord').style.display==='block')lines()}
 async function unsealAll(u,p){const r=await Promise.allSettled(OPTS.map(o=>unseal(o,u,p)));const ok=r.filter(x=>x.status==='fulfilled').map(x=>x.value);if(!ok.length)throw new Error('bad');return Object.assign({},...ok)}
+function store(k,v){try{const a=JSON.parse(localStorage.getItem('midea_auth2')||'{}');if(v)a[k]=v;else delete a[k];localStorage.setItem('midea_auth2',JSON.stringify(a))}catch(e){}}
+async function tryOpt(u,p){W=await unsealAll(u,p);useW=true}
+async function tryMgr(u,p){const c=await unseal(MGRF,u,p);MGR=true;useW=false;try{W=await unsealAll(c.u,c.p)}catch(e){}}
 async function loadOpt(){OPTS=[];for(const b of BRANDS){try{const r=await fetch(b.opt+'?'+Date.now());if(r.ok)OPTS.push(await r.json())}catch(e){}}
- $('#lg').hidden=!OPTS.length;if(!OPTS.length)return;
- try{const a=JSON.parse(localStorage.getItem('midea_auth')||'null');if(a){W=await unsealAll(a[0],a[1]);mode()}}catch(e){W=null}}
-$('#lg').onclick=()=>{if(W){W=null;try{localStorage.removeItem('midea_auth')}catch(e){}mode()}else{$('#lgm').hidden=false;$('#lgmsg').textContent='';$('#lu').focus()}};
+ try{const r=await fetch('data/manager.json?'+Date.now());MGRF=r.ok?await r.json():null}catch(e){MGRF=null}
+ $('#lg').hidden=!(OPTS.length||MGRF);if(!OPTS.length&&!MGRF)return;
+ let a={};try{a=JSON.parse(localStorage.getItem('midea_auth2')||'{}');const o=JSON.parse(localStorage.getItem('midea_auth')||'null');if(o&&!a.opt)a.opt=o}catch(e){}
+ try{if(a.opt&&OPTS.length)await tryOpt(a.opt[0],a.opt[1])}catch(e){W=null}
+ try{if(a.mgr&&MGRF){await tryMgr(a.mgr[0],a.mgr[1]);useW=localStorage.getItem('midea_usew')==='1'&&!!W}}catch(e){MGR=false}
+ if(W||MGR)mode()}
+$('#lg').onclick=()=>{if(W||MGR){W=null;MGR=false;useW=false;store('opt',null);store('mgr',null);try{localStorage.removeItem('midea_auth')}catch(e){}mode()}else{$('#lgm').hidden=false;$('#lgmsg').textContent='';$('#lu').focus()}};
+$('#px').onclick=()=>{useW=!useW;try{localStorage.setItem('midea_usew',useW?'1':'0')}catch(e){}mode()};
 $('#lgc').onclick=()=>{$('#lgm').hidden=true};
+function loginDone(){$('#lgm').hidden=true;$('#lp').value='';mode()}
 async function doLogin(){const m=$('#lgmsg'),u=$('#lu').value,p=$('#lp').value;
  if(!u.trim()||!p.trim()){m.textContent='Введите логин и пароль.';return}
  if(!window.crypto||!crypto.subtle){m.textContent='Вход работает только на защищённой странице (https).';return}
  m.textContent='Проверяю…';
- try{W=await unsealAll(u,p);try{localStorage.setItem('midea_auth',JSON.stringify([u,p]))}catch(e){}$('#lgm').hidden=true;$('#lp').value='';mode()}
- catch(e){W=null;m.textContent='Неверный логин или пароль.'}}
+ try{await tryOpt(u,p);store('opt',[u,p]);loginDone()}
+ catch(e){try{if(!MGRF)throw 0;await tryMgr(u,p);store('mgr',[u,p]);loginDone()}catch(x){m.textContent='Неверный логин или пароль.'}}}
 $('#lgo').onclick=doLogin;$('#lp').onkeydown=e=>{if(e.key==='Enter')doLogin()};
 
 function bar(){const n=sel().reduce((a,x)=>a+qty[x.id],0);
@@ -245,7 +264,7 @@ async function makePdf(){
   doc.setDrawColor(215);doc.line(L,y+h-.5,R,y+h-.5);y+=h});
  if(y+22>284){doc.addPage();y=14}
  doc.setFont('PF','bold');doc.setFontSize(13);doc.setTextColor(0);doc.text('Итого: '+pm(total()),R,y+7,{align:'right'});
- doc.setFont('PF','normal');doc.setFontSize(8.5);doc.setTextColor(100);doc.text('Предварительный расчёт по '+(W?'оптовым ценам (с НДС)':'розничным ценам')+'. Наличие и итоговую стоимость подтвердит менеджер.',L,y+14);
+ doc.setFont('PF','normal');doc.setFontSize(8.5);doc.setTextColor(100);doc.text('Предварительный расчёт по '+(wholesale()?'оптовым ценам (с НДС)':'розничным ценам')+'. Наличие и итоговую стоимость подтвердит менеджер.',L,y+14);
  return doc.output('blob')}
 
 function makeXlsx(){const X=window.XLSX,a=sel(),n=a.length+1;
@@ -256,12 +275,12 @@ function makeXlsx(){const X=window.XLSX,a=sel(),n=a.length+1;
  const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Заказ');
  return new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
 
-async function giveFile(blob,name,m){
+async function giveFile(blob,name,m,who){
  const f=new File([blob],name,{type:blob.type});
  if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){
-  try{await navigator.share({files:[f]});m.textContent='Готово. Выберите WhatsApp и отправьте файл нам.';return}catch(x){if(x.name==='AbortError')return}}
+  try{await navigator.share({files:[f]});m.textContent='Готово. Выберите WhatsApp и отправьте файл '+(who||'нам')+'.';return}catch(x){if(x.name==='AbortError')return}}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
- m.textContent='Файл сохранён на устройство. Отправьте его нам.'}
+ m.textContent='Файл сохранён на устройство. Отправьте его '+(who||'нам')+'.'}
 const fname=ext=>'Заказ_'+($('#nm').value||'клиент').replace(/[^\wА-Яа-яЁё-]+/g,'_')+'.'+ext;
 function run(btn,label,job){return async()=>{const m=$('#msg');m.textContent='';
  if(!sel().length){m.textContent='Сначала выберите позиции в каталоге.';return}
@@ -271,6 +290,80 @@ function run(btn,label,job){return async()=>{const m=$('#msg');m.textContent='';
 $('#pdf').onclick=run($('#pdf'),'Скачать PDF',async m=>{if(!window.jspdf)throw new Error('нет модуля PDF');
  const blob=await Promise.race([makePdf(),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),45000))]);await giveFile(blob,fname('pdf'),m)});
 $('#xls').onclick=run($('#xls'),'Скачать Excel',async m=>{if(!window.XLSX)throw new Error('нет модуля Excel');await giveFile(makeXlsx(),fname('xlsx'),m)});
+
+async function makeOffer(o){
+ const {jsPDF}=window.jspdf,a=sel(),pics={};
+ if(!FONTS)FONTS=await Promise.all([b64('fonts/pdf-regular.ttf'),b64('fonts/pdf-bold.ttf')]);
+ await Promise.all(a.filter(x=>x.i).map(async x=>{try{pics[x.id]=await pic(x.i)}catch(e){}}));
+ const doc=new jsPDF({unit:'mm',format:'a4'}),L=14,R=196,AC=[11,87,208],GR=[90,101,114],wh=wholesale(),date=new Date().toLocaleDateString('ru-RU');
+ doc.addFileToVFS('pf-r.ttf',FONTS[0]);doc.addFont('pf-r.ttf','PF','normal');
+ doc.addFileToVFS('pf-b.ttf',FONTS[1]);doc.addFont('pf-b.ttf','PF','bold');
+ const F=(b,s,c)=>{doc.setFont('PF',b?'bold':'normal');doc.setFontSize(s);const k=c||[0,0,0];doc.setTextColor(k[0],k[1],k[2])};
+ const topBar=()=>{doc.setFillColor(AC[0],AC[1],AC[2]);doc.rect(0,0,210,16,'F');F(1,13,[255,255,255]);doc.text('Коммерческое предложение',L,10.3);if(o.contact){F(0,9,[255,255,255]);doc.text(doc.splitTextToSize(o.contact,100)[0],R,10.3,{align:'right'})}};
+ const prep=(l,w)=>{F(0,10);const i=l.indexOf(': '),k=i>0&&i<46?l.slice(0,i+1):'';return{k,ls:doc.splitTextToSize(l,w-1)}};
+ const hh=b=>b.ls.length*5+1.6;
+ const put=(b,x,y)=>{b.ls.forEach((t,j)=>{if(j===0&&b.k&&t.startsWith(b.k)){F(1,10,GR);doc.text(b.k,x,y);const kw=doc.getTextWidth(b.k+' ');F(0,10);doc.text(t.slice(b.k.length).trim(),x+kw,y)}else{F(0,10);doc.text(t,x,y)}y+=5});return y+1.6};
+ a.forEach((x,i)=>{
+  if(i)doc.addPage();
+  topBar();let y=26;
+  if(i===0){F(1,12);if(o.to)doc.text(doc.splitTextToSize('Для: '+o.to,120)[0],L,y);F(0,10,GR);doc.text('Дата: '+date,R,y,{align:'right'});y+=7}
+  const bw=94,bh=124,by=y;
+  doc.setDrawColor(221,226,232);doc.setLineWidth(.3);doc.roundedRect(L,by,bw,bh,2,2);
+  const p=pics[x.id];
+  if(p){const k=Math.min((bw-8)/p.w,(bh-8)/p.h),w=p.w*k,h=p.h*k;doc.addImage(p.d,'JPEG',L+(bw-w)/2,by+(bh-h)/2,w,h)}
+  else{F(0,10,GR);doc.text('Фото по запросу',L+bw/2,by+bh/2,{align:'center'})}
+  const rx=L+bw+8,rw=R-rx;let ty=by+6;
+  F(1,16);doc.splitTextToSize(full(x),rw).forEach(t=>{doc.text(t,rx,ty);ty+=7});
+  F(0,9.5,GR);doc.splitTextToSize('Артикул: '+x.m,rw).forEach(t=>{doc.text(t,rx,ty);ty+=4.6});
+  ty+=5;F(0,9,GR);doc.text(wh?'Оптовая цена, с НДС':'Цена',rx,ty);ty+=8;
+  F(1,24,AC);doc.text(pm(pr(x)),rx,ty);
+  const n=qty[x.id];
+  if(n>1){ty+=7;F(0,10);doc.text('Количество: '+n+' шт.',rx,ty);ty+=5;F(1,11);doc.text('Сумма: '+pm(pr(x)*n),rx,ty)}
+  ty+=9;
+  const ls=fmtDesc(x.d);
+  if(ls.length){F(1,10.5,AC);doc.text('Характеристики',rx,ty);ty+=5.5}
+  let k=0;for(;k<ls.length;k++){const b=prep(ls[k],rw);if(ty+hh(b)>by+bh+1)break;ty=put(b,rx,ty)}
+  const rest=ls.slice(k);
+  if(rest.length){
+   let cy=by+bh+9;F(1,10.5,AC);doc.text('Дополнительно',L,cy);doc.setDrawColor(AC[0],AC[1],AC[2]);doc.line(L,cy+1.8,R,cy+1.8);cy+=7.5;
+   const cw=(R-L-8)/2,bs=rest.map(l=>prep(l,cw)),tot=bs.reduce((s,b)=>s+hh(b),0);
+   let c1=cy,c2=cy,acc=0;
+   bs.forEach(b=>{if(acc<tot/2)c1=put(b,L,c1);else c2=put(b,L+cw+8,c2);acc+=hh(b)})}
+ });
+ if(a.length>1||qty[a[0].id]>1||o.note){
+  doc.addPage();topBar();let y=28;
+  F(1,14);doc.text('Сводка предложения',L,y);y+=8;
+  const head=()=>{F(1,9,GR);doc.text('№',L,y);doc.text('Наименование',L+9,y);doc.text('Кол-во',148,y,{align:'right'});doc.text('Цена',172,y,{align:'right'});doc.text('Сумма',R,y,{align:'right'});doc.setDrawColor(150,150,150);doc.line(L,y+2,R,y+2);y+=7};
+  head();
+  a.forEach((x,i)=>{const t=doc.splitTextToSize(full(x),100),h=t.length*4.6+3.2;
+   if(y+h>270){doc.addPage();topBar();y=28;head()}
+   F(0,9.5);doc.text(String(i+1),L,y);t.forEach((s,j)=>doc.text(s,L+9,y+j*4.6));
+   doc.text(String(qty[x.id]),148,y,{align:'right'});doc.text(pm(pr(x)),172,y,{align:'right'});F(1,9.5);doc.text(pm(pr(x)*qty[x.id]),R,y,{align:'right'});
+   doc.setDrawColor(225,225,225);doc.line(L,y+(t.length-1)*4.6+2.2,R,y+(t.length-1)*4.6+2.2);y+=h});
+  F(1,14,AC);doc.text('Итого: '+pm(total()),R,y+7,{align:'right'});y+=18;
+  if(o.note){F(1,10.5,AC);doc.text('Условия и примечания',L,y);y+=6;F(0,10);doc.splitTextToSize(o.note,R-L).forEach(s=>{doc.text(s,L,y);y+=4.8})}
+ }
+ const N=doc.getNumberOfPages();
+ for(let i=1;i<=N;i++){doc.setPage(i);doc.setDrawColor(221,226,232);doc.line(L,287,R,287);F(0,8,GR);
+  doc.text('Цены указаны в рублях'+(wh?', с НДС':'')+', актуальны на '+date+'. Наличие и сроки уточняйте.',L,292);doc.text('Стр. '+i+' из '+N,R,292,{align:'right'})}
+ return doc.output('blob')}
+
+$('#clr').onclick=()=>{if(!sel().length)return;if(!confirm('Очистить корзину? Все выбранные позиции будут удалены.'))return;qty={};keep();draw();bar();lines()};
+$('#kp').onclick=()=>{if(!sel().length){$('#msg').textContent='Сначала выберите позиции в каталоге.';return}
+ if(!$('#kn').value)$('#kn').value=$('#nm').value;
+ try{if(!$('#kc').value)$('#kc').value=localStorage.getItem('midea_contact')||''}catch(e){}
+ $('#kpxw').hidden=!W;$('#kpx').value=useW?'1':'0';$('#kmsg').textContent='';$('#kpm').hidden=false};
+$('#kpx').onchange=e=>{useW=e.target.value==='1';try{localStorage.setItem('midea_usew',useW?'1':'0')}catch(x){}mode()};
+$('#kcc').onclick=()=>{$('#kpm').hidden=true};
+$('#kgo').onclick=async()=>{const m=$('#kmsg'),b=$('#kgo');m.textContent='';
+ if(!window.jspdf){m.textContent='Модуль PDF не загрузился. Обновите страницу.';return}
+ b.disabled=true;b.textContent='Готовлю…';
+ try{const o={to:$('#kn').value.trim(),contact:$('#kc').value.trim(),note:$('#kt').value.trim()};
+  try{localStorage.setItem('midea_contact',o.contact)}catch(e){}
+  const blob=await Promise.race([makeOffer(o),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),60000))]);
+  await giveFile(blob,'Предложение_'+(o.to||'клиент').replace(/[^\wА-Яа-яЁё-]+/g,'_')+'.pdf',m,'клиенту')}
+ catch(x){console.error(x);m.textContent='Не удалось создать файл ('+(x&&x.message||'ошибка')+').'}
+ finally{b.disabled=false;b.textContent='Скачать предложение'}};
 
 $('#lb').onclick=()=>{$('#lb').hidden=true};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').hidden=true});
