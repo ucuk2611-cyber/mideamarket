@@ -82,6 +82,22 @@ header input{max-width:520px}
 .tabs{display:flex;gap:4px;margin:0 0 8px}
 .tab{flex:1;padding:9px 6px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
 .tab.on{color:var(--ac);border-bottom-color:var(--ac)}
+.pick{margin:6px 0 2px}
+.pickh{font-size:12px;color:var(--mut);margin-bottom:5px}
+.pickh b{color:var(--ink);font-weight:700}
+.sws{display:flex;flex-wrap:wrap;gap:7px;padding:3px 2px}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--sf);padding:0;cursor:pointer;box-shadow:0 0 0 1px var(--ln)}
+.sw.on{box-shadow:0 0 0 2px var(--ac)}
+.sw:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#palette{max-width:1000px;margin:10px auto 0;padding:0 10px}
+#palette .pbox{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:10px 12px}
+#palette .phd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#palette .pt{font-weight:800;font-size:13px}
+#palette .psub{color:var(--mut);font-size:12px;text-align:right}
+#palette .plist{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 2px;scroll-snap-type:x proximity}
+#palette .pitem{flex:0 0 92px;display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:9px;padding:5px;font:inherit;font-size:11px;line-height:1.2;cursor:zoom-in;scroll-snap-align:start}
+#palette img{display:block;width:78px;height:78px;object-fit:cover;border-radius:6px}
+@media (min-width:900px){#palette{max-width:1320px;padding:0 20px}}
 .lg.del{color:#b42318;border-color:#f1c0bd}
 #kpm{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
 #kpm[hidden]{display:none}
@@ -96,6 +112,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 <input id="s" type="search" placeholder="Поиск по модели или названию" autocomplete="off">
 <div class="chips" id="chips"></div>
 </header>
+<section id="palette" hidden></section>
 <main id="list"></main>
 <div class="bar"><div><div style="font-size:12px;color:var(--mut)" id="cnt">Ничего не выбрано</div><b id="tot">0 ₽</b></div><button class="btn" id="open">Мой заказ</button></div>
 
@@ -121,7 +138,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
-let D={items:[],groups:[]},byId={};const TAG={midea:'',reex:'REEX ',gefest:'GEFEST '};let brand='midea',G={};
+let D={items:[],groups:[]},byId={},UCOLORS=[],picked={};const TAG={midea:'',reex:'REEX ',gefest:'GEFEST ',ulstone:'UL-STONE '};let brand='midea',G={};
 let WA='';
 const $=s=>document.querySelector(s);
 const money=n=>n.toLocaleString('ru-RU')+'\u00a0₽';
@@ -129,7 +146,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let qty={},grp='Все',qs='';
 try{qty=JSON.parse(localStorage.getItem('midea_q')||'{}')}catch(e){}
 const keep=()=>{try{localStorage.setItem('midea_q',JSON.stringify(qty))}catch(e){}};
-const sel=()=>D.items.filter(x=>qty[x.id]>0);
+const sell=()=>D.items.flatMap(x=>x.v||[x]);
+const sel=()=>sell().filter(x=>qty[x.id]>0);
 const total=()=>sel().reduce((a,x)=>a+pr(x)*qty[x.id],0);
 
 function fmtDesc(s){
@@ -161,7 +179,7 @@ function fmtDesc(s){
   }else x=x.replace(/\s*:\s*/,': ');
   return x.charAt(0).toUpperCase()+x.slice(1)})}
 
-const full=x=>(x.t?x.t+' ':'')+(TAG[x.b]||'')+x.m;
+const full=x=>(x.t?x.t+' ':'')+(TAG[x.b]||'')+x.m+(x.c?' · '+x.c:'');
 function descHtml(d){return fmtDesc(d).map(l=>{const i=l.indexOf(': ');return i>0&&i<46?'<div><span class="k">'+esc(l.slice(0,i))+':</span> '+esc(l.slice(i+2))+'</div>':'<div>'+esc(l)+'</div>'}).join('')}
 
 const _en=new TextEncoder(),_de=new TextDecoder();
@@ -180,7 +198,7 @@ async function unsealAll(u,p){const r=await Promise.allSettled(OPTS.map(o=>unsea
 function store(k,v){try{const a=JSON.parse(localStorage.getItem('midea_auth2')||'{}');if(v)a[k]=v;else delete a[k];localStorage.setItem('midea_auth2',JSON.stringify(a))}catch(e){}}
 async function tryOpt(u,p){W=await unsealAll(u,p);useW=true}
 async function tryMgr(u,p){const c=await unseal(MGRF,u,p);MGR=true;useW=false;try{W=await unsealAll(c.u,c.p)}catch(e){}}
-async function loadOpt(){OPTS=[];for(const b of BRANDS){try{const r=await fetch(b.opt+'?'+Date.now());if(r.ok)OPTS.push(await r.json())}catch(e){}}
+async function loadOpt(){OPTS=[];for(const b of BRANDS){try{if(!b.opt)continue;const r=await fetch(b.opt+'?'+Date.now());if(r.ok)OPTS.push(await r.json())}catch(e){}}
  try{const r=await fetch('data/manager.json?'+Date.now());MGRF=r.ok?await r.json():null}catch(e){MGRF=null}
  $('#lg').hidden=!(OPTS.length||MGRF);if(!OPTS.length&&!MGRF)return;
  let a={};try{a=JSON.parse(localStorage.getItem('midea_auth2')||'{}');const o=JSON.parse(localStorage.getItem('midea_auth')||'null');if(o&&!a.opt)a.opt=o}catch(e){}
@@ -201,22 +219,31 @@ $('#lgo').onclick=doLogin;$('#lp').onkeydown=e=>{if(e.key==='Enter')doLogin()};
 
 function bar(){const n=sel().reduce((a,x)=>a+qty[x.id],0);
  $('#cnt').textContent=n?'Выбрано: '+n+' шт.':'Ничего не выбрано';$('#tot').textContent=money(total());tabs()}
-function upd(id){const r=document.querySelector('.it[data-id="'+id+'"]');
- if(r){r.querySelector('.q span').textContent=qty[id]||0;r.classList.toggle('sel',qty[id]>0)}
+function variant(x){if(!x||!x.v||!x.v.length)return null;let i=picked[x.id];if(!(i>=0&&i<x.v.length)){i=x.v.findIndex(v=>qty[v.id]>0);if(i<0)i=0;picked[x.id]=i}return x.v[i]}
+function upd(id){const r=document.querySelector('.it[data-id="'+id+'"]');const x=byId[id];
+ if(r){const v=x&&x.v?variant(x):null;r.querySelector('.q span').textContent=(v?qty[v.id]:qty[id])||0;r.classList.toggle('sel',x&&x.v?x.v.some(z=>qty[z.id]>0):(qty[id]||0)>0)}
  keep();bar();if($('#ord').style.display==='block')lines()}
-function chg(id,dlt){qty[id]=Math.max(0,(qty[id]||0)+dlt);if(!qty[id])delete qty[id];upd(id)}
+function chg(id,dlt){const x=byId[id],host=x&&x.baseId||id;qty[id]=Math.max(0,(qty[id]||0)+dlt);if(!qty[id])delete qty[id];upd(host)}
 
-function row(x){return '<article class="it'+(x.id==='combo'?' promo':'')+(qty[x.id]?' sel':'')+'" data-id="'+x.id+'">'+(x.i?'<img src="'+esc(x.i)+'" alt="" loading="lazy">':'<div class="ph"></div>')+'<div class="bd"><div class="m">'+esc(x.m)+(x.n?'<span class="nw">Новинка</span>':'')+'</div><div class="t">'+esc(x.t)+'</div><div class="d"><div class="dl">'+descHtml(x.d)+'</div></div><div class="row"><span class="pr">'+money(pr(x))+'</span><div class="q"><button data-a="-1" aria-label="Меньше">−</button><span>'+(qty[x.id]||0)+'</span><button data-a="1" aria-label="Больше">+</button></div></div></div></article>'}
-function draw(){const k=qs.trim().toLowerCase();
- const a=D.items.filter(x=>x.b===brand&&(grp==='Все'||x.g===grp)&&(!k||(x.m+' '+x.t+' '+x.d).toLowerCase().includes(k)));
- $('#list').innerHTML=a.length?a.map(row).join(''):'<p style="padding:14px;color:var(--mut)">Ничего не найдено. Измените запрос или выберите другую категорию.</p>'}
+function row(x){const vv=x.v||[],v=vv.length?variant(x):null,im=v?v.i:x.i,n=v?qty[v.id]||0:qty[x.id]||0,any=vv.length?vv.some(z=>qty[z.id]>0):n>0;let colors='';
+ if(vv.length){const idx=vv.indexOf(v);colors='<div class="pick"><div class="pickh">Цвет: <b class="cname">'+esc(v.k)+'</b></div><div class="sws" role="group" aria-label="Цвет">'+vv.map((z,i)=>'<button type="button" class="sw'+(i===idx?' on':'')+'" style="background:'+esc(z.h)+'" title="'+esc(z.k)+'" aria-label="'+esc(z.k)+'" aria-pressed="'+(i===idx)+'" data-v="'+i+'"></button>').join('')+'</div></div>'}
+ return '<article class="it'+(x.id==='combo'?' promo':'')+(any?' sel':'')+'" data-id="'+esc(x.id)+'">'+(im?'<img src="'+esc(im)+'" alt="'+esc(x.m+(v?' · '+v.k:''))+'" loading="lazy">':'<div class="ph"></div>')+'<div class="bd"><div class="m">'+esc(x.m)+(x.n?'<span class="nw">Новинка</span>':'')+'</div><div class="t">'+esc(x.t)+'</div>'+colors+'<div class="d"><div class="dl">'+descHtml(x.d)+'</div></div><div class="row"><span class="pr">'+money(pr(v||x))+'</span><div class="q"><button type="button" data-a="-1" aria-label="Меньше">−</button><span>'+n+'</span><button type="button" data-a="1" aria-label="Больше">+</button></div></div></div></article>'}
+function draw(){const k=qs.trim().toLowerCase().replace(/ё/g,'е').replace(/[^0-9a-zа-я]+/g,'');
+ const a=D.items.filter(x=>{const t=(x.m+' '+x.t+' '+x.d+(x.v?' '+x.v.map(v=>v.k).join(' '):'')).toLowerCase().replace(/ё/g,'е').replace(/[^0-9a-zа-я]+/g,'');return x.b===brand&&(grp==='Все'||x.g===grp)&&(!k||t.includes(k))});
+ $('#list').innerHTML=a.length?a.map(row).join(''):'<p style="padding:14px;color:var(--mut)">Ничего не найдено. Измените запрос или выберите другую категорию.</p>';palette()}
 function chips(){$('#chips').innerHTML=['Все'].concat(G[brand]||[]).map(g=>'<button class="chip'+(g===grp?' on':'')+'" data-g="'+esc(g)+'">'+esc(g)+'</button>').join('')}
+function palette(){const p=$('#palette');if(brand!=='ulstone'||!UCOLORS.length){p.hidden=true;return}
+ if(!p.dataset.ready){p.innerHTML='<div class="pbox"><div class="phd"><div class="pt">Цвета вблизи</div><div class="psub">Нажмите на образец, чтобы увеличить</div></div><div class="plist">'+UCOLORS.map(c=>'<button type="button" class="pitem" data-p="'+esc(c.i)+'" data-n="'+esc(c.k)+'"><img src="'+esc(c.i)+'" alt="Цвет: '+esc(c.k)+'" loading="lazy"><span>'+esc(c.k)+'</span></button>').join('')+'</div></div>';p.dataset.ready='1'}
+ p.hidden=false}
 $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(b){grp=b.dataset.g;chips();draw()}};
 $('#s').oninput=e=>{qs=e.target.value;draw()};
 $('#list').onclick=e=>{const r=e.target.closest('.it');if(!r)return;
- if(e.target.tagName==='IMG'){const x=byId[r.dataset.id];$('#lb img').src=x.i;$('#lb .cap').textContent=full(x)+' · '+money(pr(x));$('#lb').hidden=false;return}
+ const x=byId[r.dataset.id];if(!x)return;
+ const sw=e.target.closest('.sw');
+ if(sw&&x.v){const i=+sw.dataset.v,v=x.v[i];if(!v)return;picked[x.id]=i;const im=r.querySelector('img');if(im){im.src=v.i;im.alt=x.m+' · '+v.k}const cn=r.querySelector('.cname');if(cn)cn.textContent=v.k;r.querySelectorAll('.sw').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false')});r.querySelector('.q span').textContent=qty[v.id]||0;r.classList.toggle('sel',x.v.some(z=>qty[z.id]>0));return}
+ if(e.target.tagName==='IMG'){const v=x.v?variant(x):x;$('#lb img').src=v.i;$('#lb .cap').textContent=full(v)+' · '+money(pr(v));$('#lb').hidden=false;return}
  const b=e.target.closest('button[data-a]');
- if(b)chg(r.dataset.id,+b.dataset.a);else if(e.target.closest('.d'))e.target.closest('.d').classList.toggle('open')};
+ if(b){const v=x.v?variant(x):x;chg(v.id,+b.dataset.a)}else if(e.target.closest('.d'))e.target.closest('.d').classList.toggle('open')};
 
 function lines(){const a=sel();
  $('#lines').innerHTML=a.length?a.map(x=>'<div class="ln" data-id="'+x.id+'"><div style="min-width:0"><div class="m">'+esc(full(x))+'</div><div class="t">'+money(pr(x))+' × '+qty[x.id]+' = '+money(pr(x)*qty[x.id])+'</div></div><div class="q"><button data-a="-1" aria-label="Меньше">−</button><span>'+qty[x.id]+'</span><button data-a="1" aria-label="Больше">+</button></div></div>').join('')+'<div style="text-align:right;font-size:18px;font-weight:800;margin-top:6px">Итого: '+money(total())+'</div>':'<p style="color:var(--mut)">Пока ничего не выбрано. Вернитесь в каталог и нажмите «+» у нужных позиций.</p>';
@@ -364,20 +391,26 @@ $('#kgo').onclick=async()=>{const m=$('#kmsg'),b=$('#kgo');m.textContent='';
  finally{b.disabled=false;b.textContent='Скачать предложение'}};
 
 $('#lb').onclick=()=>{$('#lb').hidden=true};
+$('#palette').onclick=e=>{const b=e.target.closest('.pitem');if(b){$('#lb img').src=b.dataset.p;$('#lb .cap').textContent='Цвет вблизи · '+b.dataset.n;$('#lb').hidden=false}};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').hidden=true});
 
-const BRANDS=[{id:'midea',name:'Midea',cat:'data/catalog.json',opt:'data/opt.enc.json'},{id:'reex',name:'Reex',cat:'data/reex.json',opt:'data/reex.opt.enc.json'},{id:'gefest',name:'Gefest',cat:'data/gefest.json',opt:'data/gefest.opt.enc.json'}];
+const BRANDS=[{id:'midea',name:'Midea',cat:'data/catalog.json',opt:'data/opt.enc.json'},{id:'reex',name:'Reex',cat:'data/reex.json',opt:'data/reex.opt.enc.json'},{id:'gefest',name:'Gefest',cat:'data/gefest.json',opt:'data/gefest.opt.enc.json'},{id:'ulstone',name:'UL-STONE',cat:'data/ulstone.json'}];
 function tabs(){$('#tabs').innerHTML=BRANDS.map(b=>{const n=sel().filter(x=>x.b===b.id).reduce((a,x)=>a+qty[x.id],0);return '<button class="tab'+(b.id===brand?' on':'')+'" data-b="'+b.id+'">'+b.name+(n?' · '+n:'')+'</button>'}).join('')}
 $('#tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){brand=t.dataset.b;grp='Все';qs='';$('#s').value='';chips();draw();tabs()}};
 Promise.all(BRANDS.map(b=>fetch(b.cat+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>({b,j})).catch(()=>null))).then(res=>{
  res=res.filter(Boolean);if(!res.length)throw 0;
  D={items:[],groups:[]};G={};
- res.forEach(({b,j})=>{const its=(j.items||[]).map(x=>Object.assign({},x,{b:b.id})),gs=j.groups||[],used=[...new Set(its.map(x=>x.g))];
-  G[b.id]=gs.filter(g=>used.includes(g)).concat(used.filter(g=>!gs.includes(g)));
-  its.sort((p,q)=>G[b.id].indexOf(p.g)-G[b.id].indexOf(q.g));D.items=D.items.concat(its);
-  if(!WA&&j.set&&j.set.wa)WA=j.set.wa});
+ res.forEach(({b,j})=>{
+   if(j.colors)UCOLORS=j.colors;
+   const its=(j.items||[]).map(x=>{const it=Object.assign({},x,{b:b.id});
+    if(x.v)it.v=x.v.map(z=>{const v=Object.assign({},it,{id:z.id,i:z.i,c:z.k,k:z.k,h:z.h,baseId:it.id});delete v.v;return v});
+    return it});
+   const gs=j.groups||[],used=[...new Set(its.map(x=>x.g))];
+   G[b.id]=gs.filter(g=>used.includes(g)).concat(used.filter(g=>!gs.includes(g)));
+   its.sort((p,q)=>G[b.id].indexOf(p.g)-G[b.id].indexOf(q.g));D.items=D.items.concat(its);
+   if(!WA&&j.set&&j.set.wa)WA=j.set.wa});
  TITLE='Каталог встраиваемой техники';
- byId=Object.fromEntries(D.items.map(x=>[x.id,x]));
+ byId=Object.fromEntries(D.items.flatMap(x=>x.v?[x,...x.v]:[x]).map(x=>[x.id,x]));
  Object.keys(qty).forEach(k=>{if(!byId[k]||!(qty[k]>0))delete qty[k]});
  if(!G[brand])brand=res[0].b.id;
  chips();draw();bar();loadOpt()}).catch(()=>{$('#list').innerHTML='<p style="padding:14px">Не удалось загрузить каталог. Откройте сайт по ссылке с хостинга, а не как файл на компьютере.</p>'});
