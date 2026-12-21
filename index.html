@@ -190,7 +190,7 @@ async function unseal(o,u,p){const k=await dkey(u,p,a2b(o.s));return JSON.parse(
 async function seal(m,u,p){const s=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await dkey(u,p,s);return{v:1,s:b2a(s),i:b2a(iv),d:b2a(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,_en.encode(JSON.stringify(m))))}}
 let W=null,OPTS=[],MGRF=null,MGR=false,useW=false;
 const wholesale=()=>!!(W&&useW);
-const pr=x=>(wholesale()&&W[x.id]>0)?W[x.id]:x.p;
+const pr=x=>{if(!wholesale())return x.p;if(W[x.id]>0)return W[x.id];if(x.w>0)return x.w;return x.p};
 function mode(){const b=$('#lg');b.textContent=MGR?'Менеджер · Выйти':W?'Опт · Выйти':'Вход';b.classList.toggle('on',!!(W||MGR));
  $('#px').hidden=!(MGR&&W);$('#px').textContent=useW?'Цены: опт':'Цены: розница';$('#kp').hidden=!MGR;
  draw();bar();if($('#ord').style.display==='block')lines()}
