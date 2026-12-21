@@ -79,8 +79,9 @@ header input{max-width:520px}
 #lgm{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
 #lgm[hidden]{display:none}
 .box{background:var(--sf);border-radius:14px;padding:18px;width:100%;max-width:360px;display:grid;gap:10px}
-.tabs{display:flex;gap:4px;margin:0 0 8px}
-.tab{flex:1;padding:9px 6px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.tabs{display:flex;gap:4px;margin:0 0 8px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;padding:9px 10px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);font:inherit;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
 .tab.on{color:var(--ac);border-bottom-color:var(--ac)}
 .pick{margin:6px 0 2px}
 .pickh{font-size:12px;color:var(--mut);margin-bottom:5px}
@@ -138,7 +139,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
-let D={items:[],groups:[]},byId={},UCOLORS=[],picked={};const TAG={midea:'',reex:'REEX ',gefest:'GEFEST ',ulstone:'UL-STONE '};let brand='midea',G={};
+let D={items:[],groups:[]},byId={},UCOLORS=[],picked={};const TAG={midea:'',reex:'REEX ',gefest:'GEFEST ',ulstone:'UL-STONE ',kuppersberg:'Kuppersberg '};let brand='midea',G={};
 let WA='';
 const $=s=>document.querySelector(s);
 const money=n=>n.toLocaleString('ru-RU')+'\u00a0₽';
@@ -394,7 +395,7 @@ $('#lb').onclick=()=>{$('#lb').hidden=true};
 $('#palette').onclick=e=>{const b=e.target.closest('.pitem');if(b){$('#lb img').src=b.dataset.p;$('#lb .cap').textContent='Цвет вблизи · '+b.dataset.n;$('#lb').hidden=false}};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').hidden=true});
 
-const BRANDS=[{id:'midea',name:'Midea',cat:'data/catalog.json',opt:'data/opt.enc.json'},{id:'reex',name:'Reex',cat:'data/reex.json',opt:'data/reex.opt.enc.json'},{id:'gefest',name:'Gefest',cat:'data/gefest.json',opt:'data/gefest.opt.enc.json'},{id:'ulstone',name:'UL-STONE',cat:'data/ulstone.json'}];
+const BRANDS=[{id:'midea',name:'Midea',cat:'data/catalog.json',opt:'data/opt.enc.json'},{id:'reex',name:'Reex',cat:'data/reex.json',opt:'data/reex.opt.enc.json'},{id:'gefest',name:'Gefest',cat:'data/gefest.json',opt:'data/gefest.opt.enc.json'},{id:'ulstone',name:'UL-STONE',cat:'data/ulstone.json'},{id:'kuppersberg',name:'Kuppersberg',cat:'data/kuppersberg.json'}];
 function tabs(){$('#tabs').innerHTML=BRANDS.map(b=>{const n=sel().filter(x=>x.b===b.id).reduce((a,x)=>a+qty[x.id],0);return '<button class="tab'+(b.id===brand?' on':'')+'" data-b="'+b.id+'">'+b.name+(n?' · '+n:'')+'</button>'}).join('')}
 $('#tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){brand=t.dataset.b;grp='Все';qs='';$('#s').value='';chips();draw();tabs()}};
 Promise.all(BRANDS.map(b=>fetch(b.cat+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>({b,j})).catch(()=>null))).then(res=>{
