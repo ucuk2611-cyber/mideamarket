@@ -300,35 +300,34 @@ async function makeOffer(o){
  doc.addFileToVFS('pf-b.ttf',FONTS[1]);doc.addFont('pf-b.ttf','PF','bold');
  const F=(b,s,c)=>{doc.setFont('PF',b?'bold':'normal');doc.setFontSize(s);const k=c||[0,0,0];doc.setTextColor(k[0],k[1],k[2])};
  const topBar=()=>{doc.setFillColor(AC[0],AC[1],AC[2]);doc.rect(0,0,210,16,'F');F(1,13,[255,255,255]);doc.text('Коммерческое предложение',L,10.3);if(o.contact){F(0,9,[255,255,255]);doc.text(doc.splitTextToSize(o.contact,100)[0],R,10.3,{align:'right'})}};
- const prep=(l,w)=>{F(0,10);const i=l.indexOf(': '),k=i>0&&i<46?l.slice(0,i+1):'';return{k,ls:doc.splitTextToSize(l,w-1)}};
- const hh=b=>b.ls.length*5+1.6;
- const put=(b,x,y)=>{b.ls.forEach((t,j)=>{if(j===0&&b.k&&t.startsWith(b.k)){F(1,10,GR);doc.text(b.k,x,y);const kw=doc.getTextWidth(b.k+' ');F(0,10);doc.text(t.slice(b.k.length).trim(),x+kw,y)}else{F(0,10);doc.text(t,x,y)}y+=5});return y+1.6};
+ const prep=(l,w,fs)=>{F(0,fs);const i=l.indexOf(': '),k=i>0&&i<46?l.slice(0,i+1):'';return{k,ls:doc.splitTextToSize(l,w-3)}};
+ const hh=(b,lh)=>b.ls.length*lh+1;
+ const put=(b,x,y,fs,lh)=>{b.ls.forEach((t,j)=>{if(j===0&&b.k&&t.startsWith(b.k)){F(1,fs,GR);doc.text(b.k,x,y);const kw=doc.getTextWidth(b.k+' ');F(0,fs,[40,40,40]);doc.text(t.slice(b.k.length).trim(),x+kw,y)}else{F(0,fs,[40,40,40]);doc.text(t,x,y)}y+=lh});return y+1};
+ const fit=(ls,cw,fs,lh,H)=>{const col=[[],[]];let c=0,y=0,ok=true;for(const l of ls){const b=prep(l,cw,fs),h=hh(b,lh);if(y+h>H){c++;y=0;if(c>1){ok=false;break}}col[c].push(b);y+=h}return{col,ok}};
+ const SZ=[[8.5,3.9],[8,3.6],[7.5,3.4],[7,3.15],[6.5,2.95]],CH=82,GAP=2.5;
  a.forEach((x,i)=>{
-  if(i)doc.addPage();
-  topBar();let y=26;
-  if(i===0){F(1,12);if(o.to)doc.text(doc.splitTextToSize('Для: '+o.to,120)[0],L,y);F(0,10,GR);doc.text('Дата: '+date,R,y,{align:'right'});y+=7}
-  const bw=94,bh=124,by=y;
-  doc.setDrawColor(221,226,232);doc.setLineWidth(.3);doc.roundedRect(L,by,bw,bh,2,2);
-  const p=pics[x.id];
-  if(p){const k=Math.min((bw-8)/p.w,(bh-8)/p.h),w=p.w*k,h=p.h*k;doc.addImage(p.d,'JPEG',L+(bw-w)/2,by+(bh-h)/2,w,h)}
-  else{F(0,10,GR);doc.text('Фото по запросу',L+bw/2,by+bh/2,{align:'center'})}
-  const rx=L+bw+8,rw=R-rx;let ty=by+6;
-  F(1,16);doc.splitTextToSize(full(x),rw).forEach(t=>{doc.text(t,rx,ty);ty+=7});
-  F(0,9.5,GR);doc.splitTextToSize('Артикул: '+x.m,rw).forEach(t=>{doc.text(t,rx,ty);ty+=4.6});
-  ty+=5;F(0,9,GR);doc.text(wh?'Оптовая цена, с НДС':'Цена',rx,ty);ty+=8;
-  F(1,24,AC);doc.text(pm(pr(x)),rx,ty);
+  const slot=i%3;
+  if(slot===0){if(i)doc.addPage();topBar()}
+  const first=i<3;
+  if(i===0){F(1,12);if(o.to)doc.text(doc.splitTextToSize('Для: '+o.to,120)[0],L,26);F(0,10,GR);doc.text('Дата: '+date,R,26,{align:'right'})}
+  const cy=(first?33:24)+slot*(CH+GAP);
+  doc.setDrawColor(221,226,232);doc.setLineWidth(.3);doc.roundedRect(L,cy,R-L,CH,2,2);
+  const iw=60,ih=CH-8,p=pics[x.id];
+  if(p){const k=Math.min(iw/p.w,ih/p.h),w=p.w*k,h=p.h*k;doc.addImage(p.d,'JPEG',L+4+(iw-w)/2,cy+4+(ih-h)/2,w,h)}
+  else{F(0,9,GR);doc.text('Фото по запросу',L+4+iw/2,cy+CH/2,{align:'center'})}
+  const rx=L+iw+10,rw=R-rx-4;let ty=cy+8.5;
+  F(1,13);const nm=doc.splitTextToSize(full(x),rw).slice(0,2);nm.forEach(t=>{doc.text(t,rx,ty);ty+=5.8});
+  F(0,8.5,GR);doc.text(doc.splitTextToSize('Артикул: '+x.m,rw)[0],rx,ty);ty+=5.2;
+  F(0,8,GR);doc.text(wh?'Оптовая цена, с НДС':'Цена',rx,ty);ty+=9;
+  F(1,28,AC);doc.text(pm(pr(x)),rx,ty);
   const n=qty[x.id];
-  if(n>1){ty+=7;F(0,10);doc.text('Количество: '+n+' шт.',rx,ty);ty+=5;F(1,11);doc.text('Сумма: '+pm(pr(x)*n),rx,ty)}
-  ty+=9;
-  const ls=fmtDesc(x.d);
-  if(ls.length){F(1,10.5,AC);doc.text('Характеристики',rx,ty);ty+=5.5}
-  let k=0;for(;k<ls.length;k++){const b=prep(ls[k],rw);if(ty+hh(b)>by+bh+1)break;ty=put(b,rx,ty)}
-  const rest=ls.slice(k);
-  if(rest.length){
-   let cy=by+bh+9;F(1,10.5,AC);doc.text('Дополнительно',L,cy);doc.setDrawColor(AC[0],AC[1],AC[2]);doc.line(L,cy+1.8,R,cy+1.8);cy+=7.5;
-   const cw=(R-L-8)/2,bs=rest.map(l=>prep(l,cw)),tot=bs.reduce((s,b)=>s+hh(b),0);
-   let c1=cy,c2=cy,acc=0;
-   bs.forEach(b=>{if(acc<tot/2)c1=put(b,L,c1);else c2=put(b,L+cw+8,c2);acc+=hh(b)})}
+  if(n>1){F(0,9.5);doc.text(n+' шт.',R-4,ty-6.5,{align:'right'});F(1,12);doc.text('Сумма: '+pm(pr(x)*n),R-4,ty,{align:'right'})}
+  ty+=4;
+  const l0=fmtDesc(x.d),ls=l0.filter(l=>/^Цвет/i.test(l)).concat(l0.filter(l=>!/^Цвет/i.test(l))),cw=(rw-6)/2,H=cy+CH-4-ty;
+  let res=null,fs=8,lh=3.6;
+  for(const [s,l] of SZ){fs=s;lh=l;res=fit(ls,cw,s,l,H);if(res.ok)break}
+  res.col.forEach((bs,c)=>{let y=ty+2;bs.forEach(b=>{y=put(b,rx+c*(cw+6),y,fs,lh)})});
+  if(!res.ok){F(0,7,GR);doc.text('…полный список характеристик по запросу',R-4,cy+CH-2,{align:'right'})}
  });
  if(a.length>1||qty[a[0].id]>1||o.note){
   doc.addPage();topBar();let y=28;
@@ -347,7 +346,6 @@ async function makeOffer(o){
  for(let i=1;i<=N;i++){doc.setPage(i);doc.setDrawColor(221,226,232);doc.line(L,287,R,287);F(0,8,GR);
   doc.text('Цены указаны в рублях'+(wh?', с НДС':'')+', актуальны на '+date+'. Наличие и сроки уточняйте.',L,292);doc.text('Стр. '+i+' из '+N,R,292,{align:'right'})}
  return doc.output('blob')}
-
 $('#clr').onclick=()=>{if(!sel().length)return;if(!confirm('Очистить корзину? Все выбранные позиции будут удалены.'))return;qty={};keep();draw();bar();lines()};
 $('#kp').onclick=()=>{if(!sel().length){$('#msg').textContent='Сначала выберите позиции в каталоге.';return}
  if(!$('#kn').value)$('#kn').value=$('#nm').value;
