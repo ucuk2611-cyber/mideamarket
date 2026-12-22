@@ -155,7 +155,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 <section id="ord"><div class="in">
 <div class="top"><h1>Ваш заказ</h1><button class="lg del" id="clr">Очистить корзину</button></div>
 <div id="lines"></div>
-<div class="dsc"><label for="disc">Скидка, ₽</label><input id="disc" type="number" inputmode="numeric" min="0" step="1" placeholder="0" autocomplete="off"></div>
+<div class="dsc" id="discrow" hidden><label for="disc">Скидка, %</label><input id="disc" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="0" autocomplete="off"></div>
 <input id="nm" placeholder="Ваше имя">
 <input id="ph" type="tel" placeholder="Телефон">
 <textarea id="cm" rows="2" placeholder="Комментарий (необязательно)"></textarea>
@@ -199,11 +199,13 @@ const keep=()=>{try{localStorage.setItem('midea_q',JSON.stringify(qty))}catch(e)
 const sell=()=>D.items.flatMap(x=>x.v||[x]);
 const sel=()=>sell().filter(x=>qty[x.id]>0);
 const subtotal=()=>sel().reduce((a,x)=>a+pr(x)*qty[x.id],0);
-let disc=0;try{disc=Math.max(0,Math.round(Number(localStorage.getItem('midea_disc'))||0))}catch(e){}
-const discount=()=>Math.min(disc,subtotal());
+const isLogged=()=>!!(W||MGR);
+let discPct=0;try{discPct=Math.max(0,Math.min(100,Math.round(Number(localStorage.getItem('midea_disc_pct'))||0)))}catch(e){}
+try{localStorage.removeItem('midea_disc')}catch(e){}
+const discount=()=>isLogged()?Math.round(subtotal()*discPct/100):0;
 const total=()=>subtotal()-discount();
-const keepDisc=()=>{try{localStorage.setItem('midea_disc',String(disc))}catch(e){}};
-function setDisc(v){disc=Math.max(0,Math.round(Number(v)||0));keepDisc()}
+const keepDisc=()=>{try{if(discPct)localStorage.setItem('midea_disc_pct',String(discPct));else localStorage.removeItem('midea_disc_pct')}catch(e){}};
+function setDisc(v){if(!isLogged())return;discPct=Math.max(0,Math.min(100,Math.round(Number(v)||0)));keepDisc()}
 
 function fmtDesc(s){
  s=String(s||'');
@@ -248,6 +250,7 @@ const wholesale=()=>!!(W&&useW);
 const pr=x=>{if(!wholesale())return x.p;if(W[x.id]>0)return W[x.id];if(x.w>0)return x.w;return x.p};
 function mode(){const b=$('#lg');b.textContent=MGR?'Менеджер · Выйти':W?'Опт · Выйти':'Вход';b.classList.toggle('on',!!(W||MGR));
  $('#px').hidden=!(MGR&&W);$('#px').textContent=useW?'Цены: опт':'Цены: розница';$('#kp').hidden=!MGR;
+ const on=isLogged();if(!on&&discPct){discPct=0;keepDisc();$('#disc').value=''}$('#discrow').hidden=!on;
  draw();bar();if($('#ord').style.display==='block')lines()}
 async function unsealAll(u,p){const r=await Promise.allSettled(OPTS.map(o=>unseal(o,u,p)));const ok=r.filter(x=>x.status==='fulfilled').map(x=>x.value);if(!ok.length)throw new Error('bad');return Object.assign({},...ok)}
 function store(k,v){try{const a=JSON.parse(localStorage.getItem('midea_auth2')||'{}');if(v)a[k]=v;else delete a[k];localStorage.setItem('midea_auth2',JSON.stringify(a))}catch(e){}}
@@ -273,11 +276,11 @@ async function doLogin(){const m=$('#lgmsg'),u=$('#lu').value,p=$('#lp').value;
 $('#lgo').onclick=doLogin;$('#lp').onkeydown=e=>{if(e.key==='Enter')doLogin()};
 
 function bar(){const n=sel().reduce((a,x)=>a+qty[x.id],0);
- $('#cnt').textContent=n?'Выбрано: '+n+' шт.':'Ничего не выбрано';$('#tot').textContent=money(total());$('#disc').disabled=!n;tabs()}
+ $('#cnt').textContent=n?'Выбрано: '+n+' шт.':'Ничего не выбрано';$('#tot').textContent=money(total());$('#disc').disabled=!isLogged()||!n;tabs()}
 function variant(x){if(!x||!x.v||!x.v.length)return null;let i=picked[x.id];if(!(i>=0&&i<x.v.length)){i=x.v.findIndex(v=>qty[v.id]>0);if(i<0)i=0;picked[x.id]=i}return x.v[i]}
 function upd(id){const r=document.querySelector('.it[data-id="'+id+'"]');const x=byId[id];
  if(r){const v=x&&x.v?variant(x):null;r.querySelector('.q span').textContent=(v?qty[v.id]:qty[id])||0;r.classList.toggle('sel',x&&x.v?x.v.some(z=>qty[z.id]>0):(qty[id]||0)>0)}
- if(!sel().length&&disc){disc=0;keepDisc();$('#disc').value=''}
+ if(!sel().length&&discPct){discPct=0;keepDisc();$('#disc').value=''}
  keep();bar();if($('#ord').style.display==='block')lines()}
 function chg(id,dlt){const x=byId[id],host=x&&x.baseId||id;qty[id]=Math.max(0,(qty[id]||0)+dlt);if(!qty[id])delete qty[id];upd(host)}
 
@@ -338,15 +341,15 @@ $('#list').onclick=e=>{const r=e.target.closest('.it');if(!r)return;
  const b=e.target.closest('button[data-a]');
  if(b){const v=x.v?variant(x):x;chg(v.id,+b.dataset.a)}else if(e.target.closest('.d'))e.target.closest('.d').classList.toggle('open')};
 
-function sumHtml(){const sub=subtotal(),dsc=discount();let h='';if(dsc>0)h='<div class="sline">Сумма: '+money(sub)+'</div><div class="sline sdsc">Скидка: −'+money(dsc)+'</div>';return h+'<div class="stot">Итого: '+money(total())+'</div>'}
+function sumHtml(){const sub=subtotal(),dsc=discount();let h='';if(dsc>0)h='<div class="sline">Сумма: '+money(sub)+'</div><div class="sline sdsc">Скидка: '+discPct+'% (−'+money(dsc)+')</div>';return h+'<div class="stot">Итого: '+money(total())+'</div>'}
 function updateSum(){const s=$('#sum');if(s)s.innerHTML=sumHtml()}
-function lines(){if(disc>subtotal()){disc=subtotal();keepDisc()}const a=sel();
+function lines(){const a=sel();
  $('#lines').innerHTML=a.length?a.map(x=>'<div class="ln" data-id="'+x.id+'"><div style="min-width:0"><div class="m">'+esc(full(x))+'</div><div class="t">'+money(pr(x))+' × '+qty[x.id]+' = '+money(pr(x)*qty[x.id])+'</div></div><div class="q"><button data-a="-1" aria-label="Меньше">−</button><span>'+qty[x.id]+'</span><button data-a="1" aria-label="Больше">+</button></div></div>').join('')+'<div id="sum">'+sumHtml()+'</div>':'<p style="color:var(--mut)">Пока ничего не выбрано. Вернитесь в каталог и нажмите «+» у нужных позиций.</p>';
- $('#disc').value=disc||'';$('#disc').disabled=!a.length;
+ $('#disc').value=discPct||'';$('#disc').disabled=!isLogged()||!a.length;
  wa()}
 $('#lines').onclick=e=>{const r=e.target.closest('.ln'),b=e.target.closest('button[data-a]');if(r&&b)chg(r.dataset.id,+b.dataset.a)};
 $('#disc').oninput=e=>{setDisc(e.target.value);updateSum();bar();wa()};
-$('#disc').onblur=e=>{const v=discount();disc=v;keepDisc();e.target.value=v||'';updateSum();bar();wa()};
+$('#disc').onblur=e=>{e.target.value=discPct||'';updateSum();bar();wa()};
 $('#open').onclick=()=>{$('#ord').style.display='block';$('#msg').textContent='';lines()};
 $('#back').onclick=()=>{$('#ord').style.display='none'};
 ['#nm','#ph','#cm'].forEach(s=>$(s).oninput=wa);
@@ -354,7 +357,7 @@ $('#back').onclick=()=>{$('#ord').style.display='none'};
 function orderText(){const a=sel();
  let t='Заказ по каталогу'+($('#nm').value?'\nИмя: '+$('#nm').value:'')+($('#ph').value?'\nТелефон: '+$('#ph').value:'')+'\n\n';
  t+=a.map((x,i)=>(i+1)+'. '+full(x)+' — '+qty[x.id]+' × '+money(pr(x))+' = '+money(pr(x)*qty[x.id])).join('\n');
- if(discount()>0)t+='\n\nСумма: '+money(subtotal())+'\nСкидка: −'+money(discount());
+ if(discount()>0)t+='\n\nСумма: '+money(subtotal())+'\nСкидка: '+discPct+'% (−'+money(discount())+')';
  t+='\n\nИтого: '+money(total());if($('#cm').value)t+='\nКомментарий: '+$('#cm').value;return t}
 function wa(){$('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(orderText())}
 
@@ -391,7 +394,7 @@ async function makePdf(){
  const dsc=discount();
  if(y+(dsc>0?37:22)>284){doc.addPage();y=14}
  let ny=y+7;doc.setTextColor(0);
- if(dsc>0){doc.setFont('PF','normal');doc.setFontSize(11);doc.text('Сумма: '+pm(subtotal()),R,ny,{align:'right'});doc.text('Скидка: −'+pm(dsc),R,ny+6,{align:'right'});ny+=12}
+ if(dsc>0){doc.setFont('PF','normal');doc.setFontSize(11);doc.text('Сумма: '+pm(subtotal()),R,ny,{align:'right'});doc.text('Скидка: '+discPct+'% (−'+pm(dsc)+')',R,ny+6,{align:'right'});ny+=12}
  doc.setFont('PF','bold');doc.setFontSize(13);doc.text('Итого: '+pm(total()),R,ny,{align:'right'});
  doc.setFont('PF','normal');doc.setFontSize(8.5);doc.setTextColor(100);doc.text('Предварительный расчёт по '+(wholesale()?'оптовым ценам (с НДС)':'розничным ценам')+'. Наличие и итоговую стоимость подтвердит менеджер.',L,ny+7);
  return doc.output('blob')}
@@ -399,7 +402,7 @@ async function makePdf(){
 function makeXlsx(){const X=window.XLSX,a=sel(),n=a.length+1;
  const ws=X.utils.aoa_to_sheet([['Артикул','Наименование','Кол-во','Цена','Сумма']].concat(a.map(x=>[x.m,full(x),qty[x.id],pr(x),pr(x)*qty[x.id]])));
  const dsc=discount(),info=[['Дата',new Date().toLocaleDateString('ru-RU')],['Клиент',$('#nm').value.trim()],['Телефон',$('#ph').value.trim()],['Комментарий',$('#cm').value.trim()]];
- if(dsc>0){info.push(['Скидка',dsc]);X.utils.sheet_add_aoa(ws,[['','','','Сумма',subtotal()],['','','','Скидка',dsc],['','','','Итого',total()]],{origin:'A'+(n+2)})}
+ if(dsc>0){info.push(['Скидка, %',discPct],['Скидка, ₽',dsc]);X.utils.sheet_add_aoa(ws,[['','','','Сумма',subtotal()],['','','','Скидка, %',discPct],['','','','Скидка, ₽',dsc],['','','','Итого',total()]],{origin:'A'+(n+2)})}
  else X.utils.sheet_add_aoa(ws,[['','','','Итого',total()]],{origin:'A'+(n+2)});
  X.utils.sheet_add_aoa(ws,info,{origin:'G1'});
  ws['!cols']=[{wch:22},{wch:44},{wch:8},{wch:12},{wch:14},{wch:3},{wch:14},{wch:30}];
@@ -471,7 +474,7 @@ async function makeOffer(o){
    F(0,9.5);doc.text(String(i+1),L,y);t.forEach((s,j)=>doc.text(s,L+9,y+j*4.6));
    doc.text(String(qty[x.id]),148,y,{align:'right'});doc.text(pm(pr(x)),172,y,{align:'right'});F(1,9.5);doc.text(pm(pr(x)*qty[x.id]),R,y,{align:'right'});
    doc.setDrawColor(225,225,225);doc.line(L,y+(t.length-1)*4.6+2.2,R,y+(t.length-1)*4.6+2.2);y+=h});
-  if(dsc>0){F(0,10.5,GR);doc.text('Сумма: '+pm(subtotal()),R,y+2,{align:'right'});doc.text('Скидка: −'+pm(dsc),R,y+7,{align:'right'});F(1,14,AC);doc.text('Итого: '+pm(total()),R,y+16,{align:'right'});y+=26}
+  if(dsc>0){F(0,10.5,GR);doc.text('Сумма: '+pm(subtotal()),R,y+2,{align:'right'});doc.text('Скидка: '+discPct+'% (−'+pm(dsc)+')',R,y+7,{align:'right'});F(1,14,AC);doc.text('Итого: '+pm(total()),R,y+16,{align:'right'});y+=26}
   else{F(1,14,AC);doc.text('Итого: '+pm(total()),R,y+7,{align:'right'});y+=18}
   if(o.note){F(1,10.5,AC);doc.text('Условия и примечания',L,y);y+=6;F(0,10);doc.splitTextToSize(o.note,R-L).forEach(s=>{doc.text(s,L,y);y+=4.8})}
  }
@@ -479,7 +482,7 @@ async function makeOffer(o){
  for(let i=1;i<=N;i++){doc.setPage(i);doc.setDrawColor(221,226,232);doc.line(L,287,R,287);F(0,8,GR);
   doc.text('Цены указаны в рублях'+(wh?', с НДС':'')+', актуальны на '+date+'. Наличие и сроки уточняйте.',L,292);doc.text('Стр. '+i+' из '+N,R,292,{align:'right'})}
  return doc.output('blob')}
-$('#clr').onclick=()=>{if(!sel().length)return;if(!confirm('Очистить корзину? Все выбранные позиции будут удалены.'))return;qty={};disc=0;keepDisc();$('#disc').value='';keep();draw();bar();lines()};
+$('#clr').onclick=()=>{if(!sel().length)return;if(!confirm('Очистить корзину? Все выбранные позиции будут удалены.'))return;qty={};discPct=0;keepDisc();$('#disc').value='';keep();draw();bar();lines()};
 $('#kp').onclick=()=>{if(!sel().length){$('#msg').textContent='Сначала выберите позиции в каталоге.';return}
  if(!$('#kn').value)$('#kn').value=$('#nm').value;
  try{if(!$('#kc').value)$('#kc').value=localStorage.getItem('midea_contact')||''}catch(e){}
