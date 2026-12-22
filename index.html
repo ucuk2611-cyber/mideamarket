@@ -243,7 +243,7 @@ let W=null,OPTS=[],MGRF=null,MGR=false,useW=false;
 const wholesale=()=>!!(W&&useW);
 const pr=x=>{if(!wholesale())return x.p;if(W[x.id]>0)return W[x.id];if(x.w>0)return x.w;return x.p};
 function mode(){const b=$('#lg');b.textContent=MGR?'Менеджер · Выйти':W?'Опт · Выйти':'Вход';b.classList.toggle('on',!!(W||MGR));
- $('#px').hidden=!(MGR&&W);$('#px').textContent=useW?'Цены: опт':'Цены: розница';$('#kp').hidden=!MGR;
+ $('#px').hidden=!(MGR&&W);$('#px').textContent=useW?'Цены: опт':'Цены: розница';$('#kp').hidden=!isLogged();
  const on=isLogged();if(!on&&discPct){discPct=0;keepDisc();$('#disc').value=''}$('#discrow').hidden=!on;
  draw();bar();if($('#ord').style.display==='block')lines()}
 async function unsealAll(u,p){const r=await Promise.allSettled(OPTS.map(o=>unseal(o,u,p)));const ok=r.filter(x=>x.status==='fulfilled').map(x=>x.value);if(!ok.length)throw new Error('bad');return Object.assign({},...ok)}
