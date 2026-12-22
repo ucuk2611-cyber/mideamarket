@@ -30,6 +30,7 @@ main{max-width:1000px;margin:0 auto;padding:10px;display:grid;gap:8px;grid-templ
 .bd{flex:1;min-width:0}
 .m{font-weight:800;font-size:14px;overflow-wrap:anywhere}
 .nw{color:var(--ac);font-size:11px;font-weight:800;margin-left:4px}
+.knote{display:inline-block;margin-left:4px;font-size:11px;font-weight:700;color:var(--ac)}
 .t{color:var(--mut);font-size:12px}
 .d{font-size:12.5px;color:var(--mut);margin:4px 0;cursor:pointer}
 .dl{max-height:5.6em;overflow:hidden;line-height:1.4}
@@ -230,7 +231,7 @@ function fmtDesc(s){
   }else x=x.replace(/\s*:\s*/,': ');
   return x.charAt(0).toUpperCase()+x.slice(1)})}
 
-const full=x=>(x.t?x.t+' ':'')+(x.f?x.f+' ':'')+x.m+(x.c?' · '+x.c:'');
+const full=x=>(x.t?x.t+' ':'')+(x.f?x.f+' ':'')+x.m+(x.c?' · '+x.c:'')+(x.note?' ('+x.note+')':'');
 function descHtml(d){return fmtDesc(d).map(l=>{const i=l.indexOf(': ');return i>0&&i<46?'<div><span class="k">'+esc(l.slice(0,i))+':</span> '+esc(l.slice(i+2))+'</div>':'<div>'+esc(l)+'</div>'}).join('')}
 
 const _en=new TextEncoder(),_de=new TextDecoder();
@@ -278,9 +279,9 @@ function upd(id){const r=document.querySelector('.it[data-id="'+id+'"]');const x
  keep();bar();if($('#ord').style.display==='block')lines()}
 function chg(id,dlt){const x=byId[id],host=x&&x.baseId||id;qty[id]=Math.max(0,(qty[id]||0)+dlt);if(!qty[id])delete qty[id];upd(host)}
 
-function row(x){const vv=x.v||[],v=vv.length?variant(x):null,px=v||x,im=v?v.i:x.i,n=v?qty[v.id]||0:qty[x.id]||0,any=vv.length?vv.some(z=>qty[z.id]>0):n>0;let colors='';
+function row(x){const vv=x.v||[],v=vv.length?variant(x):null,px=v||x,im=v?v.i:x.i,n=v?qty[v.id]||0:qty[x.id]||0,any=vv.length?vv.some(z=>qty[z.id]>0):n>0,md=v?v.m||x.m:x.m,note=v?v.note||x.note||'':x.note||'';let colors='';
  if(vv.length){const idx=vv.indexOf(v);colors='<div class="pick"><div class="pickh">Цвет: <b class="cname">'+esc(v.k)+'</b></div><div class="sws" role="group" aria-label="Цвет">'+vv.map((z,i)=>'<button type="button" class="sw'+(i===idx?' on':'')+'" style="background:'+esc(z.h)+'" title="'+esc(z.k)+'" aria-label="'+esc(z.k)+'" aria-pressed="'+(i===idx)+'" data-v="'+i+'"></button>').join('')+'</div></div>'}
- return '<article class="it'+(x.id==='combo'?' promo':'')+(any?' sel':'')+'" data-id="'+esc(x.id)+'">'+(im?'<img src="'+esc(im)+'" alt="'+esc(x.m+(v?' · '+v.k:''))+'" loading="lazy">':'<div class="ph"></div>')+'<div class="bd"><div class="m">'+esc(x.m)+(x.n?'<span class="nw">Новинка</span>':'')+'</div><div class="t">'+esc(x.t+(x.f?' · '+x.f:''))+'</div>'+colors+'<div class="d"><div class="dl">'+descHtml(v&&v.d?v.d:x.d)+'</div></div><div class="row"><span class="pr'+(hasPrice(px)?'':' req')+'">'+priceText(px)+'</span><div class="q"><button type="button" data-a="-1" aria-label="Меньше">−</button><span>'+n+'</span><button type="button" data-a="1" aria-label="Больше">+</button></div></div></div></article>'}
+ return '<article class="it'+(x.id==='combo'?' promo':'')+(any?' sel':'')+'" data-id="'+esc(x.id)+'">'+(im?'<img src="'+esc(im)+'" alt="'+esc(md+(v?' · '+v.k:''))+'" loading="lazy">':'<div class="ph"></div>')+'<div class="bd"><div class="m"><span class="mn">'+esc(md)+'</span>'+(x.n?'<span class="nw">Новинка</span>':'')+(note?' <span class="knote">('+esc(note)+')</span>':'')+'</div><div class="t">'+esc(x.t+(x.f?' · '+x.f:''))+'</div>'+colors+'<div class="d"><div class="dl">'+descHtml(v&&v.d?v.d:x.d)+'</div></div><div class="row"><span class="pr'+(hasPrice(px)?'':' req')+'">'+priceText(px)+'</span><div class="q"><button type="button" data-a="-1" aria-label="Меньше">−</button><span>'+n+'</span><button type="button" data-a="1" aria-label="Больше">+</button></div></div></div></article>'}
 const inSec=x=>secBrands(brand).includes(x.b);
 function filteredItems(){const k=qs.trim().toLowerCase().replace(/ё/g,'е').replace(/[^0-9a-zа-я]+/g,'');
  return D.items.filter(x=>{const t=(x.m+' '+x.t+' '+(x.f||'')+' '+(x.a||'')+' '+x.d+(x.v?' '+x.v.map(v=>v.k).join(' '):'')).toLowerCase().replace(/ё/g,'е').replace(/[^0-9a-zа-я]+/g,'');return inSec(x)&&(grp==='Все'||x.g===grp)&&(firm==='Все'||x.f===firm)&&(!k||t.includes(k))})}
@@ -328,7 +329,7 @@ $('#s').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();closeCatalog()}};
 $('#list').onclick=e=>{const r=e.target.closest('.it');if(!r)return;
  const x=byId[r.dataset.id];if(!x)return;
  const sw=e.target.closest('.sw');
- if(sw&&x.v){const i=+sw.dataset.v,v=x.v[i];if(!v)return;picked[x.id]=i;const im=r.querySelector('img');if(im){im.src=v.i;im.alt=x.m+' · '+v.k}const cn=r.querySelector('.cname');if(cn)cn.textContent=v.k;const dl=r.querySelector('.dl');if(dl)dl.innerHTML=descHtml(v.d||x.d);r.querySelectorAll('.sw').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false')});r.querySelector('.q span').textContent=qty[v.id]||0;r.classList.toggle('sel',x.v.some(z=>qty[z.id]>0));return}
+ if(sw&&x.v){const i=+sw.dataset.v,v=x.v[i];if(!v)return;picked[x.id]=i;const im=r.querySelector('img');if(im){im.src=v.i;im.alt=(v.m||x.m)+' · '+v.k}const mn=r.querySelector('.mn');if(mn)mn.textContent=v.m||x.m;const pe=r.querySelector('.pr');if(pe){pe.textContent=priceText(v);pe.classList.toggle('req',!hasPrice(v))}const cn=r.querySelector('.cname');if(cn)cn.textContent=v.k;const dl=r.querySelector('.dl');if(dl)dl.innerHTML=descHtml(v.d||x.d);r.querySelectorAll('.sw').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false')});r.querySelector('.q span').textContent=qty[v.id]||0;r.classList.toggle('sel',x.v.some(z=>qty[z.id]>0));return}
  if(e.target.tagName==='IMG'){const v=x.v?variant(x):x;openLb(v.i,full(v)+' · '+priceText(v));return}
  const b=e.target.closest('button[data-a]');
  if(b){const v=x.v?variant(x):x;chg(v.id,+b.dataset.a)}else if(e.target.closest('.d'))e.target.closest('.d').classList.toggle('open')};
@@ -524,7 +525,7 @@ Promise.all(BRANDS.map(b=>fetch(b.cat+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;
  D={items:[],groups:[]};G={};
  res.forEach(({b,j})=>{
    const its=(j.items||[]).map(x=>{const it=Object.assign({},x,{b:b.id});if(!it.f&&FIRM[b.id])it.f=FIRM[b.id];
-    if(x.v)it.v=x.v.map(z=>{const v=Object.assign({},it,{id:z.id,i:z.i,c:z.k,k:z.k,h:z.h,d:z.d||it.d,baseId:it.id});delete v.v;return v});
+    if(x.v)it.v=x.v.map(z=>{const v=Object.assign({},it,{id:z.id,i:z.i,c:z.m?undefined:z.k,k:z.k,h:z.h,d:z.d||it.d,m:z.m||it.m,baseId:it.id});delete v.v;if(z.p!==undefined)v.p=z.p;if(z.np!==undefined)v.np=z.np;if(z.note!==undefined)v.note=z.note;return v});
     return it});
    const gs=j.groups||[],used=[...new Set(its.map(x=>x.g))],ord=gs.filter(g=>used.includes(g)).concat(used.filter(g=>!gs.includes(g)));
    its.sort((p,q)=>ord.indexOf(p.g)-ord.indexOf(q.g));
