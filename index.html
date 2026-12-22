@@ -97,15 +97,6 @@ header input{max-width:520px}
 .sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--sf);padding:0;cursor:pointer;box-shadow:0 0 0 1px var(--ln)}
 .sw.on{box-shadow:0 0 0 2px var(--ac)}
 .sw:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-#palette{max-width:1000px;margin:10px auto 0;padding:0 10px}
-#palette .pbox{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:10px 12px}
-#palette .phd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-#palette .pt{font-weight:800;font-size:13px}
-#palette .psub{color:var(--mut);font-size:12px;text-align:right}
-#palette .plist{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 2px;scroll-snap-type:x proximity}
-#palette .pitem{flex:0 0 92px;display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:9px;padding:5px;font:inherit;font-size:11px;line-height:1.2;cursor:zoom-in;scroll-snap-align:start}
-#palette img{display:block;width:78px;height:78px;object-fit:cover;border-radius:6px}
-@media (min-width:900px){#palette{max-width:1320px;padding:0 20px}}
 .lg.del{color:#b42318;border-color:#f1c0bd}
 #kpm{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
 #kpm[hidden]{display:none}
@@ -148,7 +139,6 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 <div class="top"><h1><button class="catbtn" id="catbtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Каталог: выбрать раздел, группу и фирму"><span>Каталог</span><span class="ca" aria-hidden="true">▾</span></button></h1><div style="display:flex;gap:6px;flex-shrink:0"><button class="lg" id="px" hidden></button><button class="lg" id="lg" hidden>Вход</button></div></div>
 <div class="ctx" id="ctx"></div>
 </header>
-<section id="palette" hidden></section>
 <main id="list"></main>
 <div class="bar"><div><div style="font-size:12px;color:var(--mut)" id="cnt">Ничего не выбрано</div><b id="tot">0 ₽</b></div><button class="btn" id="open">Мой заказ</button></div>
 
@@ -183,7 +173,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
-let D={items:[],groups:[]},byId={},UCOLORS=[],picked={};
+let D={items:[],groups:[]},byId={},picked={};
 const SECTIONS=[{id:'technika',name:'Бытовая техника',brands:['midea','reex','gefest','kuppersberg']},{id:'sinks',name:'Кухонные мойки',brands:['sinks']}];
 const FIRM={midea:'Midea',reex:'REEX',gefest:'GEFEST',kuppersberg:'Kuppersberg'};
 const KGRP={'Духовки':'Духовые шкафы','Индукционные панели':'Индукция и электро','Электрические панели':'Индукция и электро','Стиральные машины':'Стирка и сушка'};
@@ -286,20 +276,17 @@ function chg(id,dlt){const x=byId[id],host=x&&x.baseId||id;qty[id]=Math.max(0,(q
 
 function row(x){const vv=x.v||[],v=vv.length?variant(x):null,im=v?v.i:x.i,n=v?qty[v.id]||0:qty[x.id]||0,any=vv.length?vv.some(z=>qty[z.id]>0):n>0;let colors='';
  if(vv.length){const idx=vv.indexOf(v);colors='<div class="pick"><div class="pickh">Цвет: <b class="cname">'+esc(v.k)+'</b></div><div class="sws" role="group" aria-label="Цвет">'+vv.map((z,i)=>'<button type="button" class="sw'+(i===idx?' on':'')+'" style="background:'+esc(z.h)+'" title="'+esc(z.k)+'" aria-label="'+esc(z.k)+'" aria-pressed="'+(i===idx)+'" data-v="'+i+'"></button>').join('')+'</div></div>'}
- return '<article class="it'+(x.id==='combo'?' promo':'')+(any?' sel':'')+'" data-id="'+esc(x.id)+'">'+(im?'<img src="'+esc(im)+'" alt="'+esc(x.m+(v?' · '+v.k:''))+'" loading="lazy">':'<div class="ph"></div>')+'<div class="bd"><div class="m">'+esc(x.m)+(x.n?'<span class="nw">Новинка</span>':'')+'</div><div class="t">'+esc(x.t+(x.f?' · '+x.f:''))+'</div>'+colors+'<div class="d"><div class="dl">'+descHtml(x.d)+'</div></div><div class="row"><span class="pr">'+money(pr(v||x))+'</span><div class="q"><button type="button" data-a="-1" aria-label="Меньше">−</button><span>'+n+'</span><button type="button" data-a="1" aria-label="Больше">+</button></div></div></div></article>'}
+ return '<article class="it'+(x.id==='combo'?' promo':'')+(any?' sel':'')+'" data-id="'+esc(x.id)+'">'+(im?'<img src="'+esc(im)+'" alt="'+esc(x.m+(v?' · '+v.k:''))+'" loading="lazy">':'<div class="ph"></div>')+'<div class="bd"><div class="m">'+esc(x.m)+(x.n?'<span class="nw">Новинка</span>':'')+'</div><div class="t">'+esc(x.t+(x.f?' · '+x.f:''))+'</div>'+colors+'<div class="d"><div class="dl">'+descHtml(v&&v.d?v.d:x.d)+'</div></div><div class="row"><span class="pr">'+money(pr(v||x))+'</span><div class="q"><button type="button" data-a="-1" aria-label="Меньше">−</button><span>'+n+'</span><button type="button" data-a="1" aria-label="Больше">+</button></div></div></div></article>'}
 const inSec=x=>secBrands(brand).includes(x.b);
 function filteredItems(){const k=qs.trim().toLowerCase().replace(/ё/g,'е').replace(/[^0-9a-zа-я]+/g,'');
- return D.items.filter(x=>{const t=(x.m+' '+x.t+' '+(x.f||'')+' '+x.d+(x.v?' '+x.v.map(v=>v.k).join(' '):'')).toLowerCase().replace(/ё/g,'е').replace(/[^0-9a-zа-я]+/g,'');return inSec(x)&&(grp==='Все'||x.g===grp)&&(firm==='Все'||x.f===firm)&&(!k||t.includes(k))})}
-function draw(){const a=filteredItems();$('#list').innerHTML=a.length?a.map(row).join(''):'<p style="padding:14px;color:var(--mut)">Ничего не найдено. Измените запрос или выберите другую категорию.</p>';palette();if(!$('#pick').hidden)setHint()}
+ return D.items.filter(x=>{const t=(x.m+' '+x.t+' '+(x.f||'')+' '+(x.a||'')+' '+x.d+(x.v?' '+x.v.map(v=>v.k).join(' '):'')).toLowerCase().replace(/ё/g,'е').replace(/[^0-9a-zа-я]+/g,'');return inSec(x)&&(grp==='Все'||x.g===grp)&&(firm==='Все'||x.f===firm)&&(!k||t.includes(k))})}
+function draw(){const a=filteredItems();$('#list').innerHTML=a.length?a.map(row).join(''):'<p style="padding:14px;color:var(--mut)">Ничего не найдено. Измените запрос или выберите другую категорию.</p>';if(!$('#pick').hidden)setHint()}
 function firmNames(){const a=[];D.items.forEach(x=>{if(inSec(x)&&(grp==='Все'||x.g===grp)&&x.f&&!a.includes(x.f))a.push(x.f)});return a}
 const countGroup=g=>D.items.filter(x=>inSec(x)&&(firm==='Все'||x.f===firm)&&(g==='Все'||x.g===g)).length;
 const countFirm=f=>D.items.filter(x=>inSec(x)&&(grp==='Все'||x.g===grp)&&(f==='Все'||x.f===f)).length;
 const countSection=s=>D.items.filter(x=>s.brands.includes(x.b)).length;
 function ctx(){const s=SECTIONS.find(x=>x.id===brand)||SECTIONS[0],parts=[s.name];if(grp!=='Все')parts.push(grp);if(firm!=='Все')parts.push(firm);if(qs.trim())parts.push('поиск: '+qs.trim());$('#ctx').textContent=parts.join(' · ')}
 function chips(){const fnames=firmNames();if(firm!=='Все'&&!fnames.includes(firm))firm='Все';ctx()}
-function palette(){const p=$('#palette');if(brand!=='sinks'||!UCOLORS.length||grp==='Железные мойки'||firm==='FMRAK'){p.hidden=true;return}
- if(!p.dataset.ready){p.innerHTML='<div class="pbox"><div class="phd"><div class="pt">Цвета вблизи</div><div class="psub">Нажмите на образец, чтобы увеличить</div></div><div class="plist">'+UCOLORS.map(c=>'<button type="button" class="pitem" data-p="'+esc(c.i)+'" data-n="'+esc(c.k)+'"><img src="'+esc(c.i)+'" alt="Цвет: '+esc(c.k)+'" loading="lazy"><span>'+esc(c.k)+'</span></button>').join('')+'</div></div>';p.dataset.ready='1'}
- p.hidden=false}
 function setHint(){const n=filteredItems().length;$('#cathint').textContent='Найдено товаров: '+n}
 const plural=(n,a,b,c)=>{const n10=n%10,n100=n%100;return n10===1&&n100!==11?a:n10>=2&&n10<=4&&(n100<10||n100>=20)?b:c};
 const modelCount=n=>n+' '+plural(n,'модель','модели','моделей');
@@ -312,12 +299,13 @@ function renderCatalog(){
   $('#pickh').textContent='Каталог';$('#catpath').textContent='Выберите раздел';
   $('#catgrid').innerHTML=SECTIONS.map(s=>tileBtn(s.id,s.name,modelCount(countSection(s)),s.id===brand,'big')).join('');
  }else if(catStep==='firm'){
-  $('#pickh').textContent='Фирма';$('#catpath').textContent=sec.name+' → выберите фирму';
+  $('#pickh').textContent='Фирма';$('#catpath').textContent=sec.name+(brand==='sinks'&&grp!=='Все'?' → '+grp:'')+' → выберите фирму';
   $('#catgrid').innerHTML=firmNames().map(f=>tileBtn(f,f,modelCount(countFirm(f)),f===firm,'')).join('');
  }else{
-  $('#pickh').textContent='Категория';$('#catpath').textContent=sec.name+' → '+firm+' → выберите категорию';
+  $('#pickh').textContent='Категория';$('#catpath').textContent=sec.name+(firm!=='Все'?' → '+firm:'')+' → выберите категорию';
   const gs=(G[brand]||[]).filter(g=>countGroup(g)>0);
-  $('#catgrid').innerHTML=tileBtn('Все','Все категории',modelCount(countGroup('Все')),grp==='Все','all')+gs.map(g=>tileBtn(g,g,modelCount(countGroup(g)),g===grp,'')).join('');
+  const allTile=brand==='sinks'?'':tileBtn('Все','Все категории',modelCount(countGroup('Все')),grp==='Все','all');
+  $('#catgrid').innerHTML=allTile+gs.map(g=>tileBtn(g,g,modelCount(countGroup(g)),g===grp,'')).join('');
  }
  setHint();
 }
@@ -326,17 +314,17 @@ function closeCatalog(){if($('#pick').hidden)return;$('#pick').hidden=true;docum
 $('#catbtn').onclick=openCatalog;
 $('#pickx').onclick=closeCatalog;
 $('#catshow').onclick=closeCatalog;
-$('#catback').onclick=()=>{if(catStep==='group'){catStep='firm';grp='Все';chips();draw();bar();renderCatalog()}else if(catStep==='firm'){catStep='section';firm='Все';grp='Все';chips();draw();bar();renderCatalog()}};
+$('#catback').onclick=()=>{const ord=brand==='sinks'?['section','group','firm']:['section','firm','group'],i=ord.indexOf(catStep);if(i<=0)return;if(catStep==='firm')firm='Все';if(catStep==='group')grp='Все';catStep=ord[i-1];chips();draw();bar();renderCatalog()};
 $('#pick').onclick=e=>{if(e.target===$('#pick')){closeCatalog();return}const b=e.target.closest('.tile');if(!b)return;const v=b.dataset.v;
- if(catStep==='section'){brand=v;firm='Все';grp='Все';qs='';$('#s').value='';chips();draw();bar();catStep='firm';renderCatalog()}
- else if(catStep==='firm'){firm=v;grp='Все';chips();draw();bar();catStep='group';renderCatalog()}
- else{grp=v;closeCatalog();chips();draw();bar();window.scrollTo(0,0)}};
+ if(catStep==='section'){brand=v;firm='Все';grp='Все';qs='';$('#s').value='';chips();draw();bar();catStep=brand==='sinks'?'group':'firm';renderCatalog()}
+ else if(catStep==='firm'){firm=v;if(brand==='sinks'){closeCatalog();chips();draw();bar();window.scrollTo(0,0)}else{grp='Все';chips();draw();bar();catStep='group';renderCatalog()}}
+ else{grp=v;if(brand==='sinks'){firm='Все';chips();draw();bar();catStep='firm';renderCatalog()}else{closeCatalog();chips();draw();bar();window.scrollTo(0,0)}}};
 $('#s').oninput=e=>{qs=e.target.value;draw();setHint();ctx()};
 $('#s').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();closeCatalog()}};
 $('#list').onclick=e=>{const r=e.target.closest('.it');if(!r)return;
  const x=byId[r.dataset.id];if(!x)return;
  const sw=e.target.closest('.sw');
- if(sw&&x.v){const i=+sw.dataset.v,v=x.v[i];if(!v)return;picked[x.id]=i;const im=r.querySelector('img');if(im){im.src=v.i;im.alt=x.m+' · '+v.k}const cn=r.querySelector('.cname');if(cn)cn.textContent=v.k;r.querySelectorAll('.sw').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false')});r.querySelector('.q span').textContent=qty[v.id]||0;r.classList.toggle('sel',x.v.some(z=>qty[z.id]>0));return}
+ if(sw&&x.v){const i=+sw.dataset.v,v=x.v[i];if(!v)return;picked[x.id]=i;const im=r.querySelector('img');if(im){im.src=v.i;im.alt=x.m+' · '+v.k}const cn=r.querySelector('.cname');if(cn)cn.textContent=v.k;const dl=r.querySelector('.dl');if(dl)dl.innerHTML=descHtml(v.d||x.d);r.querySelectorAll('.sw').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false')});r.querySelector('.q span').textContent=qty[v.id]||0;r.classList.toggle('sel',x.v.some(z=>qty[z.id]>0));return}
  if(e.target.tagName==='IMG'){const v=x.v?variant(x):x;openLb(v.i,full(v)+' · '+money(pr(v)));return}
  const b=e.target.closest('button[data-a]');
  if(b){const v=x.v?variant(x):x;chg(v.id,+b.dataset.a)}else if(e.target.closest('.d'))e.target.closest('.d').classList.toggle('open')};
@@ -516,7 +504,6 @@ function resetPageZoom(){const m=document.querySelector('meta[name="viewport"]')
 function openLb(src,cap){lbReset();lbImg.src=src;lbImg.alt=cap||'';$('#lb .cap').textContent=cap||'';$('#lb').hidden=false;document.body.classList.add('locked')}
 function closeLb(){if($('#lb').hidden)return;$('#lb').hidden=true;lbReset();document.body.classList.remove('locked');resetPageZoom()}
 $('#lb').onclick=e=>{if(e.target.closest&&e.target.closest('.lbzoom'))return;if(lbMoved){lbMoved=false;return}closeLb()};
-$('#palette').onclick=e=>{const b=e.target.closest('.pitem');if(b)openLb(b.dataset.p,'Цвет вблизи · '+b.dataset.n)};
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#pick').hidden)closeCatalog();else if(!$('#lb').hidden)closeLb()}});
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
@@ -528,9 +515,8 @@ Promise.all(BRANDS.map(b=>fetch(b.cat+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;
  res=res.filter(Boolean);if(!res.length)throw 0;
  D={items:[],groups:[]};G={};
  res.forEach(({b,j})=>{
-   if(j.colors)UCOLORS=j.colors;
    const its=(j.items||[]).map(x=>{const it=Object.assign({},x,{b:b.id});if(!it.f&&FIRM[b.id])it.f=FIRM[b.id];
-    if(x.v)it.v=x.v.map(z=>{const v=Object.assign({},it,{id:z.id,i:z.i,c:z.k,k:z.k,h:z.h,baseId:it.id});delete v.v;return v});
+    if(x.v)it.v=x.v.map(z=>{const v=Object.assign({},it,{id:z.id,i:z.i,c:z.k,k:z.k,h:z.h,d:z.d||it.d,baseId:it.id});delete v.v;return v});
     return it});
    const gs=j.groups||[],used=[...new Set(its.map(x=>x.g))],ord=gs.filter(g=>used.includes(g)).concat(used.filter(g=>!gs.includes(g)));
    its.sort((p,q)=>ord.indexOf(p.g)-ord.indexOf(q.g));
