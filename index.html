@@ -62,10 +62,13 @@ main{max-width:1000px;margin:0 auto;padding:10px;display:grid;gap:8px;grid-templ
 
 .it img{cursor:zoom-in;touch-action:manipulation}
 .ph{width:76px;height:110px;flex:none}
-#lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;cursor:zoom-out}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;overflow:hidden;cursor:zoom-out}
 #lb[hidden]{display:none}
-#lb img{height:min(82vh,1000px);max-width:100%;object-fit:contain;background:#fff;border-radius:8px;touch-action:manipulation}
-#lb .cap{color:#fff;font-weight:700;text-align:center}
+#lb img{height:min(82vh,1000px);max-width:100%;object-fit:contain;background:#fff;border-radius:8px;touch-action:none;transition:transform .1s ease;transform-origin:center center;user-select:none;-webkit-user-select:none;will-change:transform;cursor:zoom-in}
+#lb .cap{color:#fff;font-weight:700;text-align:center;pointer-events:none}
+#lb .lbzoom{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:8px}
+#lb .lbzoom button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,20,20,.55);color:#fff;font:inherit;font-size:24px;font-weight:700;line-height:1;cursor:pointer}
+#lb .lbzoom button:active{background:rgba(255,255,255,.25)}
 @media (min-width:900px){
 main{max-width:1320px;padding:20px;gap:16px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
 .it{flex-direction:column;border-left-width:1px;border-top:4px solid var(--ln);padding:16px;gap:12px}
@@ -166,7 +169,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 </div></section>
 <div id="lgm" hidden><div class="box"><h2 style="margin:0;font-size:17px">Вход</h2><input id="lu" placeholder="Логин" autocomplete="username" autocapitalize="none"><input id="lp" type="password" placeholder="Пароль" autocomplete="current-password"><button class="btn" id="lgo">Войти</button><button class="btn g" id="lgc">Отмена</button><div id="lgmsg" style="font-size:13px;color:var(--mut);min-height:18px"></div></div></div>
 <div id="kpm" hidden><div class="box"><h2 style="margin:0;font-size:17px">Предложение для клиента</h2><input id="kn" placeholder="Для кого (имя или компания)"><input id="kc" placeholder="Ваши контакты (компания, телефон)"><label id="kpxw" hidden style="font-size:13px;color:var(--mut)">Цены в предложении<select id="kpx"><option value="0">Розничные</option><option value="1">Оптовые, с НДС</option></select></label><textarea id="kt" rows="3" placeholder="Условия или примечание (необязательно)"></textarea><button class="btn" id="kgo">Скачать предложение</button><button class="btn g" id="kcc">Отмена</button><div id="kmsg" style="font-size:13px;color:var(--mut);min-height:18px"></div></div></div>
-<div id="lb" hidden><img alt=""><div class="cap"></div></div>
+<div id="lb" hidden><img alt=""><div class="cap"></div><div class="lbzoom"><button id="lbminus" type="button" aria-label="Уменьшить фото" title="Уменьшить фото">−</button><button id="lbplus" type="button" aria-label="Увеличить фото" title="Увеличить фото">+</button></div></div>
 <div id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pickh"><div class="sheet">
 <div class="phd"><h2 id="pickh">Каталог</h2><button class="lg" id="pickx" type="button">Закрыть</button></div>
 <div class="catlbl">Раздел</div><div class="catsec" id="secopts"></div>
@@ -481,10 +484,22 @@ $('#kgo').onclick=async()=>{const m=$('#kmsg'),b=$('#kgo');m.textContent='';
  finally{b.disabled=false;b.textContent='Скачать предложение'}};
 
 const lbImg=$('#lb img');
+let lbScale=1,lbTx=0,lbTy=0,lbPts=new Map(),lbBase=null,lbMoved=false;
+const lbClamp=s=>Math.max(1,Math.min(5,s));
+function lbApply(){lbImg.style.transform=lbScale===1&&!lbTx&&!lbTy?'':'translate('+lbTx+'px,'+lbTy+'px) scale('+lbScale+')';lbImg.style.cursor=lbScale>1?'grab':'zoom-in'}
+function lbReset(){lbPts.clear();lbBase=null;lbScale=1;lbTx=0;lbTy=0;lbMoved=false;lbImg.style.transform='';lbImg.style.cursor='zoom-in'}
+function lbZoom(ns){ns=lbClamp(ns);if(ns===lbScale)return;lbScale=ns;if(lbScale===1){lbTx=0;lbTy=0}lbApply()}
+lbImg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;lbMoved=false;lbPts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{lbImg.setPointerCapture(e.pointerId)}catch(x){}if(lbPts.size===2){const a=[...lbPts.values()];lbBase={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1,s:lbScale};lbMoved=true}else if(lbPts.size===1)lbBase={pan:lbScale>1,x:e.clientX,y:e.clientY,tx:lbTx,ty:lbTy}});
+lbImg.addEventListener('pointermove',e=>{if(!lbPts.has(e.pointerId))return;lbPts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(lbPts.size===2&&lbBase&&lbBase.d){const a=[...lbPts.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);lbScale=lbClamp(lbBase.s*d/lbBase.d);if(lbScale===1){lbTx=0;lbTy=0}lbMoved=true;lbApply()}else if(lbPts.size===1&&lbBase){const dx=e.clientX-lbBase.x,dy=e.clientY-lbBase.y;if(Math.abs(dx)+Math.abs(dy)>7)lbMoved=true;if(lbBase.pan){lbTx=lbBase.tx+dx;lbTy=lbBase.ty+dy;lbApply()}}});
+const lbEnd=e=>{lbPts.delete(e.pointerId);if(lbPts.size<2)lbBase=null;if(lbPts.size===1){const p=[...lbPts.values()][0];lbBase={pan:lbScale>1,x:p.x,y:p.y,tx:lbTx,ty:lbTy}}};
+lbImg.addEventListener('pointerup',lbEnd);lbImg.addEventListener('pointercancel',lbEnd);
+$('#lbplus').onclick=e=>{e.stopPropagation();lbZoom(lbScale*1.5)};
+$('#lbminus').onclick=e=>{e.stopPropagation();lbZoom(lbScale/1.5)};
+$('#lb').addEventListener('wheel',e=>{if($('#lb').hidden)return;e.preventDefault();lbZoom(lbScale*Math.exp(-e.deltaY*0.0015))},{passive:false});
 function resetPageZoom(){const m=document.querySelector('meta[name="viewport"]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover')}
-function openLb(src,cap){lbImg.src=src;lbImg.alt=cap||'';$('#lb .cap').textContent=cap||'';$('#lb').hidden=false;document.body.classList.add('locked')}
-function closeLb(){if($('#lb').hidden)return;$('#lb').hidden=true;document.body.classList.remove('locked');resetPageZoom()}
-$('#lb').onclick=closeLb;
+function openLb(src,cap){lbReset();lbImg.src=src;lbImg.alt=cap||'';$('#lb .cap').textContent=cap||'';$('#lb').hidden=false;document.body.classList.add('locked')}
+function closeLb(){if($('#lb').hidden)return;$('#lb').hidden=true;lbReset();document.body.classList.remove('locked');resetPageZoom()}
+$('#lb').onclick=e=>{if(e.target.closest&&e.target.closest('.lbzoom'))return;if(lbMoved){lbMoved=false;return}closeLb()};
 $('#palette').onclick=e=>{const b=e.target.closest('.pitem');if(b)openLb(b.dataset.p,'Цвет вблизи · '+b.dataset.n)};
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#pick').hidden)closeCatalog();else if(!$('#lb').hidden)closeLb()}});
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
