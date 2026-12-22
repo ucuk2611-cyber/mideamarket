@@ -175,8 +175,8 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 let D={items:[],groups:[]},byId={},picked={};
-const SECTIONS=[{id:'technika',name:'Бытовая техника',brands:['midea','reex','gefest','kuppersberg','asko','beko','gorenje','hotpoint','hyundai']},{id:'sinks',name:'Кухонные мойки',brands:['sinks']}];
-const FIRM={midea:'Midea',reex:'REEX',gefest:'GEFEST',kuppersberg:'Kuppersberg',asko:'ASKO',beko:'BEKO',gorenje:'GORENJE',hotpoint:'Hotpoint-Ariston',hyundai:'Hyundai'};
+const SECTIONS=[{id:'technika',name:'Бытовая техника',brands:['midea','reex','gefest','kuppersberg','asko','beko','gorenje','hotpoint','hyundai']},{id:'sinks',name:'Кухонные мойки',brands:['sinks','dikalan','oute']}];
+const FIRM={midea:'Midea',reex:'REEX',gefest:'GEFEST',kuppersberg:'Kuppersberg',asko:'ASKO',beko:'BEKO',gorenje:'GORENJE',hotpoint:'Hotpoint-Ariston',hyundai:'Hyundai',dikalan:'DIKALAN',oute:'OUTE'};
 const KGRP={'Духовки':'Духовые шкафы','Индукционные панели':'Индукция и электро','Электрические панели':'Индукция и электро','Стиральные машины':'Стирка и сушка'};
 const secBrands=id=>{const s=SECTIONS.find(x=>x.id===id);return s?s.brands:[SECTIONS[0].id]};
 let brand='technika',G={};
@@ -517,7 +517,7 @@ document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 
-const BRANDS=[{id:'midea',name:'Midea',cat:'data/catalog.json',opt:'data/opt.enc.json'},{id:'reex',name:'Reex',cat:'data/reex.json',opt:'data/reex.opt.enc.json'},{id:'gefest',name:'Gefest',cat:'data/gefest.json',opt:'data/gefest.opt.enc.json'},{id:'sinks',name:'Кухонные мойки',cat:'data/sinks.json'},{id:'kuppersberg',name:'Kuppersberg',cat:'data/kuppersberg.json'},{id:'asko',name:'ASKO',cat:'data/asko.json'},{id:'beko',name:'BEKO',cat:'data/beko.json'},{id:'gorenje',name:'GORENJE',cat:'data/gorenje.json'},{id:'hotpoint',name:'Hotpoint-Ariston',cat:'data/hotpoint.json'},{id:'hyundai',name:'Hyundai',cat:'data/hyundai.json'}];
+const BRANDS=[{id:'midea',name:'Midea',cat:'data/catalog.json',opt:'data/opt.enc.json'},{id:'reex',name:'Reex',cat:'data/reex.json',opt:'data/reex.opt.enc.json'},{id:'gefest',name:'Gefest',cat:'data/gefest.json',opt:'data/gefest.opt.enc.json'},{id:'sinks',name:'Кухонные мойки',cat:'data/sinks.json'},{id:'kuppersberg',name:'Kuppersberg',cat:'data/kuppersberg.json'},{id:'asko',name:'ASKO',cat:'data/asko.json'},{id:'beko',name:'BEKO',cat:'data/beko.json'},{id:'gorenje',name:'GORENJE',cat:'data/gorenje.json'},{id:'hotpoint',name:'Hotpoint-Ariston',cat:'data/hotpoint.json'},{id:'hyundai',name:'Hyundai',cat:'data/hyundai.json'},{id:'dikalan',name:'DIKALAN',cat:'data/dikalan.json'},{id:'oute',name:'OUTE',cat:'data/oute.json'}];
 function tabs(){ctx()}
 Promise.all(BRANDS.map(b=>fetch(b.cat+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>({b,j})).catch(()=>null))).then(res=>{
  res=res.filter(Boolean);if(!res.length)throw 0;
