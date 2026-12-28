@@ -143,9 +143,12 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 #sum .sline{color:var(--mut)}
 #sum .stot{font-size:19px;font-weight:800;color:var(--ink);margin-top:2px}
 #sum .sdsc{color:#b42318;font-weight:700}
-.brand-logo{display:inline-flex;align-items:center;justify-content:center;border:0;background:#000;color:#fff;font:inherit;font-weight:800;font-size:15px;letter-spacing:-.01em;padding:7px 12px;border-radius:10px;cursor:pointer;line-height:1;flex:none}
-.hleft{display:flex;align-items:center;gap:8px;min-width:0}
-.hsearch{position:relative;margin-top:6px}
+.brand-row{display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.brand-logo{display:inline-flex;align-items:center;justify-content:center;border:0;background:#000;color:#fff;font:inherit;font-weight:800;font-size:19px;letter-spacing:.01em;padding:8px 20px;border-radius:11px;cursor:pointer;line-height:1;flex:none}
+.top-ctrl{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top-ctrl .catbtn{flex:none;padding:7px 12px;font-size:15px}
+.top-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.hsearch{position:relative;margin-top:8px}
 .hsearch input{padding:9px 34px 9px 12px;font-size:15px;border-radius:10px}
 .hsearch button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mut);font-size:20px;line-height:1;width:28px;height:28px;cursor:pointer;padding:0}
 .ctxrow{display:flex;align-items:center;gap:8px;margin-top:7px}
@@ -199,12 +202,12 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 </head>
 <body>
 <header>
-<div class="top">
-  <div class="hleft">
-    <button class="brand-logo" id="homebtn" type="button" aria-label="Elicor — на главную">Elicor</button>
-    <button class="catbtn" id="catbtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Разделы: выбрать раздел, группу и фирму"><span>Разделы</span><span class="ca" aria-hidden="true">▾</span></button>
-  </div>
-  <div style="display:flex;gap:6px;flex-shrink:0"><button class="lg" id="px" hidden></button><button class="lg" id="lg" hidden>Вход</button></div>
+<div class="brand-row">
+  <button class="brand-logo" id="homebtn" type="button" aria-label="Elicor — на главную">Elicor</button>
+</div>
+<div class="top-ctrl">
+  <button class="catbtn" id="catbtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Разделы: выбрать раздел, группу и фирму"><span>Разделы</span><span class="ca" aria-hidden="true">▾</span></button>
+  <div class="top-right"><button class="lg" id="px" hidden></button><button class="lg" id="lg" hidden>Вход</button></div>
 </div>
 <div class="hsearch"><input id="hs" type="search" placeholder="Поиск по модели или названию…" autocomplete="off"><button id="hsclr" type="button" aria-label="Очистить поиск" hidden>×</button></div>
 <div class="ctxrow" id="ctxrow" hidden><button class="homeback" id="homeback" type="button">← На главную</button><div class="ctx" id="ctx"></div></div>
