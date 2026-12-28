@@ -244,6 +244,9 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
       <option value="pa">Сначала дешевле</option>
       <option value="pd">Сначала дороже</option>
     </select>
+    <select id="firmsel" aria-label="Фирма" hidden>
+      <option value="Все">Все фирмы</option>
+    </select>
     <button class="colbtn" id="colbtn" type="button" hidden><span>Цвет</span><span class="ca">▾</span></button>
   </div>
   <div class="coltray" id="coltray" hidden></div>
@@ -465,23 +468,57 @@ function showToast(t){const el=$('#toast');el.textContent=t;el.classList.add('on
 function itemPriceVal(x){const px=x.v?variant(x):x;return hasPrice(px)?Number(pr(px)):Infinity}
 function baseFiltered(){const k=qs.trim().toLowerCase().replace(/ё/g,'е').replace(/[^0-9a-zа-я]+/g,'');
  return D.items.filter(x=>{const t=(x.m+' '+x.t+' '+(x.f||'')+' '+(x.a||'')+' '+x.d+(x.v?' '+x.v.map(v=>v.k).join(' '):'')).toLowerCase().replace(/ё/g,'е').replace(/[^0-9a-zа-я]+/g,'');return inSec(x)&&(grp==='Все'||x.g===grp)&&(firm==='Все'||x.f===firm)&&(!k||t.includes(k))})}
+const COL_RULES=[
+ ['Чёрный','#1f2328',/(ч[её]рн|антрацит|ворон[её]н|\bblack\b|\bdark\b)/i],
+ ['Белый','#f8fafc',/(бел(?:ый|ая|ое|ые|ого|ым|ом|ых|оснеж)|\bwhite\b)/i],
+ ['Графит','#374151',/(графит|оружейн|\bgunmetal\b)/i],
+ ['Бронза','#a67542',/(бронз)/i],
+ ['Золото','#d4af37',/(золот|латун)/i],
+ ['Бежевый','#e6d5b8',/(бежев|слонов|кремов|шампан|песочн|\bivory\b|\bbeige\b)/i],
+ ['Коричневый','#6d4c41',/(коричн|венге|шоколад|кофейн)/i],
+ ['Нержавейка','#b8c0c8',/(нерж|нержавеющ|сатин|\binox\b|стальн)/i],
+ ['Серебристый','#cbd5e1',/(серебр|хром|\bsilver\b)/i],
+ ['Серый','#6b7280',/(сер(?:ый|ая|ое|ые|ого|ым)|металлик|\bgrey\b|\bgray\b)/i]
+];
+function matchColorText(s){
+ if(!s)return null;
+ for(const [name,h,re] of COL_RULES){if(re.test(s))return {name,h}}
+ return null;
+}
+function itemColor(x){
+ if(x._col!==undefined)return x._col;
+ if(x.c){const m=matchColorText(x.c);if(m){x._col=m;return m}}
+ const d=String(x.d||'');
+ const cm=d.match(/(?:цвет(?:\s+[а-яё]+){0,2}\s*[-–:]\s*)([^\n,;.|]+)/i);
+ if(cm){const m=matchColorText(cm[1]);if(m){x._col=m;return m}}
+ const tm=matchColorText(String(x.t||''));
+ if(tm){x._col=tm;return tm}
+ const dm=matchColorText(d);
+ x._col=dm||null;
+ return x._col;
+}
+function itemColors(x){
+ if(x.v&&x.v.length){
+  const out=[],seen=new Set();
+  x.v.forEach(v=>{const name=(v.k||'').trim();if(name&&!seen.has(name)){seen.add(name);out.push({name,h:v.h||'#ccc'})}});
+  return out;
+ }
+ const c=itemColor(x);
+ return c?[c]:[];
+}
 function availableColors(arr){
  const map=new Map();
  arr.forEach(x=>{
-  if(!x.v||!x.v.length)return;
-  const seen=new Set();
-  x.v.forEach(v=>{
-   const name=(v.k||'').trim();if(!name||seen.has(name))return;
-   seen.add(name);
-   if(!map.has(name))map.set(name,{name,h:v.h||'#ccc',cnt:0});
-   map.get(name).cnt++;
+  itemColors(x).forEach(c=>{
+   if(!map.has(c.name))map.set(c.name,{name:c.name,h:c.h,cnt:0});
+   map.get(c.name).cnt++;
   });
  });
  return [...map.values()].sort((a,b)=>b.cnt-a.cnt);
 }
 function filteredItems(){
  let a=baseFiltered();
- if(colFilter)a=a.filter(x=>x.v&&x.v.some(v=>(v.k||'').trim()===colFilter));
+ if(colFilter)a=a.filter(x=>itemColors(x).some(c=>c.name===colFilter));
  if(sortBy==='pa')a=[...a].sort((x,y)=>itemPriceVal(x)-itemPriceVal(y));
  else if(sortBy==='pd')a=[...a].sort((x,y)=>{const px=itemPriceVal(x),py=itemPriceVal(y);if(px===Infinity&&py===Infinity)return 0;if(px===Infinity)return 1;if(py===Infinity)return -1;return py-px});
  return a;
@@ -491,6 +528,15 @@ function renderListTools(){
  $('#qchips').hidden=!gs.length;
  $('#qchips').innerHTML=gs.length?'<button type="button" class="qchip'+(grp==='Все'?' on':'')+'" data-g="Все">Все</button>'+gs.map(g=>'<button type="button" class="qchip'+(grp===g?' on':'')+'" data-g="'+esc(g)+'">'+esc(g)+'</button>').join(''):'';
  $('#sort').value=sortBy;
+ // Brand chip dropdown right next to sort
+ const fMap=new Map();
+ D.items.forEach(x=>{if(inSec(x)&&(grp==='Все'||x.g===grp)&&x.f)fMap.set(x.f,(fMap.get(x.f)||0)+1)});
+ const fs=$('#firmsel');
+ const fList=[...fMap.entries()].sort((a,b)=>a[0].localeCompare(b[0],'ru'));
+ fs.hidden=fList.length<2&&firm==='Все';
+ fs.innerHTML='<option value="Все">Все фирмы</option>'+fList.map(([name,cnt])=>'<option value="'+esc(name)+'">'+esc(name)+' ('+cnt+')</option>').join('');
+ fs.value=fMap.has(firm)?firm:'Все';
+ // Color filter with swatches and names
  const cols=availableColors(baseFiltered());
  if(colFilter&&!cols.some(c=>c.name===colFilter))colFilter='';
  const cb=$('#colbtn');
@@ -552,6 +598,7 @@ function draw(){
 }
 $('#qchips').onclick=e=>{const b=e.target.closest('.qchip');if(!b)return;grp=b.dataset.g;colFilter='';$('#coltray').hidden=true;chips();draw();bar();replaceNav();window.scrollTo(0,0)};
 $('#sort').onchange=e=>{sortBy=e.target.value;draw()};
+$('#firmsel').onchange=e=>{firm=e.target.value;colFilter='';$('#coltray').hidden=true;chips();draw();bar();replaceNav();window.scrollTo(0,0)};
 $('#colbtn').onclick=()=>{$('#coltray').hidden=!$('#coltray').hidden};
 $('#coltray').onclick=e=>{const b=e.target.closest('.copt');if(!b)return;colFilter=b.dataset.col||'';$('#coltray').hidden=true;draw()};
 function goHome(){
