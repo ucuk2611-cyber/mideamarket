@@ -1,6 +1,6 @@
 {
-  "name": "Elicor",
-  "short_name": "Elicor",
+  "name": "Магазин Elicor",
+  "short_name": "Магазин Elicor",
   "description": "Каталог встраиваемой бытовой техники и кухонных моек",
   "start_url": "./",
   "display": "standalone",
