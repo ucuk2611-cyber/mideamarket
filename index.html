@@ -162,18 +162,21 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 }
 .brand-logo span{
   position:relative;z-index:1;
-  background:linear-gradient(100deg,#8d97a4 0%,#d7dde5 24%,#ffffff 42%,#f4f7fb 50%,#c6ced8 62%,#7f8996 100%);
-  background-size:240% 100%;
+  background:linear-gradient(105deg,#d9e0e8 0%,#d9e0e8 34%,#eef2f6 44%,#ffffff 50%,#eef2f6 56%,#d9e0e8 66%,#d9e0e8 100%);
+  background-size:300% 100%;
+  background-position:100% 0;
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:steelText 3.6s ease-in-out infinite;
+  animation:steelText 3.4s linear infinite;
 }
 @keyframes steelText{
-  0%{background-position:130% 0}
-  58%,100%{background-position:-110% 0}
+  0%{background-position:100% 0}
+  48%{background-position:0% 0}
+  100%{background-position:0% 0}
 }
 @keyframes steelPlate{
   0%{transform:translateX(-130%)}
-  55%,100%{transform:translateX(130%)}
+  48%{transform:translateX(130%)}
+  100%{transform:translateX(130%)}
 }
 @media (prefers-reduced-motion:reduce){
   .brand-logo::after,.brand-logo span{animation:none}
