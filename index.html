@@ -255,7 +255,76 @@ let WA='';
 const $=s=>document.querySelector(s);
 const money=n=>n.toLocaleString('ru-RU')+'\u00a0₽';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let qty={},grp='Все',qs='',firm='Все',view='home',searchAll=false;
+let qty={},grp='Все',qs='',firm='Все',view='home',searchAll=false,navDepth=0,applyingPop=false;
+function curNavState(extra){return Object.assign({v:view,b:brand,g:grp,f:firm,q:qs,sa:searchAll,ord:$('#ord').style.display==='block',pick:!$('#pick').hidden,lb:!$('#lb').hidden},extra||{})}
+function navHash(st){
+ if(st.ord)return '#order';
+ if(st.v==='home'&&!st.q)return '#';
+ const p=new URLSearchParams();
+ if(st.sa)p.set('all','1');else p.set('s',st.b);
+ if(st.g&&st.g!=='Все')p.set('g',st.g);
+ if(st.f&&st.f!=='Все')p.set('f',st.f);
+ if(st.q)p.set('q',st.q);
+ return '#'+p.toString();
+}
+function pushNav(extra){
+ if(applyingPop)return;
+ const st=curNavState(extra);
+ navDepth++;
+ try{history.pushState(st,'',navHash(st))}catch(e){}
+}
+function replaceNav(extra){
+ const st=curNavState(extra);
+ try{history.replaceState(st,'',navHash(st))}catch(e){}
+}
+function parseHash(){
+ const h=(location.hash||'').replace(/^#/,'');
+ if(!h)return null;
+ if(h==='order')return {v:'home',b:brand,g:'Все',f:'Все',q:'',sa:false,ord:true,pick:false,lb:false};
+ const p=new URLSearchParams(h);
+ if(!p.has('s')&&!p.has('all')&&!p.has('q'))return null;
+ return {v:'list',b:p.get('s')||SECTIONS[0].id,g:p.get('g')||'Все',f:p.get('f')||'Все',q:p.get('q')||'',sa:p.get('all')==='1',ord:false,pick:false,lb:false};
+}
+function applyNavState(st){
+ if(!st)return;
+ applyingPop=true;
+ try{
+  view=st.v||'home';
+  brand=st.b||SECTIONS[0].id;
+  grp=st.g||'Все';
+  firm=st.f||'Все';
+  qs=st.q||'';
+  searchAll=!!st.sa;
+  $('#hs').value=qs;$('#s').value=qs;$('#hsclr').hidden=!qs;
+  if(!st.lb&&!$('#lb').hidden){$('#lb').hidden=true;lbReset();resetPageZoom()}
+  if(!st.pick&&!$('#pick').hidden){$('#pick').hidden=true;$('#catbtn').setAttribute('aria-expanded','false')}
+  if(st.pick&&$('#pick').hidden){catStep='section';renderCatalog();$('#pick').hidden=false;$('#catbtn').setAttribute('aria-expanded','true')}
+  if(st.ord){$('#ord').style.display='block';$('#msg').textContent='';lines()}
+  else{$('#ord').style.display='none'}
+  document.body.classList.toggle('locked',!!(st.lb||st.pick));
+  chips();draw();bar();
+ }finally{applyingPop=false}
+}
+function navBackOr(fn){if(navDepth>0){history.back()}else{fn()}}
+addEventListener('popstate',e=>{
+ if(navDepth>0)navDepth--;
+ applyNavState(e.state||parseHash()||{v:'home',b:SECTIONS[0].id,g:'Все',f:'Все',q:'',sa:false,ord:false,pick:false,lb:false});
+});
+// Edge swipe-back fallback for iOS Home Screen standalone mode
+(function(){
+ let sx=0,sy=0,active=false;
+ document.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1)return;
+  const t=e.touches[0];
+  if(t.clientX<=24&&!$('#lb').hidden){active=false;return}
+  if(t.clientX<=24&&navDepth>0){sx=t.clientX;sy=t.clientY;active=true}else active=false;
+ },{passive:true});
+ document.addEventListener('touchend',e=>{
+  if(!active||!e.changedTouches.length)return;active=false;
+  const t=e.changedTouches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);
+  if(dx>75&&dy<60&&navDepth>0)history.back();
+ },{passive:true});
+})();
 try{qty=JSON.parse(localStorage.getItem('midea_q')||'{}')}catch(e){}
 const keep=()=>{try{localStorage.setItem('midea_q',JSON.stringify(qty))}catch(e){}};
 const sell=()=>D.items.flatMap(x=>x.v||[x]);
@@ -397,7 +466,11 @@ function draw(){
  $('#list').innerHTML=a.length?a.map(row).join(''):'<p style="padding:14px;color:var(--mut)">Ничего не найдено. Измените запрос или выберите другую категорию.</p>';
  if(!$('#pick').hidden)setHint();
 }
-function goHome(){view='home';searchAll=false;qs='';grp='Все';firm='Все';$('#hs').value='';$('#s').value='';$('#hsclr').hidden=true;chips();draw();bar();window.scrollTo(0,0)}
+function goHome(){
+ const doReset=()=>{view='home';searchAll=false;qs='';grp='Все';firm='Все';$('#hs').value='';$('#s').value='';$('#hsclr').hidden=true;chips();draw();bar();window.scrollTo(0,0);replaceNav()};
+ if(view==='home'&&!qs.trim())return;
+ view='home';searchAll=false;qs='';grp='Все';firm='Все';$('#hs').value='';$('#s').value='';$('#hsclr').hidden=true;chips();draw();bar();window.scrollTo(0,0);pushNav();
+}
 function firmNames(){const a=[];D.items.forEach(x=>{if(inSec(x)&&(grp==='Все'||x.g===grp)&&x.f&&!a.includes(x.f))a.push(x.f)});return a}
 const countGroup=g=>D.items.filter(x=>inSec(x)&&(firm==='Все'||x.f===firm)&&(g==='Все'||x.g===g)).length;
 const countFirm=f=>D.items.filter(x=>inSec(x)&&(grp==='Все'||x.g===grp)&&(f==='Все'||x.f===f)).length;
@@ -426,22 +499,22 @@ function renderCatalog(){
  }
  setHint();
 }
-function openCatalog(){catStep='section';renderCatalog();$('#s').value=qs;$('#pick').hidden=false;document.body.classList.add('locked');$('#catbtn').setAttribute('aria-expanded','true')}
-function closeCatalog(){if($('#pick').hidden)return;$('#pick').hidden=true;document.body.classList.remove('locked');$('#catbtn').setAttribute('aria-expanded','false');$('#catbtn').focus({preventScroll:true})}
+function openCatalog(){catStep='section';renderCatalog();$('#s').value=qs;$('#pick').hidden=false;document.body.classList.add('locked');$('#catbtn').setAttribute('aria-expanded','true');pushNav({pick:true})}
+function closeCatalog(fromNav){if($('#pick').hidden)return;$('#pick').hidden=true;document.body.classList.remove('locked');$('#catbtn').setAttribute('aria-expanded','false');$('#catbtn').focus({preventScroll:true});if(!fromNav)replaceNav({pick:false})}
 $('#catbtn').onclick=openCatalog;
-$('#pickx').onclick=closeCatalog;
-$('#catshow').onclick=closeCatalog;
+$('#pickx').onclick=()=>navBackOr(()=>closeCatalog(false));
+$('#catshow').onclick=()=>closeCatalog(false);
 $('#catback').onclick=()=>{const ord=brand==='sinks'?['section','group','firm']:['section','firm','group'],i=ord.indexOf(catStep);if(i<=0)return;if(catStep==='firm')firm='Все';if(catStep==='group')grp='Все';catStep=ord[i-1];chips();draw();bar();renderCatalog()};
-$('#pick').onclick=e=>{if(e.target===$('#pick')){closeCatalog();return}const b=e.target.closest('.tile');if(!b)return;const v=b.dataset.v;view='list';searchAll=false;
+$('#pick').onclick=e=>{if(e.target===$('#pick')){navBackOr(()=>closeCatalog(false));return}const b=e.target.closest('.tile');if(!b)return;const v=b.dataset.v;view='list';searchAll=false;
  if(catStep==='section'){brand=v;firm='Все';grp='Все';qs='';$('#s').value='';$('#hs').value='';$('#hsclr').hidden=true;chips();draw();bar();catStep=brand==='sinks'?'group':'firm';renderCatalog()}
- else if(catStep==='firm'){firm=v;if(brand==='sinks'){closeCatalog();chips();draw();bar();window.scrollTo(0,0)}else{grp='Все';chips();draw();bar();catStep='group';renderCatalog()}}
- else{grp=v;if(brand==='sinks'){firm='Все';chips();draw();bar();catStep='firm';renderCatalog()}else{closeCatalog();chips();draw();bar();window.scrollTo(0,0)}}};
+ else if(catStep==='firm'){firm=v;if(brand==='sinks'){closeCatalog(false);chips();draw();bar();pushNav();window.scrollTo(0,0)}else{grp='Все';chips();draw();bar();catStep='group';renderCatalog()}}
+ else{grp=v;if(brand==='sinks'){firm='Все';chips();draw();bar();catStep='firm';renderCatalog()}else{closeCatalog(false);chips();draw();bar();pushNav();window.scrollTo(0,0)}}};
 $('#s').oninput=e=>{qs=e.target.value;$('#hs').value=qs;$('#hsclr').hidden=!qs;if(qs.trim())view='list';draw();setHint();ctx()};
 $('#s').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();closeCatalog()}};
-$('#hs').oninput=e=>{qs=e.target.value;$('#s').value=qs;$('#hsclr').hidden=!qs;if(qs.trim()){if(view==='home'){searchAll=true;grp='Все';firm='Все'}view='list'}else if(searchAll){searchAll=false;view='home'}chips();draw();setHint()};
-$('#hsclr').onclick=()=>{qs='';$('#hs').value='';$('#s').value='';$('#hsclr').hidden=true;if(searchAll){searchAll=false;view='home'}chips();draw()};
+$('#hs').oninput=e=>{const wasHome=view==='home';qs=e.target.value;$('#s').value=qs;$('#hsclr').hidden=!qs;if(qs.trim()){if(wasHome){searchAll=true;grp='Все';firm='Все';view='list';pushNav()}else{view='list';replaceNav()}}else if(searchAll){searchAll=false;view='home';replaceNav()}chips();draw();setHint()};
+$('#hsclr').onclick=()=>{qs='';$('#hs').value='';$('#s').value='';$('#hsclr').hidden=true;if(searchAll){searchAll=false;view='home'}replaceNav();chips();draw()};
 $('#homebtn').onclick=goHome;
-$('#homeback').onclick=goHome;
+$('#homeback').onclick=()=>navBackOr(goHome);
 function onItemClick(e){const r=e.target.closest('.it');if(!r)return;
  const x=byId[r.dataset.id];if(!x)return;
  const sw=e.target.closest('.sw');
@@ -455,7 +528,7 @@ $('#home').onclick=e=>{
  const t=e.target.closest('[data-sec]');if(!t)return;
  brand=t.dataset.sec;grp=t.dataset.grp||'Все';firm=t.dataset.firm||'Все';
  qs='';$('#hs').value='';$('#s').value='';$('#hsclr').hidden=true;
- searchAll=false;view='list';chips();draw();bar();window.scrollTo(0,0);
+ searchAll=false;view='list';chips();draw();bar();pushNav();window.scrollTo(0,0);
 };
 
 function sumHtml(){const sub=subtotal(),dsc=discount(),req=reqCount();let h='';if(dsc>0)h='<div class="sline">Сумма: '+money(sub)+'</div><div class="sline sdsc">Скидка: '+discPct+'% (−'+money(dsc)+')</div>';if(req>0)h+='<div class="sline">Позиции «По запросу»: '+req+' — стоимость уточнит менеджер</div>';return h+'<div class="stot">Итого: '+(sub===0&&req>0?'По запросу':money(total()))+'</div>'}
@@ -467,8 +540,8 @@ function lines(){const a=sel();
 $('#lines').onclick=e=>{const r=e.target.closest('.ln'),b=e.target.closest('button[data-a]');if(r&&b)chg(r.dataset.id,+b.dataset.a)};
 $('#disc').oninput=e=>{setDisc(e.target.value);updateSum();bar();wa()};
 $('#disc').onblur=e=>{e.target.value=discPct||'';updateSum();bar();wa()};
-$('#open').onclick=()=>{$('#ord').style.display='block';$('#msg').textContent='';lines()};
-$('#back').onclick=()=>{$('#ord').style.display='none'};
+$('#open').onclick=()=>{$('#ord').style.display='block';$('#msg').textContent='';lines();pushNav({ord:true})};
+$('#back').onclick=()=>navBackOr(()=>{$('#ord').style.display='none';replaceNav({ord:false})});
 ['#nm','#ph','#cm'].forEach(s=>$(s).oninput=wa);
 
 function orderText(){const a=sel();
@@ -634,8 +707,8 @@ $('#lbplus').onclick=e=>{e.stopPropagation();lbZoom(lbScale*1.5)};
 $('#lbminus').onclick=e=>{e.stopPropagation();lbZoom(lbScale/1.5)};
 $('#lb').addEventListener('wheel',e=>{if($('#lb').hidden)return;e.preventDefault();lbZoom(lbScale*Math.exp(-e.deltaY*0.0015))},{passive:false});
 function resetPageZoom(){const m=document.querySelector('meta[name="viewport"]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover')}
-function openLb(src,cap){lbReset();lbImg.src=src;lbImg.alt=cap||'';$('#lb .cap').textContent=cap||'';$('#lb').hidden=false;document.body.classList.add('locked')}
-function closeLb(){if($('#lb').hidden)return;$('#lb').hidden=true;lbReset();document.body.classList.remove('locked');resetPageZoom()}
+function openLb(src,cap){lbReset();lbImg.src=src;lbImg.alt=cap||'';$('#lb .cap').textContent=cap||'';$('#lb').hidden=false;document.body.classList.add('locked');pushNav({lb:true})}
+function closeLb(){if($('#lb').hidden)return;if(history.state&&history.state.lb&&navDepth>0){history.back();return}$('#lb').hidden=true;lbReset();document.body.classList.remove('locked');resetPageZoom()}
 $('#lb').onclick=e=>{if(e.target.closest&&e.target.closest('.lbzoom'))return;if(lbMoved){lbMoved=false;return}closeLb()};
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#pick').hidden)closeCatalog();else if(!$('#lb').hidden)closeLb()}});
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
@@ -661,7 +734,9 @@ Promise.all(BRANDS.map(b=>fetch(b.cat+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;
  byId=Object.fromEntries(D.items.flatMap(x=>x.v?[x,...x.v]:[x]).map(x=>[x.id,x]));
  Object.keys(qty).forEach(k=>{if(!byId[k]||!(qty[k]>0))delete qty[k]});
  if(!G[brand])brand=SECTIONS[0].id;
- chips();draw();bar();loadOpt()}).catch(()=>{$('#list').innerHTML='<p style="padding:14px">Не удалось загрузить каталог. Откройте сайт по ссылке с хостинга, а не как файл на компьютере.</p>'});
+ const initSt=parseHash();
+ if(initSt){applyNavState(initSt);replaceNav(initSt)}else{replaceNav();chips();draw();bar()}
+ loadOpt()}).catch(()=>{$('#list').innerHTML='<p style="padding:14px">Не удалось загрузить каталог. Откройте сайт по ссылке с хостинга, а не как файл на компьютере.</p>'});
 (function(){
  const h=$('#ioshint');if(!h)return;
  const isIOS=/iP(ad|hone|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
