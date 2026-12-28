@@ -145,7 +145,39 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 #sum .stot{font-size:19px;font-weight:800;color:var(--ink);margin-top:2px}
 #sum .sdsc{color:#b42318;font-weight:700}
 .brand-row{display:flex;align-items:center;justify-content:center;margin-bottom:8px}
-.brand-logo{display:inline-flex;align-items:center;justify-content:center;border:0;background:#000;color:#fff;font:inherit;font-weight:800;font-size:19px;letter-spacing:.01em;padding:8px 20px;border-radius:11px;cursor:pointer;line-height:1;flex:none}
+.brand-logo{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(160deg,#2a2f36 0%,#12151a 48%,#1e2329 100%);
+  box-shadow:0 3px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.5);
+  font:inherit;font-weight:800;font-size:20px;letter-spacing:.03em;
+  padding:8px 22px;border-radius:11px;cursor:pointer;line-height:1;flex:none;
+}
+.brand-logo::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.26) 46%,rgba(255,255,255,.06) 54%,transparent 75%);
+  transform:translateX(-130%);
+  animation:steelPlate 3.6s ease-in-out infinite;
+}
+.brand-logo span{
+  position:relative;z-index:1;
+  background:linear-gradient(100deg,#8d97a4 0%,#d7dde5 24%,#ffffff 42%,#f4f7fb 50%,#c6ced8 62%,#7f8996 100%);
+  background-size:240% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:steelText 3.6s ease-in-out infinite;
+}
+@keyframes steelText{
+  0%{background-position:130% 0}
+  58%,100%{background-position:-110% 0}
+}
+@keyframes steelPlate{
+  0%{transform:translateX(-130%)}
+  55%,100%{transform:translateX(130%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .brand-logo::after,.brand-logo span{animation:none}
+}
 .top-ctrl{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .top-ctrl .catbtn{flex:none;padding:7px 12px;font-size:15px}
 .top-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
@@ -236,7 +268,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 <body>
 <header>
 <div class="brand-row">
-  <button class="brand-logo" id="homebtn" type="button" aria-label="Elicor — на главную">Elicor</button>
+  <button class="brand-logo" id="homebtn" type="button" aria-label="Elicor — на главную"><span>Elicor</span></button>
 </div>
 <div class="top-ctrl">
   <button class="catbtn" id="catbtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Разделы: выбрать раздел, группу и фирму"><span>Разделы</span><span class="ca" aria-hidden="true">▾</span></button>
