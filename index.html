@@ -213,6 +213,13 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .copt.on{border-color:var(--ac);background:var(--acs);color:var(--ac);font-weight:800}
 .copt .cdot{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.2);flex:none}
 .copt .cn{font-size:11px;color:var(--mut)}
+.stk{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;margin-top:4px;padding:2px 8px;border-radius:999px;width:fit-content}
+.stk::before{content:"";width:7px;height:7px;border-radius:50%;flex:none}
+.stk.ok{background:#e8f7ee;color:#15803d}
+.stk.ok::before{background:#16a34a}
+.stk.no{background:#f1f3f6;color:#64748b}
+.stk.no::before{background:#94a3b8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stk.ok{background:#102a1b;color:#4ade80}:root:not([data-theme="light"]) .stk.no{background:#232b36;color:#94a3b8}}
 .shr{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--ln);background:var(--sf);color:var(--mut);border-radius:999px;width:34px;height:34px;padding:0;font:inherit;font-size:14px;cursor:pointer;flex:none}
 .shr:hover{border-color:var(--ac);color:var(--ac)}
 .row-acts{display:flex;align-items:center;gap:6px}
@@ -247,6 +254,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
       <option value="Все">Все фирмы</option>
     </select>
     <button class="colbtn" id="colbtn" type="button" hidden><span>Цвет</span><span class="ca">▾</span></button>
+    <button class="colbtn" id="stkbtn" type="button" hidden><span>В наличии</span></button>
   </div>
   <div class="coltray" id="coltray" hidden></div>
 </div>
@@ -295,7 +303,7 @@ let WA='';
 const $=s=>document.querySelector(s);
 const money=n=>n.toLocaleString('ru-RU')+'\u00a0₽';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let qty={},grp='Все',qs='',firm='Все',view='home',searchAll=false,navDepth=0,applyingPop=false,sortBy='orig',colFilter='';
+let qty={},grp='Все',qs='',firm='Все',view='home',searchAll=false,navDepth=0,applyingPop=false,sortBy='orig',colFilter='',onlyStock=false,STOCK=null,STOCK_DATE='';
 function curNavState(extra){return Object.assign({v:view,b:brand,g:grp,f:firm,q:qs,sa:searchAll,ord:$('#ord').style.display==='block',pick:!$('#pick').hidden,lb:!$('#lb').hidden},extra||{})}
 function navHash(st){
  if(st.ord)return '#order';
@@ -458,9 +466,21 @@ function upd(id){document.querySelectorAll('.it[data-id="'+id+'"]').forEach(r=>{
  keep();bar();if($('#ord').style.display==='block')lines()}
 function chg(id,dlt){const x=byId[id],host=x&&x.baseId||id;qty[id]=Math.max(0,(qty[id]||0)+dlt);if(!qty[id])delete qty[id];upd(host)}
 
+function stockQty(x){
+ if(!STOCK||!x)return null;
+ if(x.b==='sinks'||x.b==='dikalan'||x.b==='oute')return null;
+ const q=STOCK[x.id];
+ return q>0?Number(q):0;
+}
+function stockBadge(x){
+ const q=stockQty(x);
+ if(q===null)return '';
+ if(q>0)return '<span class="stk ok">'+(isLogged()?'В наличии: '+q+' шт.':'В наличии')+'</span>';
+ return '<span class="stk no">Под заказ</span>';
+}
 function row(x){const vv=x.v||[],v=vv.length?variant(x):null,px=v||x,im=v?v.i:x.i,n=v?qty[v.id]||0:qty[x.id]||0,any=vv.length?vv.some(z=>qty[z.id]>0):n>0,md=v?v.m||x.m:x.m,note=v?v.note||x.note||'':x.note||'';let colors='';
  if(vv.length){const idx=vv.indexOf(v);colors='<div class="pick"><div class="pickh">Цвет: <b class="cname">'+esc(v.k)+'</b></div><div class="sws" role="group" aria-label="Цвет">'+vv.map((z,i)=>'<button type="button" class="sw'+(i===idx?' on':'')+'" style="background:'+esc(z.h)+'" title="'+esc(z.k)+'" aria-label="'+esc(z.k)+'" aria-pressed="'+(i===idx)+'" data-v="'+i+'"></button>').join('')+'</div></div>'}
- return '<article class="it'+(x.id==='combo'?' promo':'')+(any?' sel':'')+'" data-id="'+esc(x.id)+'">'+(im?'<img src="'+esc(im)+'" alt="'+esc(md+(v?' · '+v.k:''))+'" loading="lazy">':'<div class="ph"></div>')+'<div class="bd"><div class="m"><span class="mn">'+esc(md)+'</span>'+(x.n?'<span class="nw">Новинка</span>':'')+(note?' <span class="knote">('+esc(note)+')</span>':'')+'</div><div class="t">'+esc(x.t+(x.f?' · '+x.f:''))+'</div>'+colors+'<div class="d"><div class="dl">'+descHtml(v&&v.d?v.d:x.d)+'</div></div><div class="row"><span class="pr'+(hasPrice(px)?'':' req')+'">'+priceText(px)+'</span><div class="row-acts"><button type="button" class="shr" data-shr aria-label="Поделиться товаром" title="Поделиться">↗</button><div class="q"><button type="button" data-a="-1" aria-label="Меньше">−</button><span>'+n+'</span><button type="button" data-a="1" aria-label="Больше">+</button></div></div></div></div></article>'}
+ return '<article class="it'+(x.id==='combo'?' promo':'')+(any?' sel':'')+'" data-id="'+esc(x.id)+'">'+(im?'<img src="'+esc(im)+'" alt="'+esc(md+(v?' · '+v.k:''))+'" loading="lazy">':'<div class="ph"></div>')+'<div class="bd"><div class="m"><span class="mn">'+esc(md)+'</span>'+(x.n?'<span class="nw">Новинка</span>':'')+(note?' <span class="knote">('+esc(note)+')</span>':'')+'</div><div class="t">'+esc(x.t+(x.f?' · '+x.f:''))+'</div>'+stockBadge(px)+colors+'<div class="d"><div class="dl">'+descHtml(v&&v.d?v.d:x.d)+'</div></div><div class="row"><span class="pr'+(hasPrice(px)?'':' req')+'">'+priceText(px)+'</span><div class="row-acts"><button type="button" class="shr" data-shr aria-label="Поделиться товаром" title="Поделиться">↗</button><div class="q"><button type="button" data-a="-1" aria-label="Меньше">−</button><span>'+n+'</span><button type="button" data-a="1" aria-label="Больше">+</button></div></div></div></div></article>'}
 const inSec=x=>searchAll||secBrands(brand).includes(x.b);
 let toastT=null;
 function showToast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2200)}
@@ -517,6 +537,7 @@ function availableColors(arr){
 }
 function filteredItems(){
  let a=baseFiltered();
+ if(onlyStock&&STOCK)a=a.filter(x=>{const q=stockQty(x.v?variant(x):x);return q===null||q>0});
  if(colFilter)a=a.filter(x=>itemColors(x).some(c=>c.name===colFilter));
  if(sortBy==='pa')a=[...a].sort((x,y)=>itemPriceVal(x)-itemPriceVal(y));
  else if(sortBy==='pd')a=[...a].sort((x,y)=>{const px=itemPriceVal(x),py=itemPriceVal(y);if(px===Infinity&&py===Infinity)return 0;if(px===Infinity)return 1;if(py===Infinity)return -1;return py-px});
@@ -535,6 +556,11 @@ function renderListTools(){
  fs.hidden=fList.length<2&&firm==='Все';
  fs.innerHTML='<option value="Все">Все фирмы</option>'+fList.map(([name,cnt])=>'<option value="'+esc(name)+'">'+esc(name)+' ('+cnt+')</option>').join('');
  fs.value=fMap.has(firm)?firm:'Все';
+ // Stock filter button
+ const sb=$('#stkbtn');
+ const hasStock=!!STOCK&&baseFiltered().some(x=>stockQty(x.v?variant(x):x)!==null);
+ sb.hidden=!hasStock;
+ sb.classList.toggle('on',onlyStock);
  // Color filter with swatches and names
  const cols=availableColors(baseFiltered());
  if(colFilter&&!cols.some(c=>c.name===colFilter))colFilter='';
@@ -600,6 +626,7 @@ $('#sort').onchange=e=>{sortBy=e.target.value;draw()};
 $('#firmsel').onchange=e=>{firm=e.target.value;colFilter='';$('#coltray').hidden=true;chips();draw();bar();replaceNav();window.scrollTo(0,0)};
 $('#colbtn').onclick=()=>{$('#coltray').hidden=!$('#coltray').hidden};
 $('#coltray').onclick=e=>{const b=e.target.closest('.copt');if(!b)return;colFilter=b.dataset.col||'';$('#coltray').hidden=true;draw()};
+$('#stkbtn').onclick=()=>{onlyStock=!onlyStock;draw()};
 function goHome(){
  const doReset=()=>{view='home';searchAll=false;qs='';grp='Все';firm='Все';$('#hs').value='';$('#s').value='';$('#hsclr').hidden=true;chips();draw();bar();window.scrollTo(0,0);replaceNav()};
  if(view==='home'&&!qs.trim())return;
@@ -877,6 +904,7 @@ Promise.all(BRANDS.map(b=>fetch(b.cat+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;
  byId=Object.fromEntries(D.items.flatMap(x=>x.v?[x,...x.v]:[x]).map(x=>[x.id,x]));
  Object.keys(qty).forEach(k=>{if(!byId[k]||!(qty[k]>0))delete qty[k]});
  if(!G[brand])brand=SECTIONS[0].id;
+ fetch('data/stock.json?'+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){STOCK=j.items;STOCK_DATE=j.date||'';draw()}}).catch(()=>{});
  const initSt=parseHash();
  if(initSt){applyNavState(initSt);replaceNav(initSt)}else{replaceNav();chips();draw();bar()}
  loadOpt()}).catch(()=>{$('#list').innerHTML='<p style="padding:14px">Не удалось загрузить каталог. Откройте сайт по ссылке с хостинга, а не как файл на компьютере.</p>'});
