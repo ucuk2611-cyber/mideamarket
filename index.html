@@ -262,6 +262,9 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .shr svg{width:18px;height:18px;display:block}
 .shr:active{transform:scale(.94)}
 .shr:hover{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.jbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:10px;height:38px;padding:0 9px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;flex:none;letter-spacing:.02em;transition:border-color .15s,background .15s}
+.jbtn:hover{border-color:var(--ac);color:var(--ac);background:var(--acs)}
+.jbtn:disabled{opacity:.55;cursor:wait}
 .row-acts{display:flex;align-items:center;gap:6px}
 #toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(10px);z-index:95;background:#111827;color:#fff;padding:9px 15px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -521,7 +524,7 @@ function stockBadge(x){
 function row(x){const vv=x.v||[],v=vv.length?variant(x):null,px=v||x,im=v?v.i:x.i,n=v?qty[v.id]||0:qty[x.id]||0,any=vv.length?vv.some(z=>qty[z.id]>0):n>0,md=v?v.m||x.m:x.m,note=v?v.note||x.note||'':x.note||'';let colors='';
  if(vv.length){const idx=vv.indexOf(v);colors='<div class="pick"><div class="pickh">Цвет: <b class="cname">'+esc(v.k)+'</b></div><div class="sws" role="group" aria-label="Цвет">'+vv.map((z,i)=>'<button type="button" class="sw'+(i===idx?' on':'')+'" style="background:'+esc(z.h)+'" title="'+esc(z.k)+'" aria-label="'+esc(z.k)+'" aria-pressed="'+(i===idx)+'" data-v="'+i+'"></button>').join('')+'</div></div>'}
  const media='<div class="imbox">'+stockBadge(px)+(x.n?'<span class="nw-b">Новинка</span>':'')+(im?'<img src="'+esc(im)+'" alt="'+esc(md+(v?' · '+v.k:''))+'" loading="lazy">':'<div class="ph"></div>')+'</div>';
- return '<article class="it'+(x.id==='combo'?' promo':'')+(any?' sel':'')+'" data-id="'+esc(x.id)+'">'+media+'<div class="bd"><div class="m"><span class="mn">'+esc(md)+'</span>'+(note?' <span class="knote">('+esc(note)+')</span>':'')+'</div><div class="t">'+esc(x.t+(x.f?' · '+x.f:''))+'</div>'+colors+'<div class="d"><div class="dl">'+descHtml(v&&v.d?v.d:x.d)+'</div></div><div class="row"><span class="pr'+(hasPrice(px)?'':' req')+'">'+priceText(px)+'</span><div class="row-acts"><button type="button" class="shr" data-shr aria-label="Поделиться товаром" title="Поделиться"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><div class="q"><button type="button" data-a="-1" aria-label="Меньше">−</button><span>'+n+'</span><button type="button" data-a="1" aria-label="Больше">+</button></div></div></div></div></article>'}
+ return '<article class="it'+(x.id==='combo'?' promo':'')+(any?' sel':'')+'" data-id="'+esc(x.id)+'">'+media+'<div class="bd"><div class="m"><span class="mn">'+esc(md)+'</span>'+(note?' <span class="knote">('+esc(note)+')</span>':'')+'</div><div class="t">'+esc(x.t+(x.f?' · '+x.f:''))+'</div>'+colors+'<div class="d"><div class="dl">'+descHtml(v&&v.d?v.d:x.d)+'</div></div><div class="row"><span class="pr'+(hasPrice(px)?'':' req')+'">'+priceText(px)+'</span><div class="row-acts"><button type="button" class="jbtn" data-jpg aria-label="Скачать карточку JPG" title="Выгрузить красивую карточку в JPEG">JPG</button><button type="button" class="shr" data-shr aria-label="Поделиться товаром" title="Поделиться"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><div class="q"><button type="button" data-a="-1" aria-label="Меньше">−</button><span>'+n+'</span><button type="button" data-a="1" aria-label="Больше">+</button></div></div></div></div></article>'}
 const inSec=x=>searchAll||secBrands(brand).includes(x.b);
 let toastT=null;
 function showToast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2200)}
@@ -721,6 +724,8 @@ function onItemClick(e){const r=e.target.closest('.it');if(!r)return;
  const sw=e.target.closest('.sw');
  if(sw&&x.v){const i=+sw.dataset.v,v=x.v[i];if(!v)return;picked[x.id]=i;const im=r.querySelector('img');if(im){im.src=v.i;im.alt=(v.m||x.m)+' · '+v.k}const stb=r.querySelector('.imbox .stk');if(stb){const tmp=document.createElement('div');tmp.innerHTML=stockBadge(v);if(tmp.firstChild)stb.replaceWith(tmp.firstChild)}const mn=r.querySelector('.mn');if(mn)mn.textContent=v.m||x.m;const pe=r.querySelector('.pr');if(pe){pe.textContent=priceText(v);pe.classList.toggle('req',!hasPrice(v))}const cn=r.querySelector('.cname');if(cn)cn.textContent=v.k;const dl=r.querySelector('.dl');if(dl)dl.innerHTML=descHtml(v.d||x.d);r.querySelectorAll('.sw').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false')});r.querySelector('.q span').textContent=qty[v.id]||0;r.classList.toggle('sel',x.v.some(z=>qty[z.id]>0));return}
  if(e.target.tagName==='IMG'){const v=x.v?variant(x):x;openLb(v.i,full(v)+' · '+priceText(v));return}
+ const jb=e.target.closest('[data-jpg]');
+ if(jb){const v=x.v?variant(x):x;exportProductJpg(x,v,jb);return}
  if(e.target.closest('[data-shr]')){
   const v=x.v?variant(x):x;
   const md=v.m||x.m;
@@ -903,6 +908,185 @@ $('#kgo').onclick=async()=>{const m=$('#kmsg'),b=$('#kgo');m.textContent='';
   await giveFile(blob,'Предложение_'+(o.to||'клиент').replace(/[^\wА-Яа-яЁё-]+/g,'_')+'.pdf',m,'клиенту')}
  catch(x){console.error(x);m.textContent='Не удалось создать файл ('+(x&&x.message||'ошибка')+').'}
  finally{b.disabled=false;b.textContent='Скачать предложение'}};
+
+function loadImgBlob(url){
+ return fetch(url).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new Promise((ok,no)=>{
+  const u=URL.createObjectURL(b),im=new Image();
+  im.onload=()=>{URL.revokeObjectURL(u);ok(im)};
+  im.onerror=()=>{URL.revokeObjectURL(u);no()};
+  im.src=u;
+ }));
+}
+function rrect(ctx,x,y,w,h,r){
+ ctx.beginPath();
+ ctx.moveTo(x+r,y);
+ ctx.arcTo(x+w,y,x+w,y+h,r);
+ ctx.arcTo(x+w,y+h,x,y+h,r);
+ ctx.arcTo(x,y+h,x,y,r);
+ ctx.arcTo(x,y,x+w,y,r);
+ ctx.closePath();
+}
+function wrapLines(ctx,text,maxW,maxLines){
+ const words=String(text||'').split(/\s+/).filter(Boolean);
+ const lines=[];let cur='';
+ for(const w of words){
+  const test=cur?cur+' '+w:w;
+  if(ctx.measureText(test).width<=maxW){cur=test}
+  else{if(cur)lines.push(cur);cur=w;if(lines.length>=maxLines)break}
+ }
+ if(cur&&lines.length<maxLines)lines.push(cur);
+ return lines;
+}
+async function exportProductJpg(x,v,btn){
+ const oldTxt=btn.textContent;
+ btn.disabled=true;btn.textContent='…';
+ try{
+  const W=1080,H=1350,pad=48,cardX=pad,cardY=pad,cardW=W-pad*2,cardH=H-pad*2;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const ctx=cv.getContext('2d');
+  // Outer soft background
+  ctx.fillStyle='#eef2f7';ctx.fillRect(0,0,W,H);
+  // White main card with shadow
+  ctx.save();
+  ctx.shadowColor='rgba(15,23,42,0.10)';ctx.shadowBlur=38;ctx.shadowOffsetY=14;
+  ctx.fillStyle='#ffffff';rrect(ctx,cardX,cardY,cardW,cardH,38);ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle='#e2e8f0';ctx.lineWidth=2;rrect(ctx,cardX,cardY,cardW,cardH,38);ctx.stroke();
+
+  const innerX=cardX+56,innerW=cardW-112;
+  let y=cardY+48;
+
+  // Header: Elicor metallic pill + Stock pill
+  const lgG=ctx.createLinearGradient(innerX,y,innerX+180,y+56);
+  lgG.addColorStop(0,'#2a2f36');lgG.addColorStop(0.5,'#11151a');lgG.addColorStop(1,'#20252c');
+  ctx.fillStyle=lgG;rrect(ctx,innerX,y,176,58,14);ctx.fill();
+  ctx.font='800 32px Manrope, system-ui, Arial, sans-serif';
+  ctx.fillStyle='#f1f5f9';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('Elicor',innerX+88,y+30);
+
+  const sq=stockQty(v);
+  if(sq!==null){
+   const stTxt=sq>0?(isLogged()?'В наличии: '+sq+' шт.':'В наличии'):'Под заказ';
+   ctx.font='700 24px Manrope, system-ui, Arial, sans-serif';
+   const tw=ctx.measureText(stTxt).width+52;
+   const sx=innerX+innerW-tw;
+   ctx.fillStyle=sq>0?'#e8f7ee':'#f1f5f9';rrect(ctx,sx,y+6,tw,46,23);ctx.fill();
+   ctx.fillStyle=sq>0?'#16a34a':'#94a3b8';
+   ctx.beginPath();ctx.arc(sx+22,y+29,7,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle=sq>0?'#15803d':'#64748b';
+   ctx.textAlign='left';ctx.textBaseline='middle';
+   ctx.fillText(stTxt,sx+38,y+30);
+  }
+  y+=86;
+
+  // Product photo area
+  const phH=470;
+  ctx.fillStyle='#ffffff';rrect(ctx,innerX,y,innerW,phH,24);ctx.fill();
+  ctx.strokeStyle='#e8edf3';ctx.lineWidth=2;rrect(ctx,innerX,y,innerW,phH,24);ctx.stroke();
+  if(x.n){
+   ctx.fillStyle='#0b57d0';rrect(ctx,innerX+innerW-154,y+18,136,40,20);ctx.fill();
+   ctx.font='800 20px Manrope, system-ui, Arial, sans-serif';
+   ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.fillText('Новинка',innerX+innerW-86,y+39);
+  }
+  const imgUrl=v.i||x.i;
+  if(imgUrl){
+   try{
+    const im=await loadImgBlob(imgUrl);
+    const maxW=innerW-48,maxH=phH-48;
+    const sc=Math.min(maxW/im.naturalWidth,maxH/im.naturalHeight);
+    const dw=im.naturalWidth*sc,dh=im.naturalHeight*sc;
+    ctx.drawImage(im,innerX+(innerW-dw)/2,y+(phH-dh)/2,dw,dh);
+   }catch(e){}
+  }
+  y+=phH+36;
+
+  // Model title & subtitle
+  const md=v.m||x.m||'';
+  ctx.textAlign='left';ctx.textBaseline='top';
+  ctx.fillStyle='#0f172a';ctx.font='800 42px Manrope, system-ui, Arial, sans-serif';
+  const mLines=wrapLines(ctx,md,innerW,2);
+  mLines.forEach(l=>{ctx.fillText(l,innerX,y);y+=50});
+
+  const sub=x.t+(x.f?' · '+x.f:'');
+  ctx.fillStyle='#5b6677';ctx.font='600 25px Manrope, system-ui, Arial, sans-serif';
+  wrapLines(ctx,sub,innerW,2).forEach(l=>{ctx.fillText(l,innerX,y+2);y+=34});
+
+  // Color dot if available
+  const col=v.k?{name:v.k,h:v.h||'#ccc'}:itemColor(x);
+  if(col){
+   y+=10;
+   ctx.fillStyle=col.h;ctx.beginPath();ctx.arc(innerX+11,y+12,10,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle='rgba(0,0,0,0.2)';ctx.lineWidth=1.5;ctx.stroke();
+   ctx.fillStyle='#334155';ctx.font='700 23px Manrope, system-ui, Arial, sans-serif';
+   ctx.fillText('Цвет: '+col.name,innerX+30,y);
+   y+=38;
+  }
+
+  // Divider
+  y+=16;
+  ctx.strokeStyle='#e2e8f0';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(innerX,y);ctx.lineTo(innerX+innerW,y);ctx.stroke();
+  y+=22;
+
+  // Characteristics (cleanly capped so it never overflows footer)
+  const footerY=cardY+cardH-138;
+  const specLines=fmtDesc(v&&v.d?v.d:x.d);
+  ctx.font='600 22px Manrope, system-ui, Arial, sans-serif';
+  for(const raw of specLines){
+   if(y+30>footerY-20)break;
+   const ci=raw.indexOf(': ');
+   if(ci>0&&ci<40){
+    const key=raw.slice(0,ci+1)+' ';
+    const val=raw.slice(ci+2);
+    ctx.fillStyle='#0f172a';ctx.font='700 22px Manrope, system-ui, Arial, sans-serif';
+    const kw=ctx.measureText(key).width;
+    ctx.fillText(key,innerX,y);
+    ctx.fillStyle='#526071';ctx.font='500 22px Manrope, system-ui, Arial, sans-serif';
+    const vLines=wrapLines(ctx,val,innerW-kw,1);
+    if(vLines[0])ctx.fillText(vLines[0],innerX+kw,y);
+   }else{
+    ctx.fillStyle='#526071';ctx.font='500 22px Manrope, system-ui, Arial, sans-serif';
+    const ls=wrapLines(ctx,raw,innerW,1);
+    if(ls[0])ctx.fillText(ls[0],innerX,y);
+   }
+   y+=34;
+  }
+
+  // Footer strip: price + brand signature
+  ctx.fillStyle='#f4f7fb';
+  rrect(ctx,cardX+20,footerY,cardW-40,118,26);ctx.fill();
+  ctx.textBaseline='middle';
+  ctx.fillStyle='#0b57d0';
+  ctx.font='800 50px Manrope, system-ui, Arial, sans-serif';
+  ctx.textAlign='left';
+  ctx.fillText(priceText(v),cardX+56,footerY+60);
+  if(wholesale()&&hasPrice(v)){
+   ctx.font='700 18px Manrope, system-ui, Arial, sans-serif';
+   ctx.fillStyle='#64748b';
+   ctx.fillText('Оптовая цена',cardX+58,footerY+96);
+  }
+  ctx.textAlign='right';
+  ctx.fillStyle='#0f172a';ctx.font='800 22px Manrope, system-ui, Arial, sans-serif';
+  ctx.fillText('Магазин Elicor',cardX+cardW-56,footerY+48);
+  ctx.fillStyle='#64748b';ctx.font='600 18px Manrope, system-ui, Arial, sans-serif';
+  ctx.fillText(new Date().toLocaleDateString('ru-RU'),cardX+cardW-56,footerY+78);
+
+  const blob=await new Promise(res=>cv.toBlob(res,'image/jpeg',0.93));
+  const fname='Elicor_'+String(md||'tovar').replace(/[^\wА-Яа-яЁё-]+/g,'_')+'.jpg';
+  const file=new File([blob],fname,{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:md});return}catch(e){if(e.name==='AbortError')return}
+  }
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=fname;a.click();
+  showToast('Карточка JPG сохранена');
+ }catch(err){
+  showToast('Не удалось создать JPG');
+ }finally{
+  btn.disabled=false;btn.textContent=oldTxt;
+ }
+}
 
 const lbImg=$('#lb img');
 let lbScale=1,lbTx=0,lbTy=0,lbPts=new Map(),lbBase=null,lbMoved=false;
