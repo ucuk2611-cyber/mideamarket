@@ -1,11 +1,11 @@
 {
-  "name": "Каталог встраиваемой техники",
-  "short_name": "Каталог",
+  "name": "Магазин Эликор",
+  "short_name": "Магазин Эликор",
   "description": "Каталог встраиваемой бытовой техники и кухонных моек",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f1f3f6",
-  "theme_color": "#0b57d0",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "lang": "ru",
   "icons": [
     {
