@@ -151,8 +151,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .hsearch{position:relative;margin-top:8px}
 .hsearch input{padding:9px 34px 9px 12px;font-size:15px;border-radius:10px}
 .hsearch button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mut);font-size:20px;line-height:1;width:28px;height:28px;cursor:pointer;padding:0}
-.ctxrow{display:flex;align-items:center;gap:8px;margin-top:7px}
-.homeback{border:1px solid var(--ln);background:var(--sf);color:var(--ac);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;flex:none}
+.ctxrow{display:flex;align-items:center;gap:8px;margin-top:6px}
 .ctxrow .ctx{margin:0;flex:1;min-width:0}
 #home{width:100%;box-sizing:border-box;max-width:1000px;margin:0 auto;padding:12px 10px 24px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;overflow-x:hidden}
 #home>div{min-width:0;max-width:100%}
@@ -232,7 +231,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
   <div class="top-right"><button class="lg" id="px" hidden></button><button class="lg" id="lg" hidden>Вход</button></div>
 </div>
 <div class="hsearch"><input id="hs" type="search" placeholder="Поиск по модели или названию…" autocomplete="off"><button id="hsclr" type="button" aria-label="Очистить поиск" hidden>×</button></div>
-<div class="ctxrow" id="ctxrow" hidden><button class="homeback" id="homeback" type="button">← На главную</button><div class="ctx" id="ctx"></div></div>
+<div class="ctxrow" id="ctxrow" hidden><div class="ctx" id="ctx"></div></div>
 </header>
 <div class="ios-hint" id="ioshint" hidden><img src="apple-touch-icon-elicor.png" alt="" width="34" height="34"><div class="ht">Добавьте каталог на экран «Домой»: нажмите <b>Поделиться</b> → <b>На экран «Домой»</b></div><button id="ioshintx" type="button" aria-label="Скрыть подсказку">×</button></div>
 <section id="home" hidden></section>
@@ -649,7 +648,6 @@ $('#s').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();closeCatalog()}};
 $('#hs').oninput=e=>{const wasHome=view==='home';qs=e.target.value;$('#s').value=qs;$('#hsclr').hidden=!qs;if(qs.trim()){if(wasHome){searchAll=true;grp='Все';firm='Все';view='list';pushNav()}else{view='list';replaceNav()}}else if(searchAll){searchAll=false;view='home';replaceNav()}chips();draw();setHint()};
 $('#hsclr').onclick=()=>{qs='';$('#hs').value='';$('#s').value='';$('#hsclr').hidden=true;if(searchAll){searchAll=false;view='home'}replaceNav();chips();draw()};
 $('#homebtn').onclick=goHome;
-$('#homeback').onclick=()=>navBackOr(goHome);
 function onItemClick(e){const r=e.target.closest('.it');if(!r)return;
  const x=byId[r.dataset.id];if(!x)return;
  const sw=e.target.closest('.sw');
