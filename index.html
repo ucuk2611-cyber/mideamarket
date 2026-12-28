@@ -386,19 +386,19 @@ let W=null,OPTS=[],MGRF=null,MGR=false,useW=false;
 const wholesale=()=>!!(W&&useW);
 const pr=x=>{if(!wholesale())return x.p;if(W[x.id]>0)return W[x.id];if(x.w>0)return x.w;return x.p};
 function mode(){const b=$('#lg');b.textContent=MGR?'Менеджер · Выйти':W?'Опт · Выйти':'Вход';b.classList.toggle('on',!!(W||MGR));
- $('#px').hidden=!(MGR&&W);$('#px').textContent=useW?'Цены: опт':'Цены: розница';$('#kp').hidden=!isLogged();
+ $('#px').hidden=!W;$('#px').textContent=useW?'Цены: опт':'Цены: розница';$('#kp').hidden=!isLogged();
  const on=isLogged();if(!on&&discPct){discPct=0;keepDisc();$('#disc').value=''}$('#discrow').hidden=!on;
  draw();bar();if($('#ord').style.display==='block')lines()}
 async function unsealAll(u,p){const r=await Promise.allSettled(OPTS.map(o=>unseal(o,u,p)));const ok=r.filter(x=>x.status==='fulfilled').map(x=>x.value);if(!ok.length)throw new Error('bad');return Object.assign({},...ok)}
 function store(k,v){try{const a=JSON.parse(localStorage.getItem('midea_auth2')||'{}');if(v)a[k]=v;else delete a[k];localStorage.setItem('midea_auth2',JSON.stringify(a))}catch(e){}}
 async function tryOpt(u,p){W=await unsealAll(u,p);useW=true}
-async function tryMgr(u,p){const c=await unseal(MGRF,u,p);MGR=true;useW=false;try{W=await unsealAll(c.u,c.p)}catch(e){}}
+async function tryMgr(u,p){const c=await unseal(MGRF,u,p);MGR=true;try{W=await unsealAll(c.u,c.p)}catch(e){};useW=!!W}
 async function loadOpt(){OPTS=[];for(const b of BRANDS){try{if(!b.opt)continue;const r=await fetch(b.opt+'?'+Date.now());if(r.ok)OPTS.push(await r.json())}catch(e){}}
  try{const r=await fetch('data/manager.json?'+Date.now());MGRF=r.ok?await r.json():null}catch(e){MGRF=null}
  $('#lg').hidden=!(OPTS.length||MGRF);if(!OPTS.length&&!MGRF)return;
  let a={};try{a=JSON.parse(localStorage.getItem('midea_auth2')||'{}');const o=JSON.parse(localStorage.getItem('midea_auth')||'null');if(o&&!a.opt)a.opt=o}catch(e){}
  try{if(a.opt&&OPTS.length)await tryOpt(a.opt[0],a.opt[1])}catch(e){W=null}
- try{if(a.mgr&&MGRF){await tryMgr(a.mgr[0],a.mgr[1]);useW=localStorage.getItem('midea_usew')==='1'&&!!W}}catch(e){MGR=false}
+ try{if(a.mgr&&MGRF){await tryMgr(a.mgr[0],a.mgr[1]);useW=localStorage.getItem('midea_usew')!=='0'&&!!W}}catch(e){MGR=false}
  if(W||MGR)mode()}
 $('#lg').onclick=()=>{if(W||MGR){W=null;MGR=false;useW=false;store('opt',null);store('mgr',null);try{localStorage.removeItem('midea_auth')}catch(e){}mode()}else{$('#lgm').hidden=false;$('#lgmsg').textContent='';$('#lu').focus()}};
 $('#px').onclick=()=>{useW=!useW;try{localStorage.setItem('midea_usew',useW?'1':'0')}catch(e){}mode()};
