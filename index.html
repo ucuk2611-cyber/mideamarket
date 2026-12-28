@@ -956,13 +956,15 @@ async function exportProductJpg(x,v,btn){
   const innerX=cardX+56,innerW=cardW-112;
   let y=cardY+48;
 
-  // Header: Elicor metallic pill + Stock pill
-  const lgG=ctx.createLinearGradient(innerX,y,innerX+180,y+56);
-  lgG.addColorStop(0,'#2a2f36');lgG.addColorStop(0.5,'#11151a');lgG.addColorStop(1,'#20252c');
-  ctx.fillStyle=lgG;rrect(ctx,innerX,y,176,58,14);ctx.fill();
-  ctx.font='800 32px Manrope, system-ui, Arial, sans-serif';
-  ctx.fillStyle='#f1f5f9';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillText('Elicor',innerX+88,y+30);
+  // Header: Elicor metallic pill (manager only) + Stock pill
+  if(MGR){
+   const lgG=ctx.createLinearGradient(innerX,y,innerX+180,y+56);
+   lgG.addColorStop(0,'#2a2f36');lgG.addColorStop(0.5,'#11151a');lgG.addColorStop(1,'#20252c');
+   ctx.fillStyle=lgG;rrect(ctx,innerX,y,176,58,14);ctx.fill();
+   ctx.font='800 32px Manrope, system-ui, Arial, sans-serif';
+   ctx.fillStyle='#f1f5f9';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.fillText('Elicor',innerX+88,y+30);
+  }
 
   const sq=stockQty(v);
   if(sq!==null){
@@ -1066,14 +1068,16 @@ async function exportProductJpg(x,v,btn){
    ctx.fillStyle='#64748b';
    ctx.fillText('Оптовая цена',cardX+58,footerY+96);
   }
-  ctx.textAlign='right';
-  ctx.fillStyle='#0f172a';ctx.font='800 22px Manrope, system-ui, Arial, sans-serif';
-  ctx.fillText('Магазин Elicor',cardX+cardW-56,footerY+48);
-  ctx.fillStyle='#64748b';ctx.font='600 18px Manrope, system-ui, Arial, sans-serif';
-  ctx.fillText(new Date().toLocaleDateString('ru-RU'),cardX+cardW-56,footerY+78);
+  if(MGR){
+   ctx.textAlign='right';
+   ctx.fillStyle='#0f172a';ctx.font='800 22px Manrope, system-ui, Arial, sans-serif';
+   ctx.fillText('Магазин Elicor',cardX+cardW-56,footerY+48);
+   ctx.fillStyle='#64748b';ctx.font='600 18px Manrope, system-ui, Arial, sans-serif';
+   ctx.fillText(new Date().toLocaleDateString('ru-RU'),cardX+cardW-56,footerY+78);
+  }
 
   const blob=await new Promise(res=>cv.toBlob(res,'image/jpeg',0.93));
-  const fname='Elicor_'+String(md||'tovar').replace(/[^\wА-Яа-яЁё-]+/g,'_')+'.jpg';
+  const fname=(MGR?'Elicor_':'')+String(md||'tovar').replace(/[^\wА-Яа-яЁё-]+/g,'_')+'.jpg';
   const file=new File([blob],fname,{type:'image/jpeg'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){
    try{await navigator.share({files:[file],title:md});return}catch(e){if(e.name==='AbortError')return}
