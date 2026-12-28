@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Каталог встраиваемой техники</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Каталог">
+<meta name="theme-color" content="#f1f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1317" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f1f3f6;--sf:#fff;--ink:#12171d;--mut:#5a6572;--ln:#dde2e8;--ac:#0b57d0;--acs:#e6eefc;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -134,6 +143,12 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 #sum .sline{color:var(--mut)}
 #sum .stot{font-size:19px;font-weight:800;color:var(--ink);margin-top:2px}
 #sum .sdsc{color:#b42318;font-weight:700}
+.ios-hint{display:flex;align-items:center;gap:10px;max-width:1000px;margin:8px 10px 0;padding:10px 12px;background:var(--acs);border:1px solid var(--ln);border-radius:10px;font-size:12.5px;line-height:1.35;color:var(--ink)}
+.ios-hint img{width:34px;height:34px;border-radius:8px;flex:none}
+.ios-hint .ht{flex:1;min-width:0}
+.ios-hint b{color:var(--ac)}
+.ios-hint button{width:28px;height:28px;border:0;background:none;color:var(--mut);font-size:20px;line-height:1;cursor:pointer;flex:none;padding:0}
+@media (min-width:900px){.ios-hint{max-width:1320px;margin:10px 20px 0}}
 </style>
 </head>
 <body>
@@ -141,6 +156,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 <div class="top"><h1><button class="catbtn" id="catbtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Каталог: выбрать раздел, группу и фирму"><span>Каталог</span><span class="ca" aria-hidden="true">▾</span></button></h1><div style="display:flex;gap:6px;flex-shrink:0"><button class="lg" id="px" hidden></button><button class="lg" id="lg" hidden>Вход</button></div></div>
 <div class="ctx" id="ctx"></div>
 </header>
+<div class="ios-hint" id="ioshint" hidden><img src="apple-touch-icon.png" alt="" width="34" height="34"><div class="ht">Добавьте каталог на экран «Домой»: нажмите <b>Поделиться</b> → <b>На экран «Домой»</b></div><button id="ioshintx" type="button" aria-label="Скрыть подсказку">×</button></div>
 <main id="list"></main>
 <div class="bar"><div><div style="font-size:12px;color:var(--mut)" id="cnt">Ничего не выбрано</div><b id="tot">0 ₽</b></div><button class="btn" id="open">Мой заказ</button></div>
 
@@ -538,6 +554,16 @@ Promise.all(BRANDS.map(b=>fetch(b.cat+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;
  Object.keys(qty).forEach(k=>{if(!byId[k]||!(qty[k]>0))delete qty[k]});
  if(!G[brand])brand=SECTIONS[0].id;
  chips();draw();bar();loadOpt()}).catch(()=>{$('#list').innerHTML='<p style="padding:14px">Не удалось загрузить каталог. Откройте сайт по ссылке с хостинга, а не как файл на компьютере.</p>'});
+(function(){
+ const h=$('#ioshint');if(!h)return;
+ const isIOS=/iP(ad|hone|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const isStandalone=window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
+ let closed=false;try{closed=localStorage.getItem('ios_hint_closed')==='1'}catch(e){}
+ if(isIOS&&!isStandalone&&!closed){
+  h.hidden=false;
+  $('#ioshintx').onclick=()=>{h.hidden=true;try{localStorage.setItem('ios_hint_closed','1')}catch(e){}};
+ }
+})();
 </script>
 </body>
 </html>
