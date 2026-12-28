@@ -79,7 +79,8 @@ main{max-width:1000px;margin:0 auto;padding:10px;display:grid;gap:12px;grid-temp
 .ph{width:76px;height:110px;flex:none}
 #lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;overflow:hidden;cursor:zoom-out}
 #lb[hidden]{display:none}
-#lb img{height:min(82vh,1000px);max-width:100%;object-fit:contain;background:#fff;border-radius:8px;touch-action:none;transition:transform .1s ease;transform-origin:center center;user-select:none;-webkit-user-select:none;will-change:transform;cursor:zoom-in}
+#lb img{height:min(82vh,1000px);max-width:100%;object-fit:contain;background:#fff;border-radius:8px;touch-action:none;transform-origin:center center;user-select:none;-webkit-user-select:none;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:zoom-in}
+#lb img.anim{transition:transform .18s ease-out}
 #lb .cap{color:#fff;font-weight:700;text-align:center;pointer-events:none}
 #lb .lbzoom{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:8px}
 #lb .lbzoom button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,20,20,.55);color:#fff;font:inherit;font-size:24px;font-weight:700;line-height:1;cursor:pointer}
@@ -1093,12 +1094,13 @@ async function exportProductJpg(x,v,btn){
 }
 
 const lbImg=$('#lb img');
-let lbScale=1,lbTx=0,lbTy=0,lbPts=new Map(),lbBase=null,lbMoved=false;
+let lbScale=1,lbTx=0,lbTy=0,lbPts=new Map(),lbBase=null,lbMoved=false,lbRaf=0;
 const lbClamp=s=>Math.max(1,Math.min(5,s));
-function lbApply(){lbImg.style.transform=lbScale===1&&!lbTx&&!lbTy?'':'translate('+lbTx+'px,'+lbTy+'px) scale('+lbScale+')';lbImg.style.cursor=lbScale>1?'grab':'zoom-in'}
-function lbReset(){lbPts.clear();lbBase=null;lbScale=1;lbTx=0;lbTy=0;lbMoved=false;lbImg.style.transform='';lbImg.style.cursor='zoom-in'}
-function lbZoom(ns){ns=lbClamp(ns);if(ns===lbScale)return;lbScale=ns;if(lbScale===1){lbTx=0;lbTy=0}lbApply()}
-lbImg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;lbMoved=false;lbPts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{lbImg.setPointerCapture(e.pointerId)}catch(x){}if(lbPts.size===2){const a=[...lbPts.values()];lbBase={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1,s:lbScale};lbMoved=true}else if(lbPts.size===1)lbBase={pan:lbScale>1,x:e.clientX,y:e.clientY,tx:lbTx,ty:lbTy}});
+function lbPaint(){lbRaf=0;lbImg.style.transform=lbScale===1&&!lbTx&&!lbTy?'':'translate3d('+lbTx.toFixed(1)+'px,'+lbTy.toFixed(1)+'px,0) scale('+lbScale.toFixed(4)+')';lbImg.style.cursor=lbScale>1?'grab':'zoom-in'}
+function lbApply(smooth){lbImg.classList.toggle('anim',!!smooth);if(smooth){if(lbRaf){cancelAnimationFrame(lbRaf);lbRaf=0}lbPaint();return}if(!lbRaf)lbRaf=requestAnimationFrame(lbPaint)}
+function lbReset(){if(lbRaf){cancelAnimationFrame(lbRaf);lbRaf=0}lbPts.clear();lbBase=null;lbScale=1;lbTx=0;lbTy=0;lbMoved=false;lbImg.classList.remove('anim');lbImg.style.transform='';lbImg.style.cursor='zoom-in'}
+function lbZoom(ns){ns=lbClamp(ns);if(ns===lbScale)return;lbScale=ns;if(lbScale===1){lbTx=0;lbTy=0}lbApply(true)}
+lbImg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;lbImg.classList.remove('anim');lbMoved=false;lbPts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{lbImg.setPointerCapture(e.pointerId)}catch(x){}if(lbPts.size===2){const a=[...lbPts.values()];lbBase={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1,s:lbScale};lbMoved=true}else if(lbPts.size===1)lbBase={pan:lbScale>1,x:e.clientX,y:e.clientY,tx:lbTx,ty:lbTy}});
 lbImg.addEventListener('pointermove',e=>{if(!lbPts.has(e.pointerId))return;lbPts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(lbPts.size===2&&lbBase&&lbBase.d){const a=[...lbPts.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);lbScale=lbClamp(lbBase.s*d/lbBase.d);if(lbScale===1){lbTx=0;lbTy=0}lbMoved=true;lbApply()}else if(lbPts.size===1&&lbBase){const dx=e.clientX-lbBase.x,dy=e.clientY-lbBase.y;if(Math.abs(dx)+Math.abs(dy)>7)lbMoved=true;if(lbBase.pan){lbTx=lbBase.tx+dx;lbTy=lbBase.ty+dy;lbApply()}}});
 const lbEnd=e=>{lbPts.delete(e.pointerId);if(lbPts.size<2)lbBase=null;if(lbPts.size===1){const p=[...lbPts.values()][0];lbBase={pan:lbScale>1,x:p.x,y:p.y,tx:lbTx,ty:lbTy}}};
 lbImg.addEventListener('pointerup',lbEnd);lbImg.addEventListener('pointercancel',lbEnd);
