@@ -317,7 +317,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 <button class="btn" id="kp" hidden>Предложение для клиента (PDF)</button>
 <button class="btn" id="pdf">Скачать PDF</button>
 <button class="btn g" id="xls">Скачать Excel</button>
-<a class="btn g" id="wa" target="_blank" rel="noopener">Отправить списком в WhatsApp</a>
+<button type="button" class="btn g" id="wa">Отправить списком</button>
 <button class="btn g" id="back">Вернуться в каталог</button>
 </div>
 <div id="msg"></div>
@@ -766,7 +766,19 @@ function orderText(){const a=sel();
  if(reqCount()>0)t+='\n\nПозиции «По запросу»: '+reqCount()+' — стоимость уточнит менеджер.';
  if(discount()>0)t+='\n\nСумма: '+money(subtotal())+'\nСкидка: '+discPct+'% (−'+money(discount())+')';
  t+='\n\nИтого: '+(subtotal()===0&&reqCount()>0?'По запросу':money(total()));if($('#cm').value)t+='\nКомментарий: '+$('#cm').value;return t}
-function wa(){$('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(orderText())}
+function wa(){}
+$('#wa').onclick=async()=>{
+ const t=orderText();
+ if(!sel().length){$('#msg').textContent='Сначала выберите позиции в каталоге.';return}
+ if(navigator.share){
+  try{await navigator.share({title:'Заказ',text:t});$('#msg').textContent='Список отправлен. Корзина сохранена.';return}
+  catch(e){if(e.name==='AbortError')return}
+ }
+ if(navigator.clipboard){
+  try{await navigator.clipboard.writeText(t);showToast('Список заказа скопирован');$('#msg').textContent='Список скопирован — вставьте в любой мессенджер. Корзина сохранена.';return}catch(e){}
+ }
+ prompt('Скопируйте список заказа:',t);
+};
 
 let TITLE='',FONTS=null;
 const pm=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽';
