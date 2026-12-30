@@ -366,6 +366,16 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .htile-big.sets-tile .hsub{color:#cbd5e1}
 .sets-mini{display:grid;grid-template-columns:repeat(3,34px);gap:3px;flex:0 0 auto}
 .sets-mini img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
+.tel-btn{text-decoration:none;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font-size:13.5px;font-weight:700;padding:10px 14px;border-radius:10px;white-space:nowrap}
+.prange{display:inline-flex;align-items:center;gap:4px}
+.prange input{width:84px;padding:7px 8px;border:1px solid var(--ln);border-radius:9px;background:var(--sf);color:var(--ink);font:inherit;font-size:13px;box-sizing:border-box}
+.prange span{font-size:12px;color:var(--mut)}
+.favb{appearance:none;border:1px solid var(--ln);background:var(--sf);color:var(--mut);width:34px;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;line-height:1;cursor:pointer;padding:0;transition:.15s;flex:0 0 34px}
+.favb:hover{border-color:#ef4444;color:#ef4444}
+.favb.on{background:#fee2e2;border-color:#fca5a5;color:#dc2626}
+#favbtn.on{background:#dc2626;border-color:#dc2626;color:#fff}
+#topbtn{position:fixed;right:14px;bottom:84px;z-index:25;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:20px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}
+#topbtn.on{opacity:1;pointer-events:auto;transform:translateY(0)}
 </style>
 </head>
 <body>
@@ -395,12 +405,15 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
     </select>
     <button class="colbtn" id="colbtn" type="button" hidden><span>Цвет</span><span class="ca">▾</span></button>
     <button class="colbtn" id="stkbtn" type="button" hidden><span>В наличии</span></button>
+    <button class="colbtn" id="favbtn" type="button"><span>♡</span> <span id="favcnt"></span></button>
+    <div class="prange" aria-label="Цена от и до"><input id="pmin" type="number" inputmode="numeric" placeholder="От ₽" min="0"><span>—</span><input id="pmax" type="number" inputmode="numeric" placeholder="До ₽" min="0"></div>
   </div>
   <div class="coltray" id="coltray" hidden></div>
 </div>
 <main id="list"></main>
 <section id="sets" hidden></section>
 <div id="toast"></div>
+<button id="topbtn" type="button" aria-label="Наверх" title="Наверх">↑</button>
 <div class="bar"><div><div style="font-size:12px;color:var(--mut)" id="cnt">Ничего не выбрано</div><b id="tot">0 ₽</b></div><button class="btn" id="open">Мой заказ</button></div>
 
 <section id="ord"><div class="in">
@@ -432,9 +445,40 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 <div class="cathint" id="cathint"></div>
 </div></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
+const CACHE_V=Math.floor(Date.now()/180000);
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=res;s.onerror=()=>rej(new Error('load fail'));document.head.appendChild(s)})}
+async function ensurePdf(){if(window.jspdf)return;await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')}
+async function ensureXlsx(){if(window.XLSX)return;await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js')}
+let favs=new Set();try{const rf=JSON.parse(localStorage.getItem('elicor_favs')||'[]');if(Array.isArray(rf))favs=new Set(rf)}catch(e){}
+function saveFavs(){try{localStorage.setItem('elicor_favs',JSON.stringify([...favs]))}catch(e){}}
+let onlyFav=false,priceMin=0,priceMax=0;
+const BRAND_SYN=[
+ ['reex',/(реекс|рикс|реэкс)/g],
+ ['midea',/(мидеа|мидея)/g],
+ ['kuppersberg',/(купперсберг|куперсберг|купперс|куперс)/g],
+ ['gorenje',/(горенье|горене)/g],
+ ['gefest',/(гефест)/g],
+ ['asko',/(аско)/g],
+ ['beko',/(беко)/g],
+ ['hotpoint',/(хотпоинт|аристон)/g],
+ ['hyundai',/(хендай|хёндай|хундай)/g],
+ ['dikalan',/(дикалан)/g],
+ ['oute',/(оуте|оут)/g],
+ ['fmark',/(фмарк)/g],
+ ['gerhans',/(герханс)/g],
+ ['gappo',/(гаппо)/g],
+ ['ledeme',/(ледеме)/g],
+ ['savol',/(савол)/g],
+ ['raglo',/(рагло)/g],
+ ['frap',/(фрап)/g],
+ ['omoikiri',/(омойкири)/g]
+];
+function normSearch(s){
+ let t=String(s||'').toLowerCase().replace(/ё/g,'е');
+ for(const [lat,re] of BRAND_SYN)t=t.replace(re,' '+lat+' ');
+ return t.replace(/[^0-9a-zа-я]+/g,' ').trim();
+}
 let D={items:[],groups:[]},byId={},picked={};
 const SECTIONS=[{id:'technika',name:'Бытовая техника',brands:['midea','reex','gefest','kuppersberg','asko','beko','gorenje','hotpoint','hyundai']},{id:'sinks',name:'Кухонные мойки',brands:['sinks','dikalan','oute']},{id:'acc',name:'Смесители и аксессуары',brands:['fmark','accessories']}];
 const FIRM={midea:'Midea',reex:'REEX',gefest:'GEFEST',kuppersberg:'Kuppersberg',asko:'ASKO',beko:'BEKO',gorenje:'GORENJE',hotpoint:'Hotpoint-Ariston',hyundai:'Hyundai',dikalan:'DIKALAN',oute:'OUTE',fmark:'FMARK'};
@@ -765,13 +809,22 @@ function stockBadge(x){
 function row(x){const vv=x.v||[],v=vv.length?variant(x):null,px=v||x,im=v?v.i:x.i,n=v?qty[v.id]||0:qty[x.id]||0,any=vv.length?vv.some(z=>qty[z.id]>0):n>0,md=v?v.m||x.m:x.m,note=v?v.note||x.note||'':x.note||'';let colors='';
  if(vv.length){const idx=vv.indexOf(v);colors='<div class="pick"><div class="pickh">Цвет: <b class="cname">'+esc(v.k)+'</b></div><div class="sws" role="group" aria-label="Цвет">'+vv.map((z,i)=>'<button type="button" class="sw'+(i===idx?' on':'')+'" style="background:'+esc(z.h)+'" title="'+esc(z.k)+'" aria-label="'+esc(z.k)+'" aria-pressed="'+(i===idx)+'" data-v="'+i+'"></button>').join('')+'</div></div>'}
  const media='<div class="imbox">'+stockBadge(px)+(x.n?'<span class="nw-b">Новинка</span>':'')+(im?'<img src="'+esc(im)+'" alt="'+esc(md+(v?' · '+v.k:''))+'" loading="lazy">':'<div class="ph"></div>')+'</div>';
- return '<article class="it'+(x.id==='combo'?' promo':'')+(any?' sel':'')+'" data-id="'+esc(x.id)+'">'+media+'<div class="bd"><div class="m"><span class="mn">'+esc(md)+'</span>'+(note?' <span class="knote">('+esc(note)+')</span>':'')+'</div><div class="t">'+esc(x.t+(x.f?' · '+x.f:''))+'</div>'+colors+'<div class="d"><div class="dl">'+descHtml(v&&v.d?v.d:x.d)+'</div></div><div class="row"><span class="pr'+(hasPrice(px)?'':' req')+'">'+priceText(px)+'</span><div class="row-acts"><button type="button" class="jbtn" data-jpg aria-label="Скачать карточку JPG" title="Выгрузить красивую карточку в JPEG">JPG</button><button type="button" class="shr" data-shr aria-label="Поделиться товаром" title="Поделиться"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><div class="q"><button type="button" data-a="-1" aria-label="Меньше">−</button><span>'+n+'</span><button type="button" data-a="1" aria-label="Больше">+</button></div></div></div></div></article>'}
+ return '<article class="it'+(x.id==='combo'?' promo':'')+(any?' sel':'')+'" data-id="'+esc(x.id)+'">'+media+'<div class="bd"><div class="m"><span class="mn">'+esc(md)+'</span>'+(note?' <span class="knote">('+esc(note)+')</span>':'')+'</div><div class="t">'+esc(x.t+(x.f?' · '+x.f:''))+'</div>'+colors+'<div class="d"><div class="dl">'+descHtml(v&&v.d?v.d:x.d)+'</div></div><div class="row"><span class="pr'+(hasPrice(px)?'':' req')+'">'+priceText(px)+'</span><div class="row-acts"><button type="button" class="favb'+(favs.has(x.id)?' on':'')+'" data-fav aria-label="В избранное" title="В избранное">'+(favs.has(x.id)?'♥':'♡')+'</button><button type="button" class="jbtn" data-jpg aria-label="Скачать карточку JPG" title="Выгрузить красивую карточку в JPEG">JPG</button><button type="button" class="shr" data-shr aria-label="Поделиться товаром" title="Поделиться"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><div class="q"><button type="button" data-a="-1" aria-label="Меньше">−</button><span>'+n+'</span><button type="button" data-a="1" aria-label="Больше">+</button></div></div></div></div></article>'}
 const inSec=x=>searchAll||itemSec(x)===brand;
 let toastT=null;
 function showToast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2200)}
 function itemPriceVal(x){const px=x.v?variant(x):x;return hasPrice(px)?Number(pr(px)):Infinity}
-function baseFiltered(){const k=qs.trim().toLowerCase().replace(/ё/g,'е').replace(/[^0-9a-zа-я]+/g,'');
- return D.items.filter(x=>{const t=(x.m+' '+x.t+' '+(x.f||'')+' '+(x.a||'')+' '+x.d+(x.v?' '+x.v.map(v=>v.k).join(' '):'')).toLowerCase().replace(/ё/g,'е').replace(/[^0-9a-zа-я]+/g,'');return inSec(x)&&(grp==='Все'||x.g===grp)&&(firm==='Все'||x.f===firm)&&(!k||t.includes(k))})}
+function baseFiltered(){
+ const tokens=normSearch(qs).split(' ').filter(Boolean);
+ return D.items.filter(x=>{
+  if(!onlyFav&&!(inSec(x)&&(grp==='Все'||x.g===grp)&&(firm==='Все'||x.f===firm)))return false;
+  if(onlyFav&&!favs.has(x.id))return false;
+  if(!tokens.length)return true;
+  const hay=normSearch(x.m+' '+x.t+' '+(x.f||'')+' '+(x.a||'')+' '+x.d+(x.v?' '+x.v.map(v=>v.k+' '+(v.m||'')).join(' '):''));
+  const compact=hay.replace(/ /g,'');
+  return tokens.every(tok=>hay.includes(tok)||compact.includes(tok));
+ });
+}
 const COL_RULES=[
  ['Чёрный','#1f2328',/(ч[её]рн|антрацит|ворон[её]н|\bblack\b|\bdark\b)/i],
  ['Белый','#f8fafc',/(бел(?:ый|ая|ое|ые|ого|ым|ом|ых|оснеж)|\bwhite\b)/i],
@@ -824,6 +877,7 @@ function filteredItems(){
  let a=baseFiltered();
  if(onlyStock&&STOCK)a=a.filter(x=>{const q=stockQty(x.v?variant(x):x);return q===null||q>0});
  if(colFilter)a=a.filter(x=>itemColors(x).some(c=>c.name===colFilter));
+ if(priceMin>0||priceMax>0)a=a.filter(x=>{const pv=itemPriceVal(x);if(pv===Infinity)return false;if(priceMin>0&&pv<priceMin)return false;if(priceMax>0&&pv>priceMax)return false;return true});
  if(sortBy==='pa')a=[...a].sort((x,y)=>itemPriceVal(x)-itemPriceVal(y));
  else if(sortBy==='pd')a=[...a].sort((x,y)=>{const px=itemPriceVal(x),py=itemPriceVal(y);if(px===Infinity&&py===Infinity)return 0;if(px===Infinity)return 1;if(py===Infinity)return -1;return py-px});
  return a;
@@ -976,6 +1030,11 @@ $('#firmsel').onchange=e=>{firm=e.target.value;colFilter='';$('#coltray').hidden
 $('#colbtn').onclick=()=>{$('#coltray').hidden=!$('#coltray').hidden};
 $('#coltray').onclick=e=>{const b=e.target.closest('.copt');if(!b)return;colFilter=b.dataset.col||'';$('#coltray').hidden=true;draw()};
 $('#stkbtn').onclick=()=>{onlyStock=!onlyStock;draw()};
+$('#favbtn').onclick=()=>{onlyFav=!onlyFav;$('#favbtn').classList.toggle('on',onlyFav);draw()};
+$('#pmin').oninput=e=>{priceMin=+e.target.value||0;draw()};
+$('#pmax').oninput=e=>{priceMax=+e.target.value||0;draw()};
+addEventListener('scroll',()=>{const tb=$('#topbtn');if(tb)tb.classList.toggle('on',scrollY>500)},{passive:true});
+$('#topbtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 function goHome(){
  const doReset=()=>{view='home';searchAll=false;qs='';grp='Все';firm='Все';$('#hs').value='';$('#s').value='';$('#hsclr').hidden=true;chips();draw();bar();window.scrollTo(0,0);replaceNav()};
  if(view==='home'&&!qs.trim())return;
@@ -1029,6 +1088,17 @@ function onItemClick(e){const r=e.target.closest('.it');if(!r)return;
  const sw=e.target.closest('.sw');
  if(sw&&x.v){const i=+sw.dataset.v,v=x.v[i];if(!v)return;picked[x.id]=i;const im=r.querySelector('img');if(im){im.src=v.i;im.alt=(v.m||x.m)+' · '+v.k}const stb=r.querySelector('.imbox .stk');if(stb){const tmp=document.createElement('div');tmp.innerHTML=stockBadge(v);if(tmp.firstChild)stb.replaceWith(tmp.firstChild)}const mn=r.querySelector('.mn');if(mn)mn.textContent=v.m||x.m;const pe=r.querySelector('.pr');if(pe){pe.textContent=priceText(v);pe.classList.toggle('req',!hasPrice(v))}const cn=r.querySelector('.cname');if(cn)cn.textContent=v.k;const dl=r.querySelector('.dl');if(dl)dl.innerHTML=descHtml(v.d||x.d);r.querySelectorAll('.sw').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false')});r.querySelector('.q span').textContent=qty[v.id]||0;r.classList.toggle('sel',x.v.some(z=>qty[z.id]>0));return}
  if(e.target.tagName==='IMG'){const v=x.v?variant(x):x;openLb(v.i,full(v)+' · '+priceText(v));return}
+ const fb=e.target.closest('[data-fav]');
+ if(fb){
+  if(favs.has(x.id))favs.delete(x.id);else favs.add(x.id);
+  saveFavs();
+  const on=favs.has(x.id);
+  fb.classList.toggle('on',on);fb.textContent=on?'♥':'♡';
+  const fc=$('#favcnt');if(fc)fc.textContent=favs.size?favs.size:'';
+  showToast(on?'Добавлено в избранное':'Убрано из избранного');
+  if(onlyFav)draw();
+  return;
+ }
  const jb=e.target.closest('[data-jpg]');
  if(jb){const v=x.v?variant(x):x;exportProductJpg(x,v,jb);return}
  if(e.target.closest('[data-shr]')){
@@ -1193,9 +1263,9 @@ function run(btn,label,job){return async()=>{const m=$('#msg');m.textContent='';
  btn.disabled=true;btn.textContent='Готовлю…';
  try{await job(m)}catch(x){console.error(x);m.textContent='Не удалось создать файл ('+(x&&x.message||'ошибка')+'). Повторите или отправьте список через WhatsApp.'}
  finally{btn.disabled=false;btn.textContent=label}}}
-$('#pdf').onclick=run($('#pdf'),'Скачать PDF',async m=>{if(!window.jspdf)throw new Error('нет модуля PDF');
+$('#pdf').onclick=run($('#pdf'),'Скачать PDF',async m=>{await ensurePdf();if(!window.jspdf)throw new Error('нет модуля PDF');
  const blob=await Promise.race([makePdf(),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),45000))]);await giveFile(blob,fname('pdf'),m)});
-$('#xls').onclick=run($('#xls'),'Скачать Excel',async m=>{if(!window.XLSX)throw new Error('нет модуля Excel');await giveFile(makeXlsx(),fname('xlsx'),m)});
+$('#xls').onclick=run($('#xls'),'Скачать Excel',async m=>{await ensureXlsx();if(!window.XLSX)throw new Error('нет модуля Excel');await giveFile(makeXlsx(),fname('xlsx'),m)});
 
 async function makeOffer(o){
  const {jsPDF}=window.jspdf,a=sel(),pics={};
@@ -1263,7 +1333,8 @@ $('#kp').onclick=()=>{if(!sel().length){$('#msg').textContent='Сначала в
 $('#kpx').onchange=e=>{useW=e.target.value==='1';try{localStorage.setItem('midea_usew',useW?'1':'0')}catch(x){}mode()};
 $('#kcc').onclick=()=>{$('#kpm').hidden=true};
 $('#kgo').onclick=async()=>{const m=$('#kmsg'),b=$('#kgo');m.textContent='';
- if(!window.jspdf){m.textContent='Модуль PDF не загрузился. Обновите страницу.';return}
+ b.disabled=true;try{await ensurePdf()}catch(e){m.textContent='Модуль PDF не загрузился. Попробуйте ещё раз.';b.disabled=false;return}
+ if(!window.jspdf){m.textContent='Модуль PDF не загрузился. Обновите страницу.';b.disabled=false;return}
  b.disabled=true;b.textContent='Готовлю…';
  try{const o={to:$('#kn').value.trim(),contact:$('#kc').value.trim(),note:$('#kt').value.trim()};
   try{localStorage.setItem('midea_contact',o.contact)}catch(e){}
@@ -1629,7 +1700,7 @@ document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 
 const BRANDS=[{id:'midea',name:'Midea',cat:'data/catalog.json',opt:'data/opt.enc.json'},{id:'reex',name:'Reex',cat:'data/reex.json',opt:'data/reex.opt.enc.json'},{id:'gefest',name:'Gefest',cat:'data/gefest.json',opt:'data/gefest.opt.enc.json'},{id:'sinks',name:'Кухонные мойки',cat:'data/sinks.json'},{id:'kuppersberg',name:'Kuppersberg',cat:'data/kuppersberg.json'},{id:'asko',name:'ASKO',cat:'data/asko.json'},{id:'beko',name:'BEKO',cat:'data/beko.json'},{id:'gorenje',name:'GORENJE',cat:'data/gorenje.json'},{id:'hotpoint',name:'Hotpoint-Ariston',cat:'data/hotpoint.json'},{id:'hyundai',name:'Hyundai',cat:'data/hyundai.json'},{id:'dikalan',name:'DIKALAN',cat:'data/dikalan.json'},{id:'oute',name:'OUTE',cat:'data/oute.json'},{id:'fmark',name:'FMARK',cat:'data/fmark.json'},{id:'accessories',name:'Аксессуары и измельчители',cat:'data/accessories.json'}];
 function tabs(){ctx()}
-Promise.all(BRANDS.map(b=>fetch(b.cat+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>({b,j})).catch(()=>null))).then(res=>{
+Promise.all(BRANDS.map(b=>fetch(b.cat+'?v='+CACHE_V).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>({b,j})).catch(()=>null))).then(res=>{
  res=res.filter(Boolean);if(!res.length)throw 0;
  D={items:[],groups:[]};G={};
  res.forEach(({b,j})=>{
@@ -1646,8 +1717,9 @@ Promise.all(BRANDS.map(b=>fetch(b.cat+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;
  byId=Object.fromEntries(D.items.flatMap(x=>x.v?[x,...x.v]:[x]).map(x=>[x.id,x]));
  Object.keys(qty).forEach(k=>{if(!byId[k]||!(qty[k]>0))delete qty[k]});
  if(!G[brand])brand=SECTIONS[0].id;
- fetch('data/stock.json?'+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){STOCK=j.items;STOCK_DATE=j.date||'';draw()}}).catch(()=>{});
- fetch('data/sets.json?'+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.sets)){SETS=j.sets;draw()}}).catch(()=>{});
+ fetch('data/stock.json?v='+CACHE_V).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){STOCK=j.items;STOCK_DATE=j.date||'';draw()}}).catch(()=>{});
+ fetch('data/sets.json?v='+CACHE_V).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.sets)){SETS=j.sets;draw()}}).catch(()=>{});
+ const _fc=$('#favcnt');if(_fc)_fc.textContent=favs.size?favs.size:'';
  const initSt=parseHash();
  if(initSt){applyNavState(initSt);replaceNav(initSt)}else{replaceNav();chips();draw();bar()}
  loadOpt()}).catch(()=>{$('#list').innerHTML='<p style="padding:14px">Не удалось загрузить каталог. Откройте сайт по ссылке с хостинга, а не как файл на компьютере.</p>'});
