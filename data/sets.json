@@ -1,12 +1,28 @@
 {
   "sets": [
     {
-      "id": "set-myaej2xa",
-      "name": "Новый комплект",
+      "id": "set-myaen7dj",
+      "name": "REEX · Белый (газ)",
       "brand": "REEX",
-      "color": "чёрный",
-      "desc": "",
-      "items": []
+      "color": "белый",
+      "desc": "Духовой шкаф + газовая панель + вытяжка",
+      "items": [
+        "r18",
+        "r65",
+        "r113"
+      ]
+    },
+    {
+      "id": "set-myaej2xa",
+      "name": "REEX · Белый (газ)",
+      "brand": "REEX",
+      "color": "белый",
+      "desc": "Духовой шкаф + газовая панель + вытяжка",
+      "items": [
+        "r16",
+        "r62",
+        "r112"
+      ]
     },
     {
       "id": "set-myaegnrz",
