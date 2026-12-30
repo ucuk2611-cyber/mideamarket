@@ -285,7 +285,8 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .set-card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(15,23,42,.06);min-width:0}
 .set-collage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:6px;background:#fff;padding:10px;border-bottom:1px solid var(--ln);aspect-ratio:1/1;box-sizing:border-box}
 .set-collage.n4{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
-.set-collage.n2{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}
+.set-collage.n2{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.set-collage.n2 .set-pic{grid-column:1 / -1;width:calc(50% - 3px);justify-self:center}
 .set-pic{width:100%;height:100%;min-height:0;box-sizing:border-box;background:#fff;border:1px solid #e5e7eb;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:6px;cursor:zoom-in;overflow:hidden}
 .set-pic img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .set-body{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
