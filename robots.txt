@@ -44,5 +44,23 @@ Disallow: /
 User-agent: cohere-ai
 Disallow: /
 
+User-agent: DeepSeekBot
+Disallow: /
+
+User-agent: DeepSeek
+Disallow: /
+
+User-agent: KimiBot
+Disallow: /
+
+User-agent: Kimi
+Disallow: /
+
+User-agent: MoonshotBot
+Disallow: /
+
+User-agent: Moonshot
+Disallow: /
+
 User-agent: *
 Disallow: /data/
