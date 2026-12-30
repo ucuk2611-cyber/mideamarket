@@ -340,8 +340,9 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 let D={items:[],groups:[]},byId={},picked={};
 const SECTIONS=[{id:'technika',name:'Бытовая техника',brands:['midea','reex','gefest','kuppersberg','asko','beko','gorenje','hotpoint','hyundai']},{id:'sinks',name:'Кухонные мойки',brands:['sinks','dikalan','oute']},{id:'acc',name:'Смесители и аксессуары',brands:['fmark','accessories']}];
 const FIRM={midea:'Midea',reex:'REEX',gefest:'GEFEST',kuppersberg:'Kuppersberg',asko:'ASKO',beko:'BEKO',gorenje:'GORENJE',hotpoint:'Hotpoint-Ariston',hyundai:'Hyundai',dikalan:'DIKALAN',oute:'OUTE',fmark:'FMARK'};
-const KGRP={'Духовки':'Духовые шкафы','Индукционные панели':'Индукция и электро','Электрические панели':'Индукция и электро','Стиральные машины':'Стирка и сушка'};
+const KGRP={'Духовки':'Духовые шкафы','Индукционные панели':'Индукционные варочные панели','Электрические панели':'Электрические варочные панели','Стиральные машины':'Стиральные и сушильные машины','Стирка и сушка':'Стиральные и сушильные машины','Посудомойки':'Посудомоечные машины','Микроволновки':'Микроволновые печи','Газовые панели':'Газовые варочные панели'};
 const secBrands=id=>{const s=SECTIONS.find(x=>x.id===id);return s?s.brands:[SECTIONS[0].id]};
+const itemSec=x=>x.g==='Аксессуары'?'acc':(SECTIONS.find(s=>s.brands.includes(x.b))||SECTIONS[0]).id;
 let brand='technika',G={};
 let WA='';
 const $=s=>document.querySelector(s);
@@ -525,7 +526,7 @@ function row(x){const vv=x.v||[],v=vv.length?variant(x):null,px=v||x,im=v?v.i:x.
  if(vv.length){const idx=vv.indexOf(v);colors='<div class="pick"><div class="pickh">Цвет: <b class="cname">'+esc(v.k)+'</b></div><div class="sws" role="group" aria-label="Цвет">'+vv.map((z,i)=>'<button type="button" class="sw'+(i===idx?' on':'')+'" style="background:'+esc(z.h)+'" title="'+esc(z.k)+'" aria-label="'+esc(z.k)+'" aria-pressed="'+(i===idx)+'" data-v="'+i+'"></button>').join('')+'</div></div>'}
  const media='<div class="imbox">'+stockBadge(px)+(x.n?'<span class="nw-b">Новинка</span>':'')+(im?'<img src="'+esc(im)+'" alt="'+esc(md+(v?' · '+v.k:''))+'" loading="lazy">':'<div class="ph"></div>')+'</div>';
  return '<article class="it'+(x.id==='combo'?' promo':'')+(any?' sel':'')+'" data-id="'+esc(x.id)+'">'+media+'<div class="bd"><div class="m"><span class="mn">'+esc(md)+'</span>'+(note?' <span class="knote">('+esc(note)+')</span>':'')+'</div><div class="t">'+esc(x.t+(x.f?' · '+x.f:''))+'</div>'+colors+'<div class="d"><div class="dl">'+descHtml(v&&v.d?v.d:x.d)+'</div></div><div class="row"><span class="pr'+(hasPrice(px)?'':' req')+'">'+priceText(px)+'</span><div class="row-acts"><button type="button" class="jbtn" data-jpg aria-label="Скачать карточку JPG" title="Выгрузить красивую карточку в JPEG">JPG</button><button type="button" class="shr" data-shr aria-label="Поделиться товаром" title="Поделиться"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><div class="q"><button type="button" data-a="-1" aria-label="Меньше">−</button><span>'+n+'</span><button type="button" data-a="1" aria-label="Больше">+</button></div></div></div></div></article>'}
-const inSec=x=>searchAll||secBrands(brand).includes(x.b);
+const inSec=x=>searchAll||itemSec(x)===brand;
 let toastT=null;
 function showToast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2200)}
 function itemPriceVal(x){const px=x.v?variant(x):x;return hasPrice(px)?Number(pr(px)):Infinity}
@@ -588,7 +589,7 @@ function filteredItems(){
  return a;
 }
 function renderListTools(){
- const gs=searchAll?[]:(G[brand]||[]).filter(g=>D.items.some(x=>secBrands(brand).includes(x.b)&&(firm==='Все'||x.f===firm)&&x.g===g));
+ const gs=searchAll?[]:(G[brand]||[]).filter(g=>D.items.some(x=>itemSec(x)===brand&&(firm==='Все'||x.f===firm)&&x.g===g));
  $('#qchips').hidden=!gs.length;
  $('#qchips').innerHTML=gs.length?'<button type="button" class="qchip'+(grp==='Все'?' on':'')+'" data-g="Все">Все</button>'+gs.map(g=>'<button type="button" class="qchip'+(grp===g?' on':'')+'" data-g="'+esc(g)+'">'+esc(g)+'</button>').join(''):'';
  $('#sort').value=sortBy;
@@ -622,7 +623,7 @@ function renderListTools(){
 function firstImg(arr){for(const x of arr){const v=x.v&&x.v[0];if(v&&v.i)return v.i;if(x.i)return x.i}return ''}
 function renderHome(){
  const secTiles=SECTIONS.map(s=>{
-  const its=D.items.filter(x=>s.brands.includes(x.b));
+  const its=D.items.filter(x=>itemSec(x)===s.id);
   const fcnt=[...new Set(its.map(x=>x.f).filter(Boolean))].length;
   const im=firstImg(its);
   return '<button type="button" class="htile-big" data-sec="'+esc(s.id)+'"><div><b>'+esc(s.name)+'</b><span class="hsub">'+modelCount(its.length)+(fcnt?' · '+fcnt+' '+plural(fcnt,'бренд','бренда','брендов'):'')+'</span></div>'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy">':'')+'</button>';
@@ -630,9 +631,9 @@ function renderHome(){
  const catMap=new Map();
  D.items.forEach(x=>{
   if(!x.g)return;
-  const sec=SECTIONS.find(s=>s.brands.includes(x.b))||SECTIONS[0];
-  const key=sec.id+'||'+x.g;
-  if(!catMap.has(key))catMap.set(key,{sec:sec.id,g:x.g,cnt:0,im:''});
+  const sid=itemSec(x);
+  const key=sid+'||'+x.g;
+  if(!catMap.has(key))catMap.set(key,{sec:sid,g:x.g,cnt:0,im:''});
   const c=catMap.get(key);c.cnt++;
   if(!c.im){const v=x.v&&x.v[0];c.im=(v&&v.i)||x.i||''}
  });
@@ -679,7 +680,7 @@ function goHome(){
 function firmNames(){const a=[];D.items.forEach(x=>{if(inSec(x)&&(grp==='Все'||x.g===grp)&&x.f&&!a.includes(x.f))a.push(x.f)});return a}
 const countGroup=g=>D.items.filter(x=>inSec(x)&&(firm==='Все'||x.f===firm)&&(g==='Все'||x.g===g)).length;
 const countFirm=f=>D.items.filter(x=>inSec(x)&&(grp==='Все'||x.g===grp)&&(f==='Все'||x.f===f)).length;
-const countSection=s=>D.items.filter(x=>s.brands.includes(x.b)).length;
+const countSection=s=>D.items.filter(x=>itemSec(x)===s.id).length;
 function ctx(){const s=SECTIONS.find(x=>x.id===brand)||SECTIONS[0],parts=searchAll?['Весь каталог']:[s.name];if(grp!=='Все')parts.push(grp);if(firm!=='Все')parts.push(firm);if(qs.trim())parts.push('поиск: '+qs.trim());$('#ctx').textContent=parts.join(' · ')}
 function chips(){const fnames=firmNames();if(firm!=='Все'&&!fnames.includes(firm))firm='Все';ctx()}
 function setHint(){const n=filteredItems().length;$('#cathint').textContent='Найдено товаров: '+n}
@@ -1138,10 +1139,10 @@ Promise.all(BRANDS.map(b=>fetch(b.cat+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;
     return it});
    const gs=j.groups||[],used=[...new Set(its.map(x=>x.g))],ord=gs.filter(g=>used.includes(g)).concat(used.filter(g=>!gs.includes(g)));
    its.sort((p,q)=>ord.indexOf(p.g)-ord.indexOf(q.g));
-   its.forEach(it=>{if(b.id==='kuppersberg'){if(it.g==='Варочные панели')it.g=/газов/i.test(it.t||'')?'Газовые панели':'Индукция и электро';else it.g=KGRP[it.g]||it.g}});
+   its.forEach(it=>{if(b.id==='kuppersberg'&&it.g==='Варочные панели')it.g=/газов/i.test(it.t||'')?'Газовые варочные панели':/индукц/i.test(it.t||'')||/^IGS/i.test(it.m||'')?'Индукционные варочные панели':'Электрические варочные панели';else it.g=KGRP[it.g]||it.g});
    D.items=D.items.concat(its);
    if(!WA&&j.set&&j.set.wa)WA=j.set.wa});
- SECTIONS.forEach(s=>{G[s.id]=[];D.items.forEach(x=>{if(s.brands.includes(x.b)&&!G[s.id].includes(x.g))G[s.id].push(x.g)})});
+ SECTIONS.forEach(s=>{G[s.id]=[];D.items.forEach(x=>{if(itemSec(x)===s.id&&!G[s.id].includes(x.g))G[s.id].push(x.g)})});
  TITLE='Каталог встраиваемой техники';
  byId=Object.fromEntries(D.items.flatMap(x=>x.v?[x,...x.v]:[x]).map(x=>[x.id,x]));
  Object.keys(qty).forEach(k=>{if(!byId[k]||!(qty[k]>0))delete qty[k]});
