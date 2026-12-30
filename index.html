@@ -994,7 +994,7 @@ $('#s').oninput=e=>{qs=e.target.value;$('#hs').value=qs;$('#hsclr').hidden=!qs;i
 $('#s').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();closeCatalog()}};
 $('#hs').oninput=e=>{const wasHome=view==='home';qs=e.target.value;$('#s').value=qs;$('#hsclr').hidden=!qs;if(qs.trim()){if(wasHome){searchAll=true;grp='Все';firm='Все';view='list';pushNav()}else{view='list';replaceNav()}}else if(searchAll){searchAll=false;view='home';replaceNav()}chips();draw();setHint()};
 $('#hsclr').onclick=()=>{qs='';$('#hs').value='';$('#s').value='';$('#hsclr').hidden=true;if(searchAll){searchAll=false;view='home'}replaceNav();chips();draw()};
-$('#homebtn').onclick=goHome;
+$('#homebtn').onclick=()=>{const base=location.origin+location.pathname;if(location.href===base)location.reload();else location.assign(base)};
 function onItemClick(e){const r=e.target.closest('.it');if(!r)return;
  const x=byId[r.dataset.id];if(!x)return;
  const sw=e.target.closest('.sw');
