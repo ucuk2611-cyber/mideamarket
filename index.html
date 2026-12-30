@@ -788,8 +788,8 @@ function renderHome(){
  });
  const brandChips=[...bMap.values()].map(b=>'<button type="button" class="hbrand" data-sec="'+esc(b.sec)+'" data-firm="'+esc(b.f)+'">'+esc(b.f)+' <span>'+b.cnt+'</span></button>').join('');
  const news=D.items.filter(x=>x.n).slice(0,8);
- const setThumbs=MGR?SETS.slice(0,1).flatMap(s=>(s.items||[]).slice(0,3).map(id=>byId[id]&&byId[id].i).filter(Boolean)):[];
- const setsTile=MGR&&SETS.length?'<button type="button" class="htile-big sets-tile" data-opensets="1"><div><b>Готовые комплекты</b><span class="hsub">'+SETS.length+' '+plural(SETS.length,'подборка','подборки','подборок')+' · в едином стиле</span></div>'+(setThumbs.length?'<div class="sets-mini">'+setThumbs.map(u=>'<img src="'+esc(u)+'" alt="" loading="lazy">').join('')+'</div>':'')+'</button>':'';
+ const setThumbs=SETS.slice(0,1).flatMap(s=>(s.items||[]).slice(0,3).map(id=>byId[id]&&byId[id].i).filter(Boolean));
+ const setsTile=SETS.length?'<button type="button" class="htile-big sets-tile" data-opensets="1"><div><b>Готовые комплекты</b><span class="hsub">'+SETS.length+' '+plural(SETS.length,'подборка','подборки','подборок')+' · в едином стиле</span></div>'+(setThumbs.length?'<div class="sets-mini">'+setThumbs.map(u=>'<img src="'+esc(u)+'" alt="" loading="lazy">').join('')+'</div>':'')+'</button>':'';
  $('#home').innerHTML=
   '<div><div class="hhero">'+secTiles+setsTile+'</div></div>'+
   (catTiles?'<div><div class="hsec-t">Категории <span>'+catMap.size+'</span></div><div class="hgrid">'+catTiles+'</div></div>':'')+
@@ -834,13 +834,11 @@ function renderSets(){
  el.innerHTML=fBar+(cards?'<div class="set-grid">'+cards+'</div>':'<p style="padding:18px;color:var(--mut)">По выбранным фильтрам комплектов нет.</p>');
 }
 function openSets(){
- if(!MGR){goHome();return}
  view='sets';searchAll=false;qs='';$('#hs').value='';$('#s').value='';$('#hsclr').hidden=true;
  $('#ctx').textContent='Готовые комплекты · '+SETS.length;
  draw();bar();pushNav({v:'sets'});window.scrollTo(0,0);
 }
 function draw(){
- if(view==='sets'&&!MGR){view='home';replaceNav()}
  if(view==='sets'&&!qs.trim()){
   $('#home').hidden=true;$('#list').hidden=true;$('#ltools').hidden=true;$('#ctxrow').hidden=false;$('#sets').hidden=false;
   $('#ctx').textContent='Готовые комплекты · '+SETS.length;
@@ -886,7 +884,7 @@ function renderCatalog(){
  $('#catback').hidden=catStep==='section';
  if(catStep==='section'){
   $('#pickh').textContent='Каталог';$('#catpath').textContent='Выберите раздел';
-  $('#catgrid').innerHTML=SECTIONS.map(s=>tileBtn(s.id,s.name,modelCount(countSection(s)),s.id===brand,'big')).join('')+(MGR&&SETS.length?tileBtn('__sets','Готовые комплекты',SETS.length+' '+plural(SETS.length,'подборка','подборки','подборок'),view==='sets','big'):'');
+  $('#catgrid').innerHTML=SECTIONS.map(s=>tileBtn(s.id,s.name,modelCount(countSection(s)),s.id===brand,'big')).join('')+(SETS.length?tileBtn('__sets','Готовые комплекты',SETS.length+' '+plural(SETS.length,'подборка','подборки','подборок'),view==='sets','big'):'');
  }else if(catStep==='firm'){
   $('#pickh').textContent='Фирма';$('#catpath').textContent=sec.name+(brand==='sinks'&&grp!=='Все'?' → '+grp:'')+' → выберите фирму';
   $('#catgrid').innerHTML=firmNames().map(f=>tileBtn(f,f,modelCount(countFirm(f)),f===firm,'')).join('');
