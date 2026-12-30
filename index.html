@@ -250,8 +250,20 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .qchips::-webkit-scrollbar{display:none}
 .qchip{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 .qchip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
-.fbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.fbar select{width:auto;min-width:0;flex:1;max-width:220px;margin:0;padding:7px 10px;font-size:13px;font-weight:700;border-radius:10px;background:var(--sf);color:var(--ink)}
+.fbar{display:flex;flex-direction:column;gap:8px}
+.frow-sel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.frow-sel select{width:100%;min-width:0;margin:0;padding:10px 12px;font-size:13.5px;font-weight:700;border-radius:11px;background:var(--sf);color:var(--ink);border:1px solid var(--ln);box-sizing:border-box}
+.frow-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.frow-chips .colbtn{flex:1;justify-content:center;padding:9px 10px;font-size:13px;border-radius:11px}
+.frow-chips #favbtn{flex:0 0 auto;min-width:46px;padding:9px 12px}
+@media (min-width:860px){
+ .fbar{flex-direction:row;align-items:center;flex-wrap:wrap}
+ .frow-sel{display:flex;gap:8px;flex:0 0 auto}
+ .frow-sel select{width:auto;min-width:165px}
+ .frow-chips{flex:0 0 auto}
+ .frow-chips .colbtn{flex:0 0 auto}
+ .prange{flex:0 0 auto;width:auto!important}
+}
 .colbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:10px;padding:7px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .colbtn.on{border-color:var(--ac);background:var(--acs);color:var(--ac)}
 #stkbtn.on{border-color:#16a34a;background:#e8f7ee;color:#15803d}
@@ -376,9 +388,10 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .sets-mini{display:grid;grid-template-columns:repeat(3,34px);gap:3px;flex:0 0 auto}
 .sets-mini img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
 .tel-btn{text-decoration:none;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font-size:13.5px;font-weight:700;padding:10px 14px;border-radius:10px;white-space:nowrap}
-.prange{display:inline-flex;align-items:center;gap:4px}
-.prange input{width:84px;padding:7px 8px;border:1px solid var(--ln);border-radius:9px;background:var(--sf);color:var(--ink);font:inherit;font-size:13px;box-sizing:border-box}
-.prange span{font-size:12px;color:var(--mut)}
+.prange{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;width:100%}
+.prange input{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--ln);border-radius:11px;background:var(--sf);color:var(--ink);font:inherit;font-size:13.5px;box-sizing:border-box}
+.prange span{font-size:13px;color:var(--mut);text-align:center}
+@media (min-width:860px){.prange{display:inline-flex;width:auto}.prange input{width:104px}}
 .favb{appearance:none;border:1px solid var(--ln);background:var(--sf);color:var(--mut);width:34px;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;line-height:1;cursor:pointer;padding:0;transition:.15s;flex:0 0 34px}
 .favb:hover{border-color:#ef4444;color:#ef4444}
 .favb.on{background:#fee2e2;border-color:#fca5a5;color:#dc2626}
@@ -404,18 +417,22 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 <div id="ltools" hidden>
   <div class="qchips" id="qchips"></div>
   <div class="fbar">
-    <select id="sort" aria-label="Сортировка">
-      <option value="orig">По умолчанию</option>
-      <option value="pa">Сначала дешевле</option>
-      <option value="pd">Сначала дороже</option>
-    </select>
-    <select id="firmsel" aria-label="Фирма" hidden>
-      <option value="Все">Все фирмы</option>
-    </select>
-    <button class="colbtn" id="colbtn" type="button" hidden><span>Цвет</span><span class="ca">▾</span></button>
-    <button class="colbtn" id="stkbtn" type="button" hidden><span>В наличии</span></button>
-    <button class="colbtn" id="favbtn" type="button"><span>♡</span> <span id="favcnt"></span></button>
-    <div class="prange" aria-label="Цена от и до"><input id="pmin" type="number" inputmode="numeric" placeholder="От ₽" min="0"><span>—</span><input id="pmax" type="number" inputmode="numeric" placeholder="До ₽" min="0"></div>
+    <div class="frow-sel">
+      <select id="sort" aria-label="Сортировка">
+        <option value="orig">По умолчанию</option>
+        <option value="pa">Сначала дешевле</option>
+        <option value="pd">Сначала дороже</option>
+      </select>
+      <select id="firmsel" aria-label="Фирма" hidden>
+        <option value="Все">Все фирмы</option>
+      </select>
+    </div>
+    <div class="frow-chips">
+      <button class="colbtn" id="colbtn" type="button" hidden><span>Цвет</span><span class="ca">▾</span></button>
+      <button class="colbtn" id="stkbtn" type="button" hidden><span>В наличии</span></button>
+      <button class="colbtn" id="favbtn" type="button"><span>♡</span> <span id="favcnt"></span></button>
+    </div>
+    <div class="prange" aria-label="Цена от и до"><input id="pmin" type="number" inputmode="numeric" placeholder="Цена от, ₽" min="0"><span>—</span><input id="pmax" type="number" inputmode="numeric" placeholder="Цена до, ₽" min="0"></div>
   </div>
   <div class="coltray" id="coltray" hidden></div>
 </div>
