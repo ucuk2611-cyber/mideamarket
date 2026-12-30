@@ -78,7 +78,7 @@ main{max-width:1000px;margin:0 auto;padding:10px;display:grid;gap:12px;grid-temp
 
 .it img{cursor:zoom-in;touch-action:manipulation}
 .ph{width:76px;height:110px;flex:none}
-#lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;overflow:hidden;cursor:zoom-out}
+#lb{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;overflow:hidden;cursor:zoom-out}
 #lb[hidden]{display:none}
 #lb img{height:min(82vh,1000px);max-width:100%;object-fit:contain;background:#fff;border-radius:8px;touch-action:none;transform-origin:center center;user-select:none;-webkit-user-select:none;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:zoom-in}
 #lb img.anim{transition:transform .18s ease-out}
@@ -268,7 +268,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .jbtn:hover{border-color:var(--ac);color:var(--ac);background:var(--acs)}
 .jbtn:disabled{opacity:.55;cursor:wait}
 .row-acts{display:flex;align-items:center;gap:6px}
-#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(10px);z-index:95;background:#111827;color:#fff;padding:9px 15px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(10px);z-index:130;background:#111827;color:#fff;padding:9px 15px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (min-width:900px){#ltools{max-width:1320px;padding:12px 20px 0}}
 #sets{max-width:1320px;margin:0 auto;padding:12px 12px 96px}
@@ -340,14 +340,17 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .set-chk-info span{font-size:11.5px;color:var(--mut)}
 .tag-oos{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:#dc2626;color:#fff;width:fit-content;margin-top:2px}
 .tag-ok{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(22,163,74,.14);color:#16a34a;width:fit-content;margin-top:2px}
-.rep-list{display:flex;flex-direction:column;gap:8px}
-.rep-it{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:8px 10px}
-.rep-it img{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;flex:0 0 54px}
-.rep-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
-.rep-info b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rep-info span{font-size:11.5px;color:var(--mut)}
-.rep-pr{font-size:13px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-.rep-add{appearance:none;border:0;background:var(--ac);color:var(--on);font:inherit;font-size:12.5px;font-weight:700;padding:8px 11px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.rep-list{display:flex;flex-direction:column;gap:10px}
+.rep-it{display:flex;align-items:flex-start;gap:12px;background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:10px}
+.rep-it img{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:10px;padding:5px;flex:0 0 84px;cursor:zoom-in;border:1px solid rgba(128,128,128,.15)}
+.rep-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:6px}
+.rep-info{min-width:0;display:flex;flex-direction:column;gap:3px}
+.rep-info b{font-size:14px;line-height:1.3;word-break:break-word;white-space:normal}
+.rep-info span{font-size:12px;color:var(--mut);line-height:1.25}
+.rep-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px}
+.rep-pr{font-size:14px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rep-add{appearance:none;border:0;background:var(--ac);color:var(--on);font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.mod-prod.oos img{cursor:zoom-in}
 .htile-big.sets-tile{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%);color:#fff;border-color:#0f172a}
 .htile-big.sets-tile b{color:#fff}
 .htile-big.sets-tile .hsub{color:#cbd5e1}
@@ -688,14 +691,15 @@ function showSetReplaceQueue(queue,addedCount,setColor,onBack){
   const cc=itemColor(v)||itemColor(c);
   const q=stockQty(v);
   const stkTxt=isLogged()?'В наличии: '+q+' шт.':'В наличии';
-  return '<div class="rep-it">'+(v.i?'<img src="'+esc(v.i)+'" alt="">':'')+
-   '<div class="rep-info"><b>'+esc(full(v))+'</b><span>'+esc((c.f||'')+(cc?' · '+cc.name:'')+' · '+stkTxt)+'</span></div>'+
-   '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span class="rep-pr">'+esc(priceText(v))+'</span><button type="button" class="rep-add" data-rpick="'+esc(v.id)+'">Выбрать</button></div></div>';
+  const lbl=full(v)+' · '+priceText(v);
+  return '<div class="rep-it">'+(v.i?'<img src="'+esc(v.i)+'" alt="'+esc(full(v))+'" data-rlb="'+esc(v.i)+'" data-rlbt="'+esc(lbl)+'" title="Нажмите, чтобы увеличить">':'')+
+   '<div class="rep-body"><div class="rep-info"><b>'+esc(full(v))+'</b><span>'+esc((c.f||'')+(cc?' · '+cc.name:'')+' · '+stkTxt)+'</span></div>'+
+   '<div class="rep-foot"><span class="rep-pr">'+esc(priceText(v))+'</span><button type="button" class="rep-add" data-rpick="'+esc(v.id)+'">Выбрать</button></div></div></div>';
  }).join('');
  m.innerHTML='<div class="mod-box wide" role="dialog" aria-modal="true">'+
   '<div class="mod-hd"><div><span class="mod-pill blue">Шаг 2 · Выбор замены</span><b>Подбираем замену отсутствующему товару</b><div class="mod-sub">'+esc(note)+'</div></div></div>'+
   '<div class="mod-bd">'+
-   '<div class="mod-prod oos">'+(miss.i?'<img src="'+esc(miss.i)+'" alt="">':'')+
+   '<div class="mod-prod oos">'+(miss.i?'<img src="'+esc(miss.i)+'" alt="" data-rlb="'+esc(miss.i)+'" data-rlbt="'+esc(full(miss)+' · нет в наличии')+'" title="Нажмите, чтобы увеличить">':'')+
     '<div style="min-width:0"><span class="tag-oos">Нет в наличии</span><div style="font-weight:800;font-size:14px;margin-top:3px">'+esc(full(miss))+'</div><div style="font-size:12px;color:var(--mut)">'+esc(miss.g||'')+'</div></div></div>'+
    '<div style="font-size:12.5px;color:var(--mut);font-weight:600;margin-top:2px">'+colNote+'</div>'+
    (listHtml?'<div class="rep-list">'+listHtml+'</div>':'')+'</div>'+
@@ -705,6 +709,8 @@ function showSetReplaceQueue(queue,addedCount,setColor,onBack){
   '</div></div>';
  m.hidden=false;
  m.onclick=e=>{
+  const rlb=e.target.closest('[data-rlb]');
+  if(rlb){openLb(rlb.dataset.rlb,rlb.dataset.rlbt||'');return}
   if(e.target.closest('[data-rback]')){if(onBack)onBack();return}
   const pick=e.target.closest('[data-rpick]');
   if(pick){
