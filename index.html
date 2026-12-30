@@ -772,7 +772,7 @@ async function seal(m,u,p){const s=crypto.getRandomValues(new Uint8Array(16)),iv
 let W=null,OPTS=[],MGRF=null,MGR=false,useW=false;
 const wholesale=()=>!!(W&&useW);
 const pr=x=>{if(!wholesale())return x.p;if(W[x.id]>0)return W[x.id];if(x.w>0)return x.w;return x.p};
-function mode(){const b=$('#lg');b.textContent=MGR?'Менеджер · Выйти':W?'Опт · Выйти':'Вход';b.classList.toggle('on',!!(W||MGR));
+function mode(){const b=$('#lg');b.textContent=MGR?'Менеджер':W?'Опт':'Вход';b.classList.toggle('on',!!(W||MGR));
  $('#px').hidden=!W;$('#px').textContent=useW?'Цены: опт':'Цены: розница';$('#ordpx').hidden=!W;$('#ordpx').textContent=useW?'Цены: опт':'Цены: розница';$('#kp').hidden=!isLogged();
  const on=isLogged();if(!on&&discPct){discPct=0;keepDisc();$('#disc').value=''}$('#discrow').hidden=!on;
  draw();bar();if($('#ord').style.display==='block')lines()}
@@ -787,7 +787,25 @@ async function loadOpt(){OPTS=[];for(const b of BRANDS){try{if(!b.opt)continue;c
  try{if(a.opt&&OPTS.length)await tryOpt(a.opt[0],a.opt[1])}catch(e){W=null}
  try{if(a.mgr&&MGRF){await tryMgr(a.mgr[0],a.mgr[1]);useW=localStorage.getItem('midea_usew')!=='0'&&!!W}}catch(e){MGR=false}
  if(W||MGR)mode()}
-$('#lg').onclick=()=>{if(W||MGR){W=null;MGR=false;useW=false;store('opt',null);store('mgr',null);try{localStorage.removeItem('midea_auth')}catch(e){}mode()}else{$('#lgm').hidden=false;$('#lgmsg').textContent='';$('#lu').focus()}};
+function showLogoutModal(){
+ let m=$('#out-mod');
+ if(!m){m=document.createElement('div');m.id='out-mod';m.className='mod-ov';document.body.appendChild(m)}
+ const role=MGR?'Менеджер':'Опт';
+ m.innerHTML='<div class="mod-box" role="dialog" aria-modal="true" style="max-width:340px">'+
+  '<div class="mod-hd"><div><b>Выйти из аккаунта?</b><div class="mod-sub">Текущий вход: '+esc(role)+'</div></div></div>'+
+  '<div class="mod-ft"><button type="button" class="mod-btn" data-outno>Нет</button><button type="button" class="mod-btn warn" data-outyes>Да, выйти</button></div></div>';
+ m.hidden=false;
+ m.onclick=e=>{
+  if(e.target===m||e.target.closest('[data-outno]')){m.hidden=true;return}
+  if(e.target.closest('[data-outyes]')){
+   m.hidden=true;
+   W=null;MGR=false;useW=false;store('opt',null);store('mgr',null);
+   try{localStorage.removeItem('midea_auth')}catch(err){}
+   mode();
+  }
+ };
+}
+$('#lg').onclick=()=>{if(W||MGR){showLogoutModal()}else{$('#lgm').hidden=false;$('#lgmsg').textContent='';$('#lu').focus()}};
 $('#px').onclick=()=>{useW=!useW;try{localStorage.setItem('midea_usew',useW?'1':'0')}catch(e){}mode()};
 $('#ordpx').onclick=()=>{useW=!useW;try{localStorage.setItem('midea_usew',useW?'1':'0')}catch(e){}mode()};
 $('#lgc').onclick=()=>{$('#lgm').hidden=true};
