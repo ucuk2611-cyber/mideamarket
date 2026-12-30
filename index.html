@@ -572,10 +572,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 <div class="top"><h1>Ваш заказ</h1><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="lg" id="ordpx" hidden></button><button class="lg del" id="clr">Очистить корзину</button></div></div>
 <div id="lines"></div>
 <div class="dsc" id="discrow" hidden><label for="disc">Скидка, %</label><input id="disc" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="0" autocomplete="off"></div>
-<input id="nm" placeholder="Ваше имя">
-<input id="ph" type="tel" placeholder="Телефон">
-<textarea id="cm" rows="2" placeholder="Комментарий (необязательно)"></textarea>
-<div style="font-size:11.5px;color:var(--mut);margin-top:-4px">Данные не отправляются на сервер и используются только на вашем устройстве для формирования заказа.</div>
+<textarea id="cm" rows="2" placeholder="Комментарий к заказу (необязательно)"></textarea>
 <div class="acts">
 <button class="btn" id="kp" hidden>Предложение для клиента (PDF)</button>
 <button class="btn" id="pdf">Скачать PDF</button>
@@ -1374,10 +1371,10 @@ $('#disc').oninput=e=>{setDisc(e.target.value);updateSum();bar();wa()};
 $('#disc').onblur=e=>{e.target.value=discPct||'';updateSum();bar();wa()};
 $('#open').onclick=()=>{$('#ord').style.display='block';$('#msg').textContent='';lines();pushNav({ord:true})};
 $('#back').onclick=()=>navBackOr(()=>{$('#ord').style.display='none';replaceNav({ord:false})});
-['#nm','#ph','#cm'].forEach(s=>$(s).oninput=wa);
+$('#cm').oninput=wa;
 
 function orderText(){const a=sel();
- let t='Заказ по каталогу'+($('#nm').value?'\nИмя: '+$('#nm').value:'')+($('#ph').value?'\nТелефон: '+$('#ph').value:'')+'\n\n';
+ let t='Заказ по каталогу\n\n';
  t+=a.map((x,i)=>(i+1)+'. '+full(x)+' — '+qty[x.id]+' × '+(hasPrice(x)?money(pr(x))+' = '+money(pr(x)*qty[x.id]):'По запросу')).join('\n');
  if(reqCount()>0)t+='\n\nПозиции «По запросу»: '+reqCount()+' — стоимость уточнит менеджер.';
  if(discount()>0)t+='\n\nСумма: '+money(subtotal())+'\nСкидка: '+discPct+'% (−'+money(discount())+')';
@@ -1414,7 +1411,7 @@ async function makePdf(){
  const doc=new jsPDF({unit:'mm',format:'a4'}),L=12,R=198;
  doc.addFileToVFS('pf-r.ttf',FONTS[0]);doc.addFont('pf-r.ttf','PF','normal');
  doc.addFileToVFS('pf-b.ttf',FONTS[1]);doc.addFont('pf-b.ttf','PF','bold');
- const nm=$('#nm').value.trim(),ph=$('#ph').value.trim(),cm=$('#cm').value.trim();
+ const nm='',ph='',cm=$('#cm').value.trim();
  let y=16;doc.setFont('PF','bold');doc.setFontSize(16);doc.text('Заказ · '+(TITLE||'каталог'),L,y);
  y+=7;doc.setFont('PF','normal');doc.setFontSize(10);
  ['Дата: '+new Date().toLocaleDateString('ru-RU')].concat(nm?['Клиент: '+nm]:[],ph?['Телефон: '+ph]:[],cm?['Комментарий: '+cm]:[]).forEach(t=>doc.splitTextToSize(t,R-L).forEach(l=>{doc.text(l,L,y);y+=5}));
@@ -1443,7 +1440,7 @@ async function makePdf(){
 
 function makeXlsx(){const X=window.XLSX,a=sel(),n=a.length+1;
  const ws=X.utils.aoa_to_sheet([['Артикул','Наименование','Кол-во','Цена','Сумма']].concat(a.map(x=>[x.m,full(x),qty[x.id],hasPrice(x)?pr(x):'По запросу',hasPrice(x)?pr(x)*qty[x.id]:'По запросу'])));
- const dsc=discount(),rq=reqCount(),totCell=subtotal()===0&&rq>0?'По запросу':total(),info=[['Дата',new Date().toLocaleDateString('ru-RU')],['Клиент',$('#nm').value.trim()],['Телефон',$('#ph').value.trim()],['Комментарий',$('#cm').value.trim()]];
+ const dsc=discount(),rq=reqCount(),totCell=subtotal()===0&&rq>0?'По запросу':total(),info=[['Дата',new Date().toLocaleDateString('ru-RU')],['Комментарий',$('#cm').value.trim()]];
  if(rq>0)info.push(['Позиции «По запросу»',rq]);
  if(dsc>0){info.push(['Скидка, %',discPct],['Скидка, ₽',dsc]);X.utils.sheet_add_aoa(ws,[['','','','Сумма',subtotal()],['','','','Скидка, %',discPct],['','','','Скидка, ₽',dsc],['','','','Итого',totCell]],{origin:'A'+(n+2)})}
  else X.utils.sheet_add_aoa(ws,[['','','','Итого',totCell]],{origin:'A'+(n+2)});
@@ -1458,7 +1455,7 @@ async function giveFile(blob,name,m,who){
   try{await navigator.share({files:[f]});m.textContent='Готово. Выберите WhatsApp и отправьте файл '+(who||'нам')+'.';return}catch(x){if(x.name==='AbortError')return}}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
  m.textContent='Файл сохранён на устройство. Отправьте его '+(who||'нам')+'.'}
-const fname=ext=>'Заказ_'+($('#nm').value||'клиент').replace(/[^\wА-Яа-яЁё-]+/g,'_')+'.'+ext;
+const fname=ext=>'Заказ_ELICOR.'+ext;
 function run(btn,label,job){return async()=>{const m=$('#msg');m.textContent='';
  if(!sel().length){m.textContent='Сначала выберите позиции в каталоге.';return}
  btn.disabled=true;btn.textContent='Готовлю…';
@@ -1528,7 +1525,7 @@ async function makeOffer(o){
  return doc.output('blob')}
 $('#clr').onclick=()=>{if(!sel().length)return;if(!confirm('Очистить корзину? Все выбранные позиции будут удалены.'))return;qty={};discPct=0;keepDisc();$('#disc').value='';keep();draw();bar();lines()};
 $('#kp').onclick=()=>{if(!sel().length){$('#msg').textContent='Сначала выберите позиции в каталоге.';return}
- if(!$('#kn').value)$('#kn').value=$('#nm').value;
+ // kn stays user-entered in KP modal
  try{if(!$('#kc').value)$('#kc').value=localStorage.getItem('midea_contact')||''}catch(e){}
  $('#kpxw').hidden=!W;$('#kpx').value=useW?'1':'0';$('#kmsg').textContent='';$('#kpm').hidden=false};
 $('#kpx').onchange=e=>{useW=e.target.value==='1';try{localStorage.setItem('midea_usew',useW?'1':'0')}catch(x){}mode()};
