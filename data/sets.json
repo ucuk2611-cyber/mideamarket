@@ -1,6 +1,18 @@
 {
   "sets": [
     {
+      "id": "set-myae0k0d",
+      "name": "REEX · Черный (газ)",
+      "brand": "REEX",
+      "color": "чёрный",
+      "desc": "Духовой шкаф + газовая панель + вытяжка",
+      "items": [
+        "r7",
+        "r39",
+        "r104"
+      ]
+    },
+    {
       "id": "set-myadx1y7",
       "name": "REEX · Серый (газ)",
       "brand": "REEX",
