@@ -308,18 +308,38 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .set-add{appearance:none;border:0;background:var(--ac);color:var(--on);font-weight:700;font-size:13.5px;padding:11px 16px;border-radius:11px;cursor:pointer;white-space:nowrap;transition:.15s}
 .set-add:hover{filter:brightness(1.08)}
 .set-add:active{transform:scale(.98)}
-.mod-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:95;display:flex;align-items:center;justify-content:center;padding:14px}
-.mod-box{background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:16px;width:min(460px,100%);max-height:86vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.set-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.set-part{appearance:none;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;padding:11px 12px;border-radius:11px;cursor:pointer;white-space:nowrap;transition:.15s}
+.set-part:hover{border-color:var(--ac);color:var(--ac)}
+.mod-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:95;display:flex;align-items:center;justify-content:center;padding:14px}
+.mod-box{background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:16px;width:min(480px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .mod-box.wide{width:min(640px,100%)}
 .mod-hd{padding:14px 16px;border-bottom:1px solid var(--ln);display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.mod-hd b{font-size:16.5px;font-weight:800;line-height:1.25}
+.mod-hd.warn{background:rgba(220,38,38,.09);border-bottom-color:rgba(220,38,38,.28)}
+.mod-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.2px;padding:3px 9px;border-radius:999px;background:#dc2626;color:#fff;margin-bottom:6px;text-transform:uppercase}
+.mod-pill.blue{background:var(--ac);color:var(--on)}
+.mod-hd b{font-size:16.5px;font-weight:800;line-height:1.25;display:block}
 .mod-sub{font-size:12.5px;color:var(--mut);margin-top:3px}
-.mod-bd{padding:14px 16px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.mod-bd{padding:14px 16px;overflow:auto;display:flex;flex-direction:column;gap:10px}
 .mod-prod{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:10px}
-.mod-prod img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;flex:0 0 64px}
+.mod-prod.oos{background:rgba(220,38,38,.07);border-color:rgba(220,38,38,.35)}
+.mod-prod img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;flex:0 0 56px}
+.mod-prod.oos img{opacity:.72}
 .mod-ft{padding:12px 16px;border-top:1px solid var(--ln);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.mod-btn{appearance:none;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;padding:10px 14px;border-radius:10px;cursor:pointer}
+.mod-btn{appearance:none;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:10px 13px;border-radius:10px;cursor:pointer}
 .mod-btn.pri{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.mod-btn.warn{background:#dc2626;border-color:#dc2626;color:#fff}
+.mod-btn:disabled{opacity:.45;cursor:default}
+.set-chk-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);cursor:pointer;transition:.12s}
+.set-chk-row.oos{background:rgba(220,38,38,.08);border-color:rgba(220,38,38,.35);cursor:default}
+.set-chk-row input{width:19px;height:19px;accent-color:var(--ac);flex:0 0 19px;cursor:pointer;margin:0}
+.set-chk-row img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:7px;padding:3px;flex:0 0 46px}
+.set-chk-row.oos img{opacity:.65;filter:grayscale(.3)}
+.set-chk-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.set-chk-info b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set-chk-info span{font-size:11.5px;color:var(--mut)}
+.tag-oos{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:#dc2626;color:#fff;width:fit-content;margin-top:2px}
+.tag-ok{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(22,163,74,.14);color:#16a34a;width:fit-content;margin-top:2px}
 .rep-list{display:flex;flex-direction:column;gap:8px}
 .rep-it{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:8px 10px}
 .rep-it img{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;flex:0 0 54px}
@@ -603,16 +623,67 @@ function findReplacements(missItem,setColor){
  const exact=colName?basePool.filter(c=>{const cc=itemColor(c);return cc&&cc.name===colName}):[];
  return {items:exact.length?exact:basePool,exact:!!exact.length,colName};
 }
-function showSetReplaceQueue(queue,addedCount,setColor){
+function showSetStep1Modal(s,pickOnly){
+ let m=$('#rep-mod');
+ if(!m){m=document.createElement('div');m.id='rep-mod';m.className='mod-ov';document.body.appendChild(m)}
+ const allObjs=(s.items||[]).map(id=>byId[id]).filter(Boolean).map(x=>x.v?variant(x):x);
+ const inStk=allObjs.filter(v=>stockQty(v)!==0);
+ const outStk=allObjs.filter(v=>stockQty(v)===0);
+ const hasOos=outStk.length>0;
+ const rows=allObjs.map(v=>{
+  const q=stockQty(v);
+  const oos=q===0;
+  const stkTag=oos?'<span class="tag-oos">Нет в наличии</span>':(q>0?'<span class="tag-ok">'+(isLogged()?'В наличии: '+q+' шт.':'В наличии')+'</span>':'');
+  return '<label class="set-chk-row'+(oos?' oos':'')+'">'+
+   '<input type="checkbox" data-schk="'+esc(v.id)+'" '+(oos?'disabled':'checked')+'>'+
+   (v.i?'<img src="'+esc(v.i)+'" alt="">':'<div style="width:46px;height:46px;background:#fff;border-radius:7px;flex:0 0 46px"></div>')+
+   '<div class="set-chk-info"><b>'+esc(full(v))+'</b><span>'+esc(v.g||'')+'</span>'+stkTag+'</div>'+
+   '<span class="rep-pr">'+esc(priceText(v))+'</span></label>';
+ }).join('');
+ const head=hasOos
+  ?'<div class="mod-hd warn"><div><span class="mod-pill">⚠ Нет в наличии: '+outStk.length+' шт.</span><b>В комплекте закончилась часть товаров</b><div class="mod-sub">Отметьте, какие товары добавить сейчас, или подберите замену для отсутствующих.</div></div></div>'
+  :'<div class="mod-hd"><div><span class="mod-pill blue">Выбор состава</span><b>'+esc(s.name||'Комплект')+'</b><div class="mod-sub">Отметьте нужные товары, чтобы добавить только часть комплекта.</div></div></div>';
+ m.innerHTML='<div class="mod-box wide" role="dialog" aria-modal="true">'+head+
+  '<div class="mod-bd">'+rows+'</div>'+
+  '<div class="mod-ft">'+
+   '<button type="button" class="mod-btn" data-scancel>Отмена</button>'+
+   '<button type="button" class="mod-btn'+(hasOos?'':' pri')+'" data-saddpart>Добавить выбранные (<span id="saddcnt">'+inStk.length+'</span>)</button>'+
+   (hasOos?'<button type="button" class="mod-btn warn" data-srep>Подобрать замену</button>':'')+
+  '</div></div>';
+ m.hidden=false;
+ const updateCnt=()=>{
+  const n=m.querySelectorAll('input[data-schk]:checked').length;
+  const sp=$('#saddcnt');if(sp)sp.textContent=n;
+  const bt=m.querySelector('[data-saddpart]');if(bt)bt.disabled=n===0;
+ };
+ m.querySelectorAll('input[data-schk]').forEach(ch=>ch.onchange=updateCnt);
+ m.onclick=e=>{
+  if(e.target.closest('[data-scancel]')){m.hidden=true;return}
+  if(e.target.closest('[data-saddpart]')){
+   let added=0;
+   m.querySelectorAll('input[data-schk]:checked').forEach(ch=>{qty[ch.dataset.schk]=(qty[ch.dataset.schk]||0)+1;added++});
+   keep();bar();m.hidden=true;
+   if(added&&typeof showToast==='function')showToast('Добавлено в корзину: '+added+' шт.');
+   return;
+  }
+  if(e.target.closest('[data-srep]')){
+   let added=0;
+   m.querySelectorAll('input[data-schk]:checked').forEach(ch=>{qty[ch.dataset.schk]=(qty[ch.dataset.schk]||0)+1;added++});
+   keep();bar();
+   showSetReplaceQueue(outStk,added,s.color||'',()=>showSetStep1Modal(s,pickOnly));
+  }
+ };
+}
+function showSetReplaceQueue(queue,addedCount,setColor,onBack){
  if(!queue.length){return}
  let m=$('#rep-mod');
  if(!m){m=document.createElement('div');m.id='rep-mod';m.className='mod-ov';document.body.appendChild(m)}
  const miss=queue[0];
  const rest=queue.slice(1);
  const res=findReplacements(miss,setColor);
- const note=addedCount>0?'Товары в наличии ('+addedCount+' шт.) уже добавлены в корзину.':'Остальных позиций комплекта сейчас тоже нет в наличии.';
- const colNote=res.exact&&res.colName?'Подобраны варианты в наличии: '+esc(miss.g)+' · цвет '+esc(res.colName)+' (любой бренд)':(res.items.length?'Точного совпадения по цвету в наличии нет — показаны другие цвета в категории «'+esc(miss.g)+'»:':'Подходящих товаров в наличии в категории «'+esc(miss.g)+'» сейчас нет.');
- const listHtml=res.items.slice(0,20).map(c=>{
+ const note=addedCount>0?'Выбранные позиции в наличии ('+addedCount+' шт.) уже в корзине.':'Выберите подходящий аналог в наличии из каталога.';
+ const colNote=res.exact&&res.colName?'В наличии: '+esc(miss.g)+' · цвет '+esc(res.colName)+' (любой бренд)':(res.items.length?'Точного совпадения по цвету в наличии нет — показаны другие цвета в категории «'+esc(miss.g)+'»:':'Подходящих товаров в наличии в категории «'+esc(miss.g)+'» сейчас нет.');
+ const listHtml=res.items.slice(0,24).map(c=>{
   const v=c.v?variant(c):c;
   const cc=itemColor(v)||itemColor(c);
   const q=stockQty(v);
@@ -622,22 +693,29 @@ function showSetReplaceQueue(queue,addedCount,setColor){
    '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span class="rep-pr">'+esc(priceText(v))+'</span><button type="button" class="rep-add" data-rpick="'+esc(v.id)+'">Выбрать</button></div></div>';
  }).join('');
  m.innerHTML='<div class="mod-box wide" role="dialog" aria-modal="true">'+
-  '<div class="mod-hd"><div><b>«'+esc(full(miss))+'» нет в наличии, подберём замену?</b><div class="mod-sub">'+esc(note)+'</div></div></div>'+
-  '<div class="mod-bd"><div style="font-size:12.5px;color:var(--mut);font-weight:600">'+colNote+'</div>'+
+  '<div class="mod-hd"><div><span class="mod-pill blue">Шаг 2 · Выбор замены</span><b>Подбираем замену отсутствующему товару</b><div class="mod-sub">'+esc(note)+'</div></div></div>'+
+  '<div class="mod-bd">'+
+   '<div class="mod-prod oos">'+(miss.i?'<img src="'+esc(miss.i)+'" alt="">':'')+
+    '<div style="min-width:0"><span class="tag-oos">Нет в наличии</span><div style="font-weight:800;font-size:14px;margin-top:3px">'+esc(full(miss))+'</div><div style="font-size:12px;color:var(--mut)">'+esc(miss.g||'')+'</div></div></div>'+
+   '<div style="font-size:12.5px;color:var(--mut);font-weight:600;margin-top:2px">'+colNote+'</div>'+
    (listHtml?'<div class="rep-list">'+listHtml+'</div>':'')+'</div>'+
-  '<div class="mod-ft"><button type="button" class="mod-btn" data-rskip>'+(rest.length?'Пропустить (ещё '+rest.length+')':'Пропустить')+'</button></div></div>';
+  '<div class="mod-ft">'+
+   (onBack?'<button type="button" class="mod-btn" data-rback>‹ Назад</button>':'')+
+   '<button type="button" class="mod-btn" data-rskip>'+(rest.length?'Пропустить (ещё '+rest.length+')':'Пропустить')+'</button>'+
+  '</div></div>';
  m.hidden=false;
  m.onclick=e=>{
+  if(e.target.closest('[data-rback]')){if(onBack)onBack();return}
   const pick=e.target.closest('[data-rpick]');
   if(pick){
    const id=pick.dataset.rpick;
    chg(id,1,true);
    showToast('Замена добавлена в корзину');
-   if(rest.length)showSetReplaceQueue(rest,addedCount+1,setColor);else m.hidden=true;
+   if(rest.length)showSetReplaceQueue(rest,addedCount+1,setColor,onBack);else m.hidden=true;
    return;
   }
   if(e.target.closest('[data-rskip]')){
-   if(rest.length)showSetReplaceQueue(rest,addedCount,setColor);else m.hidden=true;
+   if(rest.length)showSetReplaceQueue(rest,addedCount,setColor,onBack);else m.hidden=true;
   }
  };
 }
@@ -828,7 +906,7 @@ function renderSets(){
     '<div class="set-top"><div><div class="set-name">'+esc(s.name)+'</div>'+(s.desc?'<div class="set-desc">'+esc(s.desc)+'</div>':'')+'</div>'+
     (s.color?'<span class="set-badge"><span class="sfdot" style="background:'+(SET_HEX[s.color]||'#cbd5e1')+'"></span>'+esc(s.color)+'</span>':'')+'</div>'+
     '<div class="set-items">'+rows+'</div>'+
-    '<div class="set-foot"><div class="set-total"><small>'+modeLbl+'</small><b>'+totTxt+'</b></div><button type="button" class="set-add" data-addset="'+esc(s.id)+'">Добавить комплект</button></div>'+
+    '<div class="set-foot"><div class="set-total"><small>'+modeLbl+'</small><b>'+totTxt+'</b></div><div class="set-acts"><button type="button" class="set-part" data-partset="'+esc(s.id)+'">Выбрать часть</button><button type="button" class="set-add" data-addset="'+esc(s.id)+'">Добавить комплект</button></div></div>'+
    '</div></article>';
  }).join('');
  el.innerHTML=fBar+(cards?'<div class="set-grid">'+cards+'</div>':'<p style="padding:18px;color:var(--mut)">По выбранным фильтрам комплектов нет.</p>');
@@ -943,21 +1021,21 @@ $('#sets').onclick=e=>{
  const sb=e.target.closest('[data-sb]');if(sb){setBrand=sb.dataset.sb;renderSets();return}
  const sc=e.target.closest('[data-sc]');if(sc){setColor=sc.dataset.sc;renderSets();return}
  const lb=e.target.closest('[data-lb]');if(lb){openLb(lb.dataset.lb,lb.dataset.lbt||'');return}
+ const ps=e.target.closest('[data-partset]');if(ps){
+  const s=SETS.find(x=>x.id===ps.dataset.partset);if(!s)return;
+  showSetStep1Modal(s,true);
+  return;
+ }
  const ad=e.target.closest('[data-addset]');if(ad){
   const s=SETS.find(x=>x.id===ad.dataset.addset);if(!s)return;
-  const inStk=[],outStk=[];
-  (s.items||[]).forEach(id=>{
-   const x=byId[id];if(!x)return;
-   const v=x.v?variant(x):x;
-   const q=stockQty(v);
-   if(q===0)outStk.push(v);else inStk.push(v);
-  });
-  inStk.forEach(v=>{qty[v.id]=(qty[v.id]||0)+1});
-  keep();bar();
+  const allObjs=(s.items||[]).map(id=>byId[id]).filter(Boolean).map(x=>x.v?variant(x):x);
+  const outStk=allObjs.filter(v=>stockQty(v)===0);
   if(outStk.length){
-   showSetReplaceQueue(outStk,inStk.length,s.color||'');
-  }else if(typeof showToast==='function'){
-   showToast('Добавлено в корзину: '+inStk.length+' шт.');
+   showSetStep1Modal(s,false);
+  }else{
+   allObjs.forEach(v=>{qty[v.id]=(qty[v.id]||0)+1});
+   keep();bar();
+   if(typeof showToast==='function')showToast('Добавлено в корзину: '+allObjs.length+' шт.');
   }
  }
 };
