@@ -1074,15 +1074,17 @@ function normMarkup(raw,warn){
  if(!Number.isFinite(n)||n<MIN_MARKUP){if(warn)showToast('Минимальная наценка — '+MIN_MARKUP+'%');return MIN_MARKUP}
  return Math.min(200,n);
 }
-let wl={brand:'',phone:'',markup:0,pin:''};
+let wl={brand:'',phone:'',markup:0,dizDisc:10,pin:''};
 try{
  const rwl=JSON.parse(localStorage.getItem('elicor_wl_v1')||'null');
  if(rwl&&typeof rwl==='object'){
   const mkRaw=Number(rwl.markup)||0;
+  const ddRaw=rwl.dizDisc==null?10:Number(rwl.dizDisc);
   wl={
    brand:String(rwl.brand||'').trim().slice(0,42),
    phone:String(rwl.phone||'').trim().slice(0,32),
    markup:mkRaw>0?Math.max(MIN_MARKUP,Math.min(200,Math.round(mkRaw))):0,
+   dizDisc:Math.max(0,Math.min(40,Math.round(Number.isFinite(ddRaw)?ddRaw:10))),
    pin:String(rwl.pin||'').replace(/\D/g,'').slice(0,4)
   };
  }
@@ -1102,7 +1104,7 @@ const showSupplierContacts=()=>MGR||(!!W&&!DIZ&&!clientShow);
 const hideElicor=()=>!MGR&&(DIZ||clientShow);
 let discPct=0;try{discPct=Math.max(0,Math.min(100,Math.round(Number(activeProj().discPct!=null?activeProj().discPct:localStorage.getItem('midea_disc_pct'))||0)))}catch(e){}
 try{localStorage.removeItem('midea_disc')}catch(e){}
-const discount=()=>wholesale()?Math.round(subtotal()*discPct/100):0;
+const discount=()=>(wholesale()||DIZ)?Math.round(subtotal()*discPct/100):0;
 const total=()=>subtotal()-discount();
 const keepDisc=()=>{try{if(discPct)localStorage.setItem('midea_disc_pct',String(discPct));else localStorage.removeItem('midea_disc_pct')}catch(e){}syncActiveProject()};
 function setDisc(v){if(!isLogged())return;discPct=Math.max(0,Math.min(50,Math.round(Number(v)||0)));keepDisc()}
@@ -1157,6 +1159,7 @@ const optPr=x=>{if(!x)return 0;if(W&&W[x.id]>0)return Number(W[x.id]);if(x.w>0)r
 const retPr=x=>x&&Number(x.p)>0?Number(x.p):0;
 const clientPr=x=>{
  if(!hasPrice(x))return 0;
+ if(DIZ)return retPr(x);
  const op=optPr(x);
  if(isAuth()&&wl.markup>0&&op>0)return Math.round(op*(1+wl.markup/100)/100)*100;
  return retPr(x);
@@ -1190,13 +1193,15 @@ function mode(){
  if(logoSp&&!noLogo)logoSp.textContent=(noElicor&&wl.brand)?wl.brand:'ELICOR';
  if(!logged&&discPct&&!auth){discPct=0;keepDisc();$('#disc').value=''}
  $('#discrow').hidden=!logged;
+ const dlbl=$('#discrow label[for="disc"]');
+ if(dlbl)dlbl.textContent=DIZ?'Скидка клиенту, %':'Персональная скидка на корзину, %';
  draw();bar();if($('#ord').style.display==='block')lines();syncTitle();
 }
 async function unsealAll(u,p){const r=await Promise.allSettled(OPTS.map(o=>unseal(o,u,p)));const ok=r.filter(x=>x.status==='fulfilled').map(x=>x.value);if(!ok.length)throw new Error('bad');return Object.assign({},...ok)}
 function store(k,v){try{const a=JSON.parse(localStorage.getItem('midea_auth2')||'{}');if(v)a[k]=v;else delete a[k];localStorage.setItem('midea_auth2',JSON.stringify(a))}catch(e){}}
 async function tryOpt(u,p){W=await unsealAll(u,p);_optCreds={u,p};useW=localStorage.getItem('midea_usew')!=='0'}
 async function tryMgr(u,p){const c=await unseal(MGRF,u,p);MGR=true;_optCreds={u:c.u,p:c.p};try{W=await unsealAll(c.u,c.p)}catch(e){};useW=localStorage.getItem('midea_usew')!=='0'&&!!W}
-async function tryDiz(u,p){const c=await unseal(DIZF,u,p);DIZ=true;try{W=await unsealAll(c.u,c.p)}catch(e){};useW=localStorage.getItem('midea_usew')!=='0'&&!!W}
+async function tryDiz(u,p){await unseal(DIZF,u,p);DIZ=true;W=null;useW=false}
 async function loadOpt(){OPTS=[];for(const b of BRANDS){try{if(!b.opt)continue;const r=await fetch(b.opt+'?'+Date.now());if(r.ok)OPTS.push(await r.json())}catch(e){}}
  try{const r=await fetch('data/manager.json?'+Date.now());MGRF=r.ok?await r.json():null}catch(e){MGRF=null}
  try{const r=await fetch('data/diz.json?'+Date.now());DIZF=r.ok?await r.json():null}catch(e){DIZF=null}
@@ -1204,25 +1209,26 @@ async function loadOpt(){OPTS=[];for(const b of BRANDS){try{if(!b.opt)continue;c
  let a={};try{a=JSON.parse(localStorage.getItem('midea_auth2')||'{}');const o=JSON.parse(localStorage.getItem('midea_auth')||'null');if(o&&!a.opt)a.opt=o}catch(e){}
  try{if(a.opt&&OPTS.length)await tryOpt(a.opt[0],a.opt[1])}catch(e){W=null}
  try{if(a.mgr&&MGRF){await tryMgr(a.mgr[0],a.mgr[1]);useW=localStorage.getItem('midea_usew')!=='0'&&!!W}}catch(e){MGR=false}
- try{if(!MGR&&!W&&a.diz&&DIZF){await tryDiz(a.diz[0],a.diz[1]);useW=localStorage.getItem('midea_usew')!=='0'&&!!W}}catch(e){DIZ=false}
+ try{if(!MGR&&!W&&a.diz&&DIZF){await tryDiz(a.diz[0],a.diz[1])}}catch(e){DIZ=false}
  if(W||MGR||DIZ)mode()}
 function openPartnerModal(){
  let m=$('#out-mod');
  if(!m){m=document.createElement('div');m.id='out-mod';m.className='mod-ov';document.body.appendChild(m)}
  const role=MGR?'Менеджер':DIZ?'Дизайнер / Кухоньщик':'Оптовый партнёр';
- const dizGenBlock=(!DIZF&&_optCreds&&(MGR||W)&&!DIZ)?'<div class="acc-sec"><h3>🔑 Активация входа diz / 0505</h3><p>Нажмите один раз — браузер зашифрует файл <b>diz.json</b> с вашими оптовыми ключами (пароли никуда не отправляются).</p><button type="button" class="mod-btn" data-gendiz style="width:100%">Скачать файл diz.json</button></div>':'';
  if(MGR){
   m.innerHTML='<div class="mod-box" role="dialog" aria-modal="true" style="max-width:360px">'+
    '<div class="mod-hd"><div><b>Выйти из аккаунта?</b><div class="mod-sub">Вход: '+esc(role)+(STOCK_DATE?' · Остатки: '+esc(STOCK_DATE):'')+'</div></div><button type="button" class="mod-btn" data-accx style="padding:6px 11px;font-size:18px;line-height:1" aria-label="Закрыть">×</button></div>'+
-   (dizGenBlock?'<div class="mod-bd" style="display:flex;flex-direction:column;gap:10px">'+dizGenBlock+'</div>':'')+
    '<div class="mod-ft" style="justify-content:space-between"><button type="button" class="mod-btn" data-accx>Нет</button><button type="button" class="mod-btn warn" data-outask>Да, выйти</button></div></div>';
  }else{
+  const rateField=DIZ
+   ?'<div class="acc-fld"><label for="wldizdisc">Моя скидка от розницы, %</label><input id="wldizdisc" type="number" inputmode="numeric" min="0" max="40" step="1" placeholder="10" value="'+wl.dizDisc+'"></div>'
+   :'<div class="acc-fld"><label for="wlmarkup">Наценка к опту, % (мин. 15%, пусто = розница)</label><input id="wlmarkup" type="number" inputmode="numeric" min="15" max="200" step="1" placeholder="от 15" value="'+(wl.markup>=MIN_MARKUP?wl.markup:'')+'"></div>';
   m.innerHTML='<div class="mod-box wide" role="dialog" aria-modal="true" style="max-width:460px">'+
    '<div class="mod-hd"><div><b>Кабинет партнёра</b><div class="mod-sub">Вход: '+esc(role)+(STOCK_DATE?' · Остатки: '+esc(STOCK_DATE):'')+'</div></div><button type="button" class="mod-btn" data-accx style="padding:6px 11px;font-size:18px;line-height:1" aria-label="Закрыть">×</button></div>'+
    '<div class="mod-bd" style="display:flex;flex-direction:column;gap:12px">'+
     '<div class="acc-sec">'+
      '<h3>👁 Режим показа клиенту</h3>'+
-     '<p>Скрывает оптовые цены, остатки в штуках, маржу и кнопку WhatsApp поставщика — можно спокойно показывать каталог покупателю с вашего экрана.</p>'+
+     '<p>'+(DIZ?'Скрывает калькулятор вашей скидки/заработка и точные остатки в штуках — можно спокойно показывать каталог покупателю с вашего экрана.':'Скрывает оптовые цены, остатки в штуках, маржу и кнопку WhatsApp поставщика — можно спокойно показывать каталог покупателю с вашего экрана.')+'</p>'+
      '<button type="button" class="mod-btn pri" data-accshow style="width:100%">Включить режим показа клиенту</button>'+
     '</div>'+
     '<div class="acc-sec">'+
@@ -1231,12 +1237,11 @@ function openPartnerModal(){
      '<div class="acc-grid">'+
       '<div class="acc-fld"><label for="wlbrand">Название салона / студии</label><input id="wlbrand" maxlength="42" placeholder="Например: Кухни Арт" value="'+esc(wl.brand)+'"></div>'+
       '<div class="acc-fld"><label for="wlphone">Телефон / WhatsApp салона</label><input id="wlphone" maxlength="32" placeholder="+7 999 000-00-00" value="'+esc(wl.phone)+'"></div>'+
-      '<div class="acc-fld"><label for="wlmarkup">Наценка к опту, % (мин. 15%, пусто = розница)</label><input id="wlmarkup" type="number" inputmode="numeric" min="15" max="200" step="1" placeholder="от 15" value="'+(wl.markup>=MIN_MARKUP?wl.markup:'')+'"></div>'+
+      rateField+
       '<div class="acc-fld"><label for="wlpin">PIN выхода из режима клиента (4 ц.)</label><input id="wlpin" type="password" inputmode="numeric" maxlength="4" placeholder="Необязательно" value="'+esc(wl.pin)+'"></div>'+
      '</div>'+
      '<button type="button" class="mod-btn" data-wlsave style="width:100%">Сохранить настройки салона</button>'+
     '</div>'+
-    dizGenBlock+
    '</div>'+
    '<div class="mod-ft" style="justify-content:space-between"><button type="button" class="mod-btn warn" data-outask>Выйти из аккаунта</button><button type="button" class="mod-btn" data-accx>Закрыть</button></div></div>';
  }
@@ -1248,11 +1253,19 @@ function openPartnerModal(){
   if(e.target.closest('[data-wlsave]')){
    wl.brand=String($('#wlbrand').value||'').trim().slice(0,42);
    wl.phone=String($('#wlphone').value||'').trim().slice(0,32);
-   const prevMk=$('#wlmarkup').value;
-   wl.markup=normMarkup(prevMk,true);
-   $('#wlmarkup').value=wl.markup>=MIN_MARKUP?String(wl.markup):'';
+   let okToast=true;
+   if(DIZ){
+    const ddEl=$('#wldizdisc');
+    wl.dizDisc=Math.max(0,Math.min(40,Math.round(Number(ddEl?ddEl.value:10)||0)));
+    if(ddEl)ddEl.value=String(wl.dizDisc);
+   }else{
+    const mkEl=$('#wlmarkup'),prevMk=mkEl?mkEl.value:'';
+    wl.markup=normMarkup(prevMk,true);
+    if(mkEl)mkEl.value=wl.markup>=MIN_MARKUP?String(wl.markup):'';
+    if(prevMk.trim()&&Number(prevMk)<MIN_MARKUP)okToast=false;
+   }
    wl.pin=String($('#wlpin').value||'').replace(/\D/g,'').slice(0,4);
-   saveWl();mode();if(!prevMk.trim()||Number(prevMk)>=MIN_MARKUP)showToast('Настройки салона сохранены');return;
+   saveWl();mode();if(okToast)showToast('Настройки салона сохранены');return;
   }
   const gd=e.target.closest('[data-gendiz]');
   if(gd&&_optCreds){
@@ -2293,7 +2306,36 @@ function renderMarginBox(){
  const dc=$('#discchips');
  if(dc)dc.querySelectorAll('[data-dsc]').forEach(b=>b.classList.toggle('on',Number(b.dataset.dsc)===discPct));
  const a=sel().filter(hasPrice);
- if(!W||clientShow||!a.length){el.hidden=true;return}
+ if((!W&&!DIZ)||clientShow||!a.length){el.hidden=true;return}
+ if(DIZ){
+  const retSum=a.reduce((s,x)=>s+retPr(x)*qty[x.id],0);
+  const myPct=wl.dizDisc;
+  const myDscAmt=Math.round(retSum*myPct/100);
+  const myBuy=retSum-myDscAmt;
+  const cliDscAmt=discPct>0?Math.round(retSum*discPct/100):0;
+  const cliPay=retSum-cliDscAmt;
+  const prof=cliPay-myBuy;
+  const profPct=myPct-discPct;
+  const sign=prof>=0?'+':'−';
+  const negStyle=prof<0?' style="color:#ef4444"':'';
+  el.hidden=false;
+  el.innerHTML=
+   '<div class="mb-hd"><b>Расчёт выгоды</b><span class="mb-tag">Только для вас · не попадёт в КП</span></div>'+
+   '<div class="mb-grid">'+
+    '<div class="mb-cell"><small>Ваша закупка (−'+myPct+'%)</small><b>'+money(myBuy)+'</b>'+(myDscAmt>0?'<div class="mb-sub"><span class="mb-old">'+money(retSum)+'</span>−'+myPct+'% (−'+money(myDscAmt)+')</div>':'')+'</div>'+
+    '<div class="mb-cell"><small>'+(discPct>0?'Цена клиенту (−'+discPct+'%)':'Цена клиенту (розница)')+'</small><b>'+money(cliPay)+'</b>'+(cliDscAmt>0?'<div class="mb-sub"><span class="mb-old">'+money(retSum)+'</span>−'+discPct+'% (−'+money(cliDscAmt)+')</div>':'')+'</div>'+
+    '<div class="mb-cell prof"><small>Ваш заработок</small><b'+negStyle+'>'+sign+money(Math.abs(prof))+' ('+(profPct>=0?'':'−')+Math.abs(profPct)+'%)</b></div>'+
+   '</div>'+
+   '<div class="mb-mkrow">'+
+    '<label for="mbdd">Ваша скидка от розницы, %:</label>'+
+    '<input id="mbdd" type="number" inputmode="numeric" min="0" max="40" step="1" value="'+myPct+'">'+
+    '<button type="button" class="mb-chip'+(myPct===5?' on':'')+'" data-dd="5">5%</button>'+
+    '<button type="button" class="mb-chip'+(myPct===10?' on':'')+'" data-dd="10">10%</button>'+
+    '<button type="button" class="mb-chip'+(myPct===12?' on':'')+'" data-dd="12">12%</button>'+
+    '<button type="button" class="mb-chip'+(myPct===15?' on':'')+'" data-dd="15">15%</button>'+
+   '</div>';
+  return;
+ }
  const optRaw=a.reduce((s,x)=>s+(optPr(x)||retPr(x))*qty[x.id],0);
  const dscAmt=discPct>0?Math.round(optRaw*discPct/100):0;
  const optNet=optRaw-dscAmt;
@@ -2323,9 +2365,16 @@ function renderMarginBox(){
 if($('#discchips'))$('#discchips').onclick=e=>{
  const b=e.target.closest('[data-dsc]');if(!b||!isLogged())return;
  setDisc(b.dataset.dsc);$('#disc').value=discPct||'';updateSum();bar();wa();
- showToast(discPct?'Персональная скидка на корзину: −'+discPct+'%':'Скидка сброшена');
+ showToast(discPct?(DIZ?'Скидка клиенту: −'+discPct+'%':'Персональная скидка на корзину: −'+discPct+'%'):'Скидка сброшена');
 };
 $('#marginbox').onclick=e=>{
+ const bd=e.target.closest('[data-dd]');
+ if(bd){
+  wl.dizDisc=Math.max(0,Math.min(40,Math.round(Number(bd.dataset.dd)||0)));
+  saveWl();renderMarginBox();
+  showToast('Ваша скидка от розницы: '+wl.dizDisc+'%');
+  return;
+ }
  const b=e.target.closest('[data-mk]');if(!b)return;
  const v=Number(b.dataset.mk)||0;
  wl.markup=v===0?0:normMarkup(v,true);
@@ -2333,6 +2382,12 @@ $('#marginbox').onclick=e=>{
  showToast(wl.markup?'Наценка для клиента: +'+wl.markup+'%':'Цена для клиента: розница каталога');
 };
 $('#marginbox').onchange=e=>{
+ if(e.target&&e.target.id==='mbdd'){
+  wl.dizDisc=Math.max(0,Math.min(40,Math.round(Number(e.target.value)||0)));
+  saveWl();renderMarginBox();
+  showToast('Ваша скидка от розницы: '+wl.dizDisc+'%');
+  return;
+ }
  if(e.target&&e.target.id==='mbmk'){
   const prev=String(e.target.value||'').trim();
   wl.markup=normMarkup(prev,true);
@@ -2455,7 +2510,7 @@ async function makeOffer(o){
  const wh=kpMode==='1'&&!clientShow&&!!W;
  const kpPrice=x=>{if(!hasPrice(x))return 0;if(wh)return optPr(x)||retPr(x);if(kpMode==='2'&&W&&wl.markup>0&&optPr(x)>0)return Math.round(optPr(x)*(1+wl.markup/100)/100)*100;return retPr(x)};
  const kpSub=a.reduce((s,x)=>s+kpPrice(x)*qty[x.id],0);
- const kpDsc=wh?Math.round(kpSub*discPct/100):0;
+ const kpDsc=(wh||DIZ)?Math.round(kpSub*discPct/100):0;
  const kpTot=kpSub-kpDsc;
  const doc=new jsPDF({unit:'mm',format:'a4'}),L=14,R=196,AC=[11,87,208],GR=[90,101,114],date=new Date().toLocaleDateString('ru-RU');
  doc.addFileToVFS('pf-r.ttf',FONTS[0]);doc.addFont('pf-r.ttf','PF','normal');
