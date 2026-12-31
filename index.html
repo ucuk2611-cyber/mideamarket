@@ -1117,7 +1117,9 @@ function itemMaxDisc(x){
 }
 function itemDiscPct(x){
  if(!isAuth()||!x)return 0;
- const raw=Math.max(0,Math.min(50,Math.round(Number(itemDisc[x.id])||0)));
+ const hasOwn=Object.prototype.hasOwnProperty.call(itemDisc,x.id);
+ const baseVal=hasOwn?Number(itemDisc[x.id]):(!MGR&&!DIZ&&W&&wl.optDisc>0?wl.optDisc:0);
+ const raw=Math.max(0,Math.min(50,Math.round(baseVal||0)));
  if(MGR)return raw;
  return Math.min(raw,itemMaxDisc(x));
 }
@@ -1130,7 +1132,7 @@ function setItemDisc(id,val,warn){
   n=lim;
   if(warn)showToast(lim===0?'На эту модель фиксированная цена (без скидки)':'Макс. скидка на эту модель — '+lim+'%');
  }
- if(n>0)itemDisc[id]=n;else delete itemDisc[id];
+ if(n>0||(!MGR&&!DIZ&&W&&wl.optDisc>0))itemDisc[id]=n;else delete itemDisc[id];
  syncActiveProject();
 }
 function applyBulkDisc(val){
@@ -1141,7 +1143,7 @@ function applyBulkDisc(val){
   const lim=itemMaxDisc(x);
   let n=discPct;
   if(!MGR&&n>lim){n=lim;capped++}
-  if(n>0)itemDisc[x.id]=n;else delete itemDisc[x.id];
+  if(n>0||(!MGR&&!DIZ&&W&&wl.optDisc>0))itemDisc[x.id]=n;else delete itemDisc[x.id];
  });
  keepDisc();
  if(capped>0&&discPct>0)showToast('Применено с учётом лимитов маржи ('+capped+' поз. ограничено)');
@@ -1155,16 +1157,18 @@ function normMarkup(raw,warn){
  if(!Number.isFinite(n)||n<MIN_MARKUP){if(warn)showToast('Минимальная наценка — '+MIN_MARKUP+'%');return MIN_MARKUP}
  return Math.min(200,n);
 }
-let wl={brand:'',phone:'',markup:0,dizDisc:10,pin:''};
+let wl={brand:'',phone:'',markup:0,optDisc:0,dizDisc:10,pin:''};
 try{
  const rwl=JSON.parse(localStorage.getItem('elicor_wl_v1')||'null');
  if(rwl&&typeof rwl==='object'){
   const mkRaw=Number(rwl.markup)||0;
+  const odRaw=Number(rwl.optDisc)||0;
   const ddRaw=rwl.dizDisc==null?10:Number(rwl.dizDisc);
   wl={
    brand:String(rwl.brand||'').trim().slice(0,42),
    phone:String(rwl.phone||'').trim().slice(0,32),
    markup:mkRaw>0?Math.max(MIN_MARKUP,Math.min(200,Math.round(mkRaw))):0,
+   optDisc:Math.max(0,Math.min(30,Math.round(odRaw))),
    dizDisc:Math.max(0,Math.min(40,Math.round(Number.isFinite(ddRaw)?ddRaw:10))),
    pin:String(rwl.pin||'').replace(/\D/g,'').slice(0,4)
   };
@@ -1333,7 +1337,8 @@ function openPartnerModal(){
  }else{
   const rateField=DIZ
    ?'<div class="acc-fld"><label for="wldizdisc">Моя скидка от розницы, %</label><input id="wldizdisc" type="number" inputmode="numeric" min="0" max="40" step="1" placeholder="10" value="'+wl.dizDisc+'"></div>'
-   :'<div class="acc-fld"><label for="wlmarkup">Наценка к опту, % (мин. 15%, пусто = розница)</label><input id="wlmarkup" type="number" inputmode="numeric" min="15" max="200" step="1" placeholder="от 15" value="'+(wl.markup>=MIN_MARKUP?wl.markup:'')+'"></div>';
+   :'<div class="acc-fld"><label for="wloptdisc">Персональная скидка с опта, %</label><input id="wloptdisc" type="number" inputmode="numeric" min="0" max="30" step="1" placeholder="0" value="'+(wl.optDisc||'')+'"></div>'+
+    '<div class="acc-fld"><label for="wlmarkup">Наценка к опту, % (мин. 15%, пусто = розница)</label><input id="wlmarkup" type="number" inputmode="numeric" min="15" max="200" step="1" placeholder="от 15" value="'+(wl.markup>=MIN_MARKUP?wl.markup:'')+'"></div>';
   m.innerHTML='<div class="mod-box wide" role="dialog" aria-modal="true" style="max-width:460px">'+
    '<div class="mod-hd"><div><b>Кабинет партнёра</b><div class="mod-sub">Вход: '+esc(role)+(STOCK_DATE?' · Остатки: '+esc(STOCK_DATE):'')+'</div></div><button type="button" class="mod-btn" data-accx style="padding:6px 11px;font-size:18px;line-height:1" aria-label="Закрыть">×</button></div>'+
    '<div class="mod-bd" style="display:flex;flex-direction:column;gap:12px">'+
@@ -1365,6 +1370,11 @@ function openPartnerModal(){
     wl.dizDisc=Math.max(0,Math.min(40,Math.round(Number(ddEl?ddEl.value:10)||0)));
     if(ddEl)ddEl.value=String(wl.dizDisc);
    }else{
+    const odEl=$('#wloptdisc');
+    const prevOd=wl.optDisc;
+    wl.optDisc=Math.max(0,Math.min(30,Math.round(Number(odEl?odEl.value:0)||0)));
+    if(odEl)odEl.value=wl.optDisc?String(wl.optDisc):'';
+    if(wl.optDisc!==prevOd){itemDisc={};syncActiveProject()}
     const mkEl=$('#wlmarkup'),prevMk=mkEl?mkEl.value:'';
     wl.markup=normMarkup(prevMk,true);
     if(mkEl)mkEl.value=wl.markup>=MIN_MARKUP?String(wl.markup):'';
