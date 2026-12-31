@@ -20,12 +20,24 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Магазин Elicor">
-<meta name="theme-color" content="#e2ecfa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1317" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0f1317">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-elicor.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4">
 <link rel="manifest" href="manifest.json?v=4">
 <link rel="preload" as="font" type="font/woff2" href="fonts/manrope-800-latin.woff2" crossorigin>
+<script>try{var _t=localStorage.getItem('elicor_theme');document.documentElement.setAttribute('data-theme',_t==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116578107', 'ym');
+
+    ym(116578107, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<!-- /Yandex.Metrika counter -->
 <style>
 @font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/manrope-400-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/manrope-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -533,7 +545,85 @@ html:has(.mod-ov:not([hidden])),body:has(.mod-ov:not([hidden])){overflow:hidden}
 @keyframes spIn{to{opacity:1;transform:scale(1)}}
 @keyframes spShine{0%{background-position:120% 0}100%{background-position:-60% 0}}
 @keyframes spLine{to{width:min(220px,56vw)}}
-a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile{text-decoration:none;box-sizing:border-box}
+a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-decoration:none;box-sizing:border-box}
+.builder-banner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;margin-top:10px;padding:15px 16px;border-radius:16px;border:1.5px solid var(--hero-ln);background:radial-gradient(circle at 12% 50%,rgba(59,130,246,.22),transparent 52%),var(--hero-bg);color:var(--ink);box-shadow:0 6px 22px rgba(26,95,214,.14),inset 0 1px 0 rgba(255,255,255,.22);cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.builder-banner::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,rgba(96,165,250,.85),transparent);pointer-events:none}
+.builder-banner:hover{border-color:var(--ac);box-shadow:0 10px 28px rgba(26,95,214,.24);transform:translateY(-1px)}
+.builder-banner:active{transform:scale(.99)}
+.bb-left{display:flex;align-items:center;gap:13px;min-width:0;flex:1}
+.bb-ico{width:46px;height:46px;border-radius:13px;flex:0 0 46px;display:flex;align-items:center;justify-content:center;background:var(--btn-bg);color:var(--on);font-size:21px;font-weight:800;box-shadow:0 4px 14px rgba(26,95,214,.32)}
+.bb-txt{min-width:0;display:flex;flex-direction:column;gap:3px}
+.bb-txt b{font-size:16.5px;font-weight:800;line-height:1.2;color:var(--ink)}
+.bb-txt span{font-size:12.5px;color:var(--mut);line-height:1.3}
+.bb-cta{flex:none;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:11px;background:var(--btn-bg);color:var(--on);font-size:13.5px;font-weight:800;white-space:nowrap;box-shadow:0 3px 12px rgba(26,95,214,.25)}
+@media (max-width:520px){.builder-banner{padding:13px 13px;gap:10px}.bb-ico{width:40px;height:40px;flex:0 0 40px;font-size:18px;border-radius:11px}.bb-txt b{font-size:15px}.bb-txt span{font-size:12px}.bb-cta{padding:9px 12px;font-size:12.5px}}
+@media (min-width:900px){.builder-banner{margin-top:14px;padding:18px 24px}.bb-txt b{font-size:20px}.bb-txt span{font-size:13.5px}.bb-cta{padding:11px 22px;font-size:14.5px}}
+#builder{max-width:1320px;margin:0 auto;padding:12px 12px 104px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
+@media (min-width:900px){#builder{padding:18px 20px 112px;gap:18px}}
+.bld-top{background:var(--card-bg);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--card-sh)}
+.bld-top-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bld-top h2{margin:0;font-size:19px;font-weight:800;color:var(--ink);line-height:1.2}
+.bld-top p{margin:3px 0 0;font-size:12.5px;color:var(--mut);line-height:1.35}
+.bld-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:680px){.bld-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media (min-width:1120px){.bld-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.bld-slot{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--card-bg);border:1.5px solid var(--ln);border-radius:16px;padding:14px;box-shadow:var(--card-sh);transition:border-color .15s,box-shadow .15s,transform .15s;min-width:0}
+.bld-slot.empty{border-style:dashed;cursor:pointer}
+.bld-slot.empty:hover{border-color:var(--ac);box-shadow:var(--card-sh-hv);transform:translateY(-1px)}
+.bld-slot.filled{border-color:rgba(110,160,255,.55)}
+.bld-shd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bld-cat{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.bld-num{width:24px;height:24px;border-radius:8px;background:var(--acs);color:var(--ac);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.bld-slot.filled .bld-num{background:#16a34a;color:#fff}
+.bld-cat b{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bld-x{appearance:none;border:1px solid var(--ln);background:var(--sf);color:var(--mut);width:28px;height:28px;border-radius:8px;font-size:17px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;transition:.14s}
+.bld-x:hover{border-color:#dc2626;color:#dc2626;background:rgba(220,38,38,.08)}
+.bld-empty-bd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--ln);margin-top:auto}
+.bld-empty-bd span{font-size:12.5px;color:var(--mut);font-weight:600}
+.bld-pickbtn{appearance:none;border:0;background:var(--btn-bg);color:var(--on);font:inherit;font-size:13px;font-weight:800;padding:8px 13px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.bld-item{display:flex;gap:12px;align-items:flex-start}
+.bld-item img{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:11px;padding:5px;border:1px solid var(--ln);flex:0 0 84px;cursor:zoom-in;box-sizing:border-box}
+.bld-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.bld-name{font-size:14px;font-weight:800;line-height:1.25;color:var(--ink);cursor:pointer;text-decoration:none;display:block}
+.bld-name:hover{color:var(--ac);text-decoration:underline;text-underline-offset:2px}
+.bld-meta{font-size:12px;color:var(--mut)}
+.bld-pr{font-size:16.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);margin-top:2px}
+.bld-pr.req{font-size:13px;color:var(--mut);font-weight:600}
+.bld-sfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;border-top:1px dashed var(--ln)}
+.bld-sacts{display:flex;gap:6px}
+.bld-smbtn{appearance:none;border:1px solid var(--ln);background:var(--pill-bg);color:var(--ink);font:inherit;font-size:12px;font-weight:700;padding:6px 10px;border-radius:9px;cursor:pointer}
+.bld-smbtn:hover{border-color:var(--ac);color:var(--ac)}
+.bld-addrow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:2px 0}
+.bld-addlbl{font-size:12.5px;font-weight:700;color:var(--mut);margin-right:2px}
+.bld-addchip{appearance:none;border:1px dashed var(--ln);background:var(--sf);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:.14s}
+.bld-addchip:hover{border-color:var(--ac);color:var(--ac);border-style:solid}
+.bld-sum{background:var(--card-bg);border:1.5px solid var(--hero-ln);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 26px rgba(26,95,214,.14)}
+.bld-sum-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.bld-thumbs{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.bld-thumbs img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;border:1px solid var(--ln);box-sizing:border-box}
+.bld-sum-tot{display:flex;flex-direction:column}
+.bld-sum-tot small{font-size:12px;color:var(--mut);font-weight:700}
+.bld-sum-tot b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.15}
+.bld-sum-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bp-flt{display:flex;flex-direction:column;gap:8px;padding:10px 14px;border-bottom:1px solid var(--ln);background:var(--bg)}
+.bp-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.bp-row input,.bp-row select{padding:8px 10px;font-size:13px;font-weight:600;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-family:inherit;box-sizing:border-box}
+.bp-row input{flex:1;min-width:150px}
+.bp-row select{flex:0 1 auto;min-width:120px}
+.bp-subchips{display:flex;gap:6px;flex-wrap:wrap}
+.bp-list{display:grid;grid-template-columns:1fr;gap:10px;padding:12px 14px;overflow:auto;overscroll-behavior:contain;flex:1}
+@media (min-width:680px){.bp-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.bp-card{display:flex;gap:11px;align-items:flex-start;background:var(--bg);border:1.5px solid var(--ln);border-radius:14px;padding:10px;transition:border-color .14s}
+.bp-card.cur{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.bp-card img{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:10px;padding:4px;border:1px solid rgba(128,128,128,.16);flex:0 0 84px;cursor:zoom-in;box-sizing:border-box}
+.bp-cbody{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.bp-cname{font-size:13.5px;font-weight:800;line-height:1.25;color:var(--ink);cursor:pointer;word-break:break-word}
+.bp-cname:hover{color:var(--ac);text-decoration:underline}
+.bp-cmeta{font-size:11.5px;color:var(--mut);line-height:1.25}
+.bp-cfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+.bp-cpr{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.bp-cbtn{appearance:none;border:0;background:var(--btn-bg);color:var(--on);font:inherit;font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.bp-cbtn.cur{background:#16a34a;color:#fff}
 @media (min-width:900px){
   header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:16px;padding:12px 24px 12px}
   .brand-row{grid-column:2;grid-row:1;margin:0}
@@ -548,6 +638,7 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile{text-decoration:none;bo
 </style>
 </head>
 <body>
+<noscript><div><img src="https://mc.yandex.ru/watch/116578107" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <div id="splash" aria-hidden="true"><div class="sp-logo">ELICOR</div><div class="sp-line"></div></div>
 <script>try{if(sessionStorage.getItem('elicor_skip_splash')==='1'||(location.hash&&location.hash.length>1)){sessionStorage.removeItem('elicor_skip_splash');document.getElementById('splash').remove()}}catch(e){}</script>
 <header>
@@ -622,6 +713,7 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile{text-decoration:none;bo
 </div>
 <main id="list"></main>
 <section id="sets" hidden></section>
+<section id="builder" hidden></section>
 <div id="toast"></div>
 <div id="cmpbar" hidden><button type="button" id="cmpopen">⚖ Сравнить (<span id="cmpcnt">0</span>)</button><button type="button" class="cmpx" id="cmpclr" aria-label="Очистить сравнение" title="Очистить">×</button></div>
 <button id="topbtn" type="button" aria-label="Наверх" title="Наверх">↑</button>
@@ -804,6 +896,7 @@ function curNavState(extra){return Object.assign({v:view,b:brand,g:grp,f:firm,q:
 function navHash(st){
  if(st.ord)return '#order';
  if(st.v==='sets')return '#sets';
+ if(st.v==='builder')return '#builder';
  if(st.v==='home'&&!st.q)return '#';
  const p=new URLSearchParams();
  if(st.sa)p.set('all','1');else p.set('s',st.b);
@@ -814,6 +907,7 @@ function navHash(st){
 }
 function hrefFor(sec,g,f){
  if(sec==='__sets')return '#sets';
+ if(sec==='__builder')return '#builder';
  const p=new URLSearchParams();
  p.set('s',sec);
  if(g&&g!=='Все')p.set('g',g);
@@ -826,6 +920,7 @@ function pushNav(extra){
  const st=curNavState(extra);
  navDepth++;
  try{history.pushState(st,'',navHash(st))}catch(e){}
+ try{if(window.ym)ym(116578107,'hit',location.href,{title:document.title})}catch(e){}
 }
 function replaceNav(extra){
  const st=curNavState(extra);
@@ -835,6 +930,7 @@ function parseHash(){
  const h=(location.hash||'').replace(/^#/,'');
  if(!h)return null;
  if(h==='order')return {v:'home',b:brand,g:'Все',f:'Все',q:'',sa:false,ord:true,pick:false,lb:false};
+ if(h==='builder')return {v:'builder',b:brand,g:'Все',f:'Все',q:'',sa:false,ord:false,pick:false,lb:false};
  if(h==='sets'||h.startsWith('sets&')){
   const sp=new URLSearchParams(h.includes('&')?h.slice(h.indexOf('&')+1):'');
   if(sp.get('set'))pendingSetId=sp.get('set');
@@ -1291,9 +1387,12 @@ function renderHome(){
  const news=D.items.filter(x=>x.n).slice(0,8);
  const setThumbs=SETS.slice(0,1).flatMap(s=>(s.items||[]).slice(0,3).map(id=>byId[id]&&byId[id].i).filter(Boolean));
  const setsTile=SETS.length?'<a href="#sets" class="htile-big sets-tile" data-opensets="1"><div><b>Готовые комплекты</b><span class="hsub">'+SETS.length+' '+plural(SETS.length,'подборка','подборки','подборок')+' · в едином стиле</span></div>'+(setThumbs.length?'<div class="sets-mini">'+setThumbs.map(u=>'<img src="'+esc(u)+'" alt="" loading="lazy">').join('')+'</div>':'')+'</a>':'';
+ const bldPicked=builderPickedItems();
+ const bldSub=bldPicked.length?('Собрано '+bldPicked.length+' '+plural(bldPicked.length,'модель','модели','моделей')+' · '+builderSumText(bldPicked)+' — продолжить'):'Духовка, варочная, вытяжка, СВЧ, посудомойка, холодильник — соберите в одном стиле';
+ const builderBanner='<a href="#builder" class="builder-banner" data-openbuilder="1"><div class="bb-left"><div class="bb-ico">✦</div><div class="bb-txt"><b>Подобрать свой комплект</b><span>'+esc(bldSub)+'</span></div></div><span class="bb-cta">'+(bldPicked.length?'Открыть →':'Собрать →')+'</span></a>';
  const contactCard='<footer class="hfooter"><div class="hf-top"><div class="hf-brand"><span class="hf-logo">ELICOR</span><span>Встраиваемая техника, кухонные мойки, смесители и готовые комплекты</span></div><div class="hcontact-acts"><a class="tel-btn" href="tel:+79896656959">+7 989 665-69-59</a>'+(WA?'<a class="wa-btn" href="https://wa.me/'+esc(WA)+'?text='+encodeURIComponent('Здравствуйте! Подскажите, пожалуйста, по каталогу ELICOR.')+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26C2.16 6.45 6.6 2 12.06 2c2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>WhatsApp</a>':'')+'</div></div><div class="hf-legal">Информация на сайте носит справочный характер и не является публичной офертой (ст. 437 ГК РФ). Актуальные цены, характеристики и наличие уточняйте у менеджера.</div></footer>';
  $('#home').innerHTML=
-  '<div><div class="hhero">'+secTiles+setsTile+'</div></div>'+
+  '<div><div class="hhero">'+secTiles+setsTile+'</div>'+builderBanner+'</div>'+
   (catTiles?'<div><div class="hsec-t">Категории <span>'+catMap.size+'</span></div><div class="hgrid">'+catTiles+'</div></div>':'')+
   (brandChips?'<div><div class="hsec-t">Бренды</div><div class="hbrands">'+brandChips+'</div></div>':'')+
   (news.length?'<div><div class="hsec-new"><b><i class="ndot"></i>Новинки</b><span>'+news.length+'</span></div><div class="hnew">'+news.map(row).join('')+'</div></div>':'')+
@@ -1352,12 +1451,261 @@ function renderSets(){
   }
  }
 }
+// Custom Set Builder ("Подобрать свой комплект")
+const BUILDER_CATS=[
+ {id:'oven',name:'Духовой шкаф',groups:['Духовые шкафы'],def:true},
+ {id:'hob',name:'Варочная панель',groups:['Газовые варочные панели','Индукционные варочные панели','Электрические варочные панели'],def:true,subtabs:['Газовые варочные панели','Индукционные варочные панели','Электрические варочные панели']},
+ {id:'hood',name:'Вытяжка',groups:['Вытяжки'],def:true},
+ {id:'mw',name:'Микроволновая печь',groups:['Микроволновые печи'],def:true},
+ {id:'dw',name:'Посудомоечная машина',groups:['Посудомоечные машины'],def:true},
+ {id:'fridge',name:'Холодильник',groups:['Холодильники'],def:true},
+ {id:'sink',name:'Кухонная мойка',sec:'sinks',def:false},
+ {id:'faucet',name:'Смеситель',groups:['Смесители'],def:false},
+ {id:'wash',name:'Стиральная / сушильная',groups:['Стиральные и сушильные машины'],def:false}
+];
+const BUILDER_DEFAULT_SLOTS=BUILDER_CATS.filter(c=>c.def).map(c=>c.id);
+let bldSlots=[...BUILDER_DEFAULT_SLOTS],bldSel={},bldColor='',bldOnlyStock=false;
+try{
+ const sb=JSON.parse(localStorage.getItem('elicor_builder_v1')||'null');
+ if(sb&&Array.isArray(sb.slots)&&sb.slots.length)bldSlots=sb.slots.filter(id=>BUILDER_CATS.some(c=>c.id===id));
+ if(sb&&sb.sel&&typeof sb.sel==='object')bldSel=sb.sel;
+ if(sb&&typeof sb.col==='string')bldColor=sb.col;
+ if(sb&&typeof sb.stk==='boolean')bldOnlyStock=sb.stk;
+}catch(e){}
+function saveBuilder(){try{localStorage.setItem('elicor_builder_v1',JSON.stringify({slots:bldSlots,sel:bldSel,col:bldColor,stk:bldOnlyStock}))}catch(e){}}
+function builderCatItems(cat){
+ if(!cat)return [];
+ return D.items.filter(x=>cat.sec?itemSec(x)===cat.sec:(cat.groups||[]).includes(x.g));
+}
+function builderPickedItems(){
+ return bldSlots.map(sid=>{
+  const id=bldSel[sid];if(!id||!byId[id])return null;
+  const x=byId[id];return x.v?variant(x):x;
+ }).filter(Boolean);
+}
+function builderSumText(objs){
+ let sum=0,req=0;
+ objs.forEach(v=>{if(hasPrice(v))sum+=pr(v);else req++});
+ return sum===0&&req>0?'По запросу':money(sum)+(req>0?' + запрос':'');
+}
+function openBuilder(){
+ view='builder';searchAll=false;qs='';$('#hs').value='';$('#s').value='';$('#hsclr').hidden=true;
+ draw();bar();pushNav({v:'builder'});window.scrollTo(0,0);
+}
+function renderBuilder(){
+ const el=$('#builder');if(!el)return;
+ const bColors=[
+  {k:'',lbl:'Любой цвет',hex:''},
+  {k:'черный',lbl:'Чёрный',hex:'#1e293b'},
+  {k:'белый',lbl:'Белый',hex:'#f8fafc'},
+  {k:'бежевый',lbl:'Бежевый',hex:'#e5d3b3'},
+  {k:'нержавейка',lbl:'Нержавейка',hex:'#cbd5e1'},
+  {k:'серый',lbl:'Серый',hex:'#94a3b8'}
+ ];
+ const topHtml='<div class="bld-top"><div class="bld-top-h"><div><h2>Подобрать свой комплект</h2><p>Нажмите на нужную категорию, чтобы выбрать модель. Лишние категории можно убрать крестиком ×</p></div></div>'+
+  '<div class="sets-filters" style="margin:0">'+
+   bColors.map(c=>'<button type="button" class="sfchip'+(bldColor===c.k?' on':'')+'" data-bcol="'+esc(c.k)+'">'+(c.hex?'<span class="sfdot" style="background:'+c.hex+'"></span>':'')+esc(c.lbl)+'</button>').join('')+
+   (STOCK?'<span class="sets-sep"></span><button type="button" class="sfchip stk'+(bldOnlyStock?' on':'')+'" data-bstk="1">Только в наличии</button>':'')+
+  '</div></div>';
+
+ const slotsHtml=bldSlots.map((sid,idx)=>{
+  const cat=BUILDER_CATS.find(c=>c.id===sid);if(!cat)return '';
+  const chosenId=bldSel[sid],chosen=chosenId&&byId[chosenId]?byId[chosenId]:null;
+  if(!chosen){
+   let avail=builderCatItems(cat);
+   if(bldColor)avail=avail.filter(x=>itemColors(x).some(c=>c.name.toLowerCase().includes(bldColor)));
+   if(bldOnlyStock&&STOCK)avail=avail.filter(x=>{const q=stockQty(x.v?variant(x):x);return q===null||q>0});
+   return '<div class="bld-slot empty" data-bpick="'+esc(sid)+'">'+
+    '<div class="bld-shd"><div class="bld-cat"><span class="bld-num">'+(idx+1)+'</span><b>'+esc(cat.name)+'</b></div><button type="button" class="bld-x" data-brmslot="'+esc(sid)+'" title="Убрать категорию" aria-label="Убрать категорию">×</button></div>'+
+    '<div class="bld-empty-bd"><span>'+modelCount(avail.length)+(bldColor?' · '+bldColor:'')+'</span><button type="button" class="bld-pickbtn" data-bpick="'+esc(sid)+'">Выбрать →</button></div>'+
+   '</div>';
+  }
+  const v=chosen.v?variant(chosen):chosen;
+  const hp=hasPrice(v);
+  return '<div class="bld-slot filled">'+
+   '<div class="bld-shd"><div class="bld-cat"><span class="bld-num">✓</span><b>'+esc(cat.name)+'</b></div><button type="button" class="bld-x" data-brmslot="'+esc(sid)+'" title="Убрать категорию" aria-label="Убрать категорию">×</button></div>'+
+   '<div class="bld-item">'+
+    (v.i?'<img src="'+esc(v.i)+'" alt="'+esc(v.m||chosen.m)+'" data-blb="'+esc(v.i)+'" data-blbt="'+esc(full(v)+' · '+priceText(v))+'">':'')+
+    '<div class="bld-info">'+
+     '<a href="#all=1&q='+encodeURIComponent(v.m||chosen.m)+'" class="bld-name" data-bqv="'+esc(chosen.id)+'">'+esc(full(v))+'</a>'+
+     '<div class="bld-meta">'+esc([chosen.f,v.c||chosen.c].filter(Boolean).join(' · '))+'</div>'+
+     '<div class="bld-pr'+(hp?'':' req')+'">'+esc(priceText(v))+'</div>'+
+     '<div>'+stockBadge(v)+'</div>'+
+    '</div>'+
+   '</div>'+
+   '<div class="bld-sfoot"><div class="bld-sacts"><button type="button" class="bld-smbtn" data-bpick="'+esc(sid)+'">Заменить</button><button type="button" class="bld-smbtn" data-bclr="'+esc(sid)+'">Очистить</button></div></div>'+
+  '</div>';
+ }).join('');
+
+ const unused=BUILDER_CATS.filter(c=>!bldSlots.includes(c.id));
+ const addRow=unused.length?'<div class="bld-addrow"><span class="bld-addlbl">Добавить категорию:</span>'+unused.map(c=>'<button type="button" class="bld-addchip" data-baddslot="'+esc(c.id)+'">+ '+esc(c.name)+'</button>').join('')+'</div>':'';
+
+ const picked=builderPickedItems();
+ const modeLbl=isLogged()&&useW?'Опт за ваш комплект':'Итого за ваш комплект';
+ const sumHtml='<div class="bld-sum"><div class="bld-sum-top">'+
+  '<div class="bld-sum-tot"><small>'+modeLbl+' · выбрано '+picked.length+' из '+bldSlots.length+'</small><b>'+(picked.length?builderSumText(picked):'0 ₽')+'</b></div>'+
+  (picked.length?'<div class="bld-thumbs">'+picked.map(v=>v.i?'<img src="'+esc(v.i)+'" alt="">':'').join('')+'</div>':'')+
+ '</div><div class="bld-sum-acts">'+
+  '<button type="button" class="set-add" id="bldaddcart"'+(picked.length?'':' disabled')+'>Добавить комплект в корзину</button>'+
+  '<button type="button" class="jbtn" id="bldjpg"'+(picked.length>=2?'':' disabled')+' style="height:42px;padding:0 14px">Скачать JPG</button>'+
+  '<button type="button" class="set-part" id="bldreset">Сбросить сборку</button>'+
+ '</div></div>';
+
+ el.innerHTML=topHtml+'<div class="bld-grid">'+slotsHtml+'</div>'+addRow+sumHtml;
+}
+function openBuilderPicker(slotId){
+ const cat=BUILDER_CATS.find(c=>c.id===slotId);if(!cat)return;
+ const allCat=builderCatItems(cat);
+ // Suggest dominant brand already picked in other slots
+ const usedBrands=bldSlots.filter(s=>s!==slotId&&bldSel[s]&&byId[bldSel[s]]).map(s=>byId[bldSel[s]].f).filter(Boolean);
+ const sugBrand=usedBrands.length?usedBrands[0]:'';
+ let subGrp='Все',fFirm='Все',fCol=bldColor,fSort='orig',fStk=bldOnlyStock,fQ='';
+ if(fCol){
+  const colsAll=availableColors(allCat);
+  const exact=colsAll.find(c=>c.name.toLowerCase()===fCol.toLowerCase())||colsAll.find(c=>c.name.toLowerCase().includes(fCol.toLowerCase()));
+  fCol=exact?exact.name:'';
+ }
+ const ov=document.createElement('div');
+ ov.className='mod-ov';
+ const renderModal=()=>{
+  let list=allCat;
+  if(subGrp!=='Все')list=list.filter(x=>x.g===subGrp);
+  if(fFirm!=='Все')list=list.filter(x=>x.f===fFirm);
+  if(fStk&&STOCK)list=list.filter(x=>{const q=stockQty(x.v?variant(x):x);return q===null||q>0});
+  if(fCol)list=list.filter(x=>itemColors(x).some(c=>c.name.toLowerCase()===fCol.toLowerCase()));
+  const toks=normSearch(fQ).split(' ').filter(Boolean);
+  if(toks.length){
+   list=list.filter(x=>{
+    const hay=normSearch(x.m+' '+x.t+' '+(x.f||'')+' '+(x.c||'')+' '+x.d);
+    const comp=hay.replace(/ /g,'');
+    return toks.every(t=>hay.includes(t)||comp.includes(t));
+   });
+  }
+  if(fSort==='pa')list=[...list].sort((a,b)=>itemPriceVal(a)-itemPriceVal(b));
+  else if(fSort==='pd')list=[...list].sort((a,b)=>{const px=itemPriceVal(a),py=itemPriceVal(b);if(px===Infinity&&py===Infinity)return 0;if(px===Infinity)return 1;if(py===Infinity)return -1;return py-px});
+
+  const firms=[...new Set(allCat.map(x=>x.f).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+  const cols=availableColors(subGrp==='Все'?allCat:allCat.filter(x=>x.g===subGrp));
+  const curId=bldSel[slotId]||'';
+
+  const subHtml=cat.subtabs?'<div class="bp-subchips"><button type="button" class="sfchip'+(subGrp==='Все'?' on':'')+'" data-bpsub="Все">Все панели</button>'+cat.subtabs.map(sg=>'<button type="button" class="sfchip'+(subGrp===sg?' on':'')+'" data-bpsub="'+esc(sg)+'">'+esc(sg.replace(' варочные панели',''))+'</button>').join('')+'</div>':'';
+  const cardsHtml=list.length?list.map(x=>{
+   const v=x.v?variant(x):x;
+   const isCur=curId===x.id;
+   const cs=itemColors(x);
+   const colLbl=cs.length?cs[0].name:(v.c||x.c||'');
+   return '<div class="bp-card'+(isCur?' cur':'')+'">'+
+    (v.i?'<img src="'+esc(v.i)+'" alt="'+esc(v.m||x.m)+'" data-bplb="'+esc(v.i)+'" data-bplbt="'+esc(full(v)+' · '+priceText(v))+'">':'')+
+    '<div class="bp-cbody">'+
+     '<div class="bp-cname" data-bpqv="'+esc(x.id)+'" title="Открыть характеристики">'+esc(full(v))+'</div>'+
+     '<div class="bp-cmeta">'+esc([x.f,colLbl].filter(Boolean).join(' · '))+'</div>'+
+     '<div>'+stockBadge(v)+'</div>'+
+     '<div class="bp-cfoot"><span class="bp-cpr">'+esc(priceText(v))+'</span><button type="button" class="bp-cbtn'+(isCur?' cur':'')+'" data-bpchoose="'+esc(x.id)+'">'+(isCur?'✓ Выбрано':'Выбрать')+'</button></div>'+
+    '</div></div>';
+  }).join(''):'<p style="padding:18px;color:var(--mut);grid-column:1/-1;text-align:center">По выбранным фильтрам моделей нет. Попробуйте сбросить цвет или бренд.</p>';
+
+  const box=ov.querySelector('.mod-box');
+  if(!box){
+   ov.innerHTML='<div class="mod-box cmp-box" role="dialog" aria-modal="true" style="height:min(86vh,780px)">'+
+    '<div class="mod-hd"><div><b>Выберите: '+esc(cat.name)+'</b><div class="mod-sub" id="bpcnt">Найдено: '+list.length+'</div></div><button type="button" class="mod-btn" data-bpx style="padding:6px 11px;font-size:18px;line-height:1" aria-label="Закрыть">×</button></div>'+
+    '<div class="bp-flt" id="bpflt">'+subHtml+
+     '<div class="bp-row">'+
+      '<input id="bpq" type="search" placeholder="Поиск по модели или названию…" value="'+esc(fQ)+'" autocomplete="off">'+
+      '<select id="bpfirm"><option value="Все">Все фирмы</option>'+firms.map(f=>'<option value="'+esc(f)+'"'+(f===fFirm?' selected':'')+'>'+esc(f)+'</option>').join('')+'</select>'+
+      '<select id="bpcol"><option value="">Любой цвет</option>'+cols.map(c=>'<option value="'+esc(c.name)+'"'+(c.name===fCol?' selected':'')+'>'+esc(c.name)+' ('+c.cnt+')</option>').join('')+'</select>'+
+      '<select id="bpsort"><option value="orig">По умолчанию</option><option value="pa">Сначала дешевле</option><option value="pd">Сначала дороже</option></select>'+
+      (STOCK?'<button type="button" class="sfchip stk'+(fStk?' on':'')+'" id="bpstk">В наличии</button>':'')+
+      (sugBrand&&firms.includes(sugBrand)?'<button type="button" class="sfchip'+(fFirm===sugBrand?' on':'')+'" id="bpsug">Как в комплекте: '+esc(sugBrand)+'</button>':'')+
+     '</div>'+
+    '</div>'+
+    '<div class="bp-list" id="bplist">'+cardsHtml+'</div>'+
+   '</div>';
+   ov.querySelector('#bpq').oninput=e=>{fQ=e.target.value;updateListOnly()};
+   ov.querySelector('#bpfirm').onchange=e=>{fFirm=e.target.value;updateListOnly()};
+   ov.querySelector('#bpcol').onchange=e=>{fCol=e.target.value;updateListOnly()};
+   ov.querySelector('#bpsort').onchange=e=>{fSort=e.target.value;updateListOnly()};
+   const bs=ov.querySelector('#bpstk');if(bs)bs.onclick=()=>{fStk=!fStk;bs.classList.toggle('on',fStk);updateListOnly()};
+   const bg=ov.querySelector('#bpsug');if(bg)bg.onclick=()=>{fFirm=fFirm===sugBrand?'Все':sugBrand;ov.querySelector('#bpfirm').value=fFirm;bg.classList.toggle('on',fFirm===sugBrand);updateListOnly()};
+  }else{
+   ov.querySelector('#bpcnt').textContent='Найдено: '+list.length;
+   ov.querySelector('#bplist').innerHTML=cardsHtml;
+   ov.querySelectorAll('[data-bpsub]').forEach(b=>b.classList.toggle('on',b.dataset.bpsub===subGrp));
+   const bg=ov.querySelector('#bpsug');if(bg)bg.classList.toggle('on',fFirm===sugBrand);
+  }
+ };
+ const updateListOnly=()=>renderModal();
+ const close=()=>{ov.remove();document.removeEventListener('keydown',onKey);if($('#pick').hidden&&$('#lb').hidden&&!document.querySelector('.mod-ov:not([hidden])'))document.body.classList.remove('locked')};
+ const onKey=ev=>{if(ev.key==='Escape'&&$('#lb').hidden&&document.querySelectorAll('.mod-ov').length===1)close()};
+ document.addEventListener('keydown',onKey);
+ document.body.classList.add('locked');
+ ov.onclick=ev=>{
+  if(ev.target===ov||ev.target.closest('[data-bpx]')){close();return}
+  const sub=ev.target.closest('[data-bpsub]');
+  if(sub){subGrp=sub.dataset.bpsub;renderModal();return}
+  const lb=ev.target.closest('[data-bplb]');
+  if(lb){openLb(lb.dataset.bplb,lb.dataset.bplbt||'');return}
+  const qv=ev.target.closest('[data-bpqv]');
+  if(qv){openQuickView(qv.dataset.bpqv);return}
+  const ch=ev.target.closest('[data-bpchoose]');
+  if(ch){
+   bldSel[slotId]=ch.dataset.bpchoose;
+   saveBuilder();close();renderBuilder();
+   showToast(cat.name+': выбрано');
+  }
+ };
+ renderModal();
+ document.body.appendChild(ov);
+}
+$('#builder').onclick=e=>{
+ const bc=e.target.closest('[data-bcol]');if(bc){bldColor=bc.dataset.bcol;saveBuilder();renderBuilder();return}
+ const bs=e.target.closest('[data-bstk]');if(bs){bldOnlyStock=!bldOnlyStock;saveBuilder();renderBuilder();return}
+ const rm=e.target.closest('[data-brmslot]');
+ if(rm){
+  const sid=rm.dataset.brmslot;
+  bldSlots=bldSlots.filter(s=>s!==sid);
+  delete bldSel[sid];
+  saveBuilder();renderBuilder();return;
+ }
+ const cl=e.target.closest('[data-bclr]');
+ if(cl){delete bldSel[cl.dataset.bclr];saveBuilder();renderBuilder();return}
+ const ad=e.target.closest('[data-baddslot]');
+ if(ad){
+  const sid=ad.dataset.baddslot;
+  if(!bldSlots.includes(sid))bldSlots.push(sid);
+  saveBuilder();renderBuilder();return;
+ }
+ const lb=e.target.closest('[data-blb]');if(lb){openLb(lb.dataset.blb,lb.dataset.blbt||'');return}
+ const qv=e.target.closest('[data-bqv]');if(qv){if(isNewTabClick(e))return;e.preventDefault();openQuickView(qv.dataset.bqv);return}
+ const pk=e.target.closest('[data-bpick]');if(pk){openBuilderPicker(pk.dataset.bpick);return}
+ if(e.target.closest('#bldreset')){
+  bldSlots=[...BUILDER_DEFAULT_SLOTS];bldSel={};bldColor='';bldOnlyStock=false;
+  saveBuilder();renderBuilder();showToast('Сборка сброшена');return;
+ }
+ if(e.target.closest('#bldjpg')){
+  const picked=builderPickedItems();if(picked.length<2)return;
+  const fakeSet={id:'custom',name:'Мой комплект техники',color:bldColor||'',items:picked.map(v=>v.id)};
+  exportSetJpg(fakeSet,$('#bldjpg'));return;
+ }
+ if(e.target.closest('#bldaddcart')){
+  const picked=builderPickedItems();if(!picked.length)return;
+  picked.forEach(v=>{qty[v.id]=(qty[v.id]||0)+1});
+  keep();bar();
+  showToast('Комплект добавлен в корзину: '+picked.length+' шт.');
+  return;
+ }
+};
 function openSets(){
  view='sets';searchAll=false;qs='';$('#hs').value='';$('#s').value='';$('#hsclr').hidden=true;
  $('#ctx').textContent='Готовые комплекты · '+SETS.length;
  draw();bar();pushNav({v:'sets'});window.scrollTo(0,0);
 }
 function draw(){
+ if(view==='builder'&&!qs.trim()){
+  $('#home').hidden=true;$('#list').hidden=true;$('#ltools').hidden=true;$('#sets').hidden=true;$('#ctxrow').hidden=false;$('#builder').hidden=false;
+  $('#ctx').textContent='Подобрать свой комплект';syncTitle();
+  renderBuilder();if(!$('#pick').hidden)setHint();return;
+ }
+ $('#builder').hidden=true;
  if(view==='sets'&&!qs.trim()){
   $('#home').hidden=true;$('#list').hidden=true;$('#ltools').hidden=true;$('#ctxrow').hidden=false;$('#sets').hidden=false;
   $('#ctx').textContent='Готовые комплекты · '+SETS.length;syncTitle();
@@ -1393,12 +1741,17 @@ $('#fdrawerx').onclick=closeFDrawer;
 $('#fapply').onclick=closeFDrawer;
 $('#fdrawer').onclick=e=>{if(e.target===$('#fdrawer'))closeFDrawer()};
 $('#freset').onclick=()=>{firm='Все';colFilter='';onlyFav=false;priceMin=0;priceMax=0;$('#pmin').value='';$('#pmax').value='';$('#favbtn').classList.remove('on');chips();draw();bar()};
-// Light/Dark Theme toggle
+// Light/Dark Theme toggle (dark by default for all new visitors)
 (function(){
  const root=document.documentElement,btn=$('#thmbtn');
- const isDarkNow=()=>root.dataset.theme==='dark'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);
- const sync=()=>{if(btn)btn.textContent=isDarkNow()?'☀':'🌙'};
- try{const sv=localStorage.getItem('elicor_theme');if(sv==='light'||sv==='dark')root.dataset.theme=sv}catch(e){}
+ const isDarkNow=()=>root.dataset.theme!=='light';
+ const sync=()=>{
+  const dk=isDarkNow();
+  if(btn)btn.textContent=dk?'☀':'🌙';
+  const mc=document.querySelector('meta[name="theme-color"]');
+  if(mc)mc.setAttribute('content',dk?'#0f1317':'#e2ecfa');
+ };
+ try{const sv=localStorage.getItem('elicor_theme');root.dataset.theme=sv==='light'?'light':'dark'}catch(e){root.dataset.theme='dark'}
  sync();
  if(btn)btn.onclick=()=>{const next=isDarkNow()?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('elicor_theme',next)}catch(e){}sync()};
 })();
@@ -1415,6 +1768,7 @@ const countFirm=f=>D.items.filter(x=>inSec(x)&&(grp==='Все'||x.g===grp)&&(f==
 const countSection=s=>D.items.filter(x=>itemSec(x)===s.id).length;
 function syncTitle(){
  if($('#ord').style.display==='block'){document.title='Мой заказ — ELICOR';return}
+ if(view==='builder'&&!qs.trim()){document.title='Подобрать свой комплект — ELICOR';return}
  if(view==='sets'&&!qs.trim()){document.title='Готовые комплекты — ELICOR';return}
  if(view==='home'&&!qs.trim()){document.title='ELICOR — Каталог встраиваемой техники';return}
  if(qs.trim()){document.title='Поиск: '+qs.trim()+' — ELICOR';return}
@@ -1436,7 +1790,7 @@ function renderCatalog(){
  $('#catback').hidden=catStep==='section';
  if(catStep==='section'){
   $('#pickh').textContent='Каталог';$('#catpath').textContent='Выберите раздел';
-  $('#catgrid').innerHTML=SECTIONS.map(s=>tileBtn(s.id,s.name,modelCount(countSection(s)),s.id===brand,'big',hrefFor(s.id))).join('')+(SETS.length?tileBtn('__sets','Готовые комплекты',SETS.length+' '+plural(SETS.length,'подборка','подборки','подборок'),view==='sets','big','#sets'):'');
+  $('#catgrid').innerHTML=SECTIONS.map(s=>tileBtn(s.id,s.name,modelCount(countSection(s)),s.id===brand,'big',hrefFor(s.id))).join('')+(SETS.length?tileBtn('__sets','Готовые комплекты',SETS.length+' '+plural(SETS.length,'подборка','подборки','подборок'),view==='sets','big','#sets'):'')+tileBtn('__builder','Подобрать свой комплект','Соберите технику по шагам',view==='builder','big','#builder');
  }else if(catStep==='firm'){
   $('#pickh').textContent='Фирма';$('#catpath').textContent=sec.name+(brand==='sinks'&&grp!=='Все'?' → '+grp:'')+' → выберите фирму';
   $('#catgrid').innerHTML=firmNames().map(f=>tileBtn(f,f,modelCount(countFirm(f)),f===firm,'',hrefFor(brand,grp,f))).join('');
@@ -1455,7 +1809,7 @@ $('#pickx').onclick=()=>navBackOr(()=>closeCatalog(false));
 $('#catshow').onclick=()=>closeCatalog(false);
 $('#catback').onclick=()=>{const ord=brand==='sinks'?['section','group','firm']:['section','firm','group'],i=ord.indexOf(catStep);if(i<=0)return;if(catStep==='firm')firm='Все';if(catStep==='group')grp='Все';catStep=ord[i-1];chips();draw();bar();renderCatalog()};
 $('#pick').onclick=e=>{if(e.target===$('#pick')){navBackOr(()=>closeCatalog(false));return}const b=e.target.closest('.tile');if(!b)return;if(isNewTabClick(e))return;e.preventDefault();const v=b.dataset.v;view='list';searchAll=false;
- if(catStep==='section'){if(v==='__sets'){closeCatalog(false);openSets();return}brand=v;firm='Все';grp='Все';qs='';$('#s').value='';$('#hs').value='';$('#hsclr').hidden=true;chips();draw();bar();catStep=brand==='sinks'?'group':'firm';renderCatalog()}
+ if(catStep==='section'){if(v==='__sets'){closeCatalog(false);openSets();return}if(v==='__builder'){closeCatalog(false);openBuilder();return}brand=v;firm='Все';grp='Все';qs='';$('#s').value='';$('#hs').value='';$('#hsclr').hidden=true;chips();draw();bar();catStep=brand==='sinks'?'group':'firm';renderCatalog()}
  else if(catStep==='firm'){firm=v;if(brand==='sinks'){closeCatalog(false);chips();draw();bar();pushNav();window.scrollTo(0,0)}else{grp='Все';chips();draw();bar();catStep='group';renderCatalog()}}
  else{grp=v;if(brand==='sinks'){firm='Все';chips();draw();bar();catStep='firm';renderCatalog()}else{closeCatalog(false);chips();draw();bar();pushNav();window.scrollTo(0,0)}}};
 $('#s').oninput=e=>{qs=e.target.value;$('#hs').value=qs;$('#hsclr').hidden=!qs;if(qs.trim())view='list';draw();setHint();ctx()};
@@ -1499,6 +1853,7 @@ function onItemClick(e){const r=e.target.closest('.it');if(!r)return;
  if(b){const v=x.v?variant(x):x;chg(v.id,+b.dataset.a)}else if(e.target.closest('.d'))e.target.closest('.d').classList.toggle('open')}
 $('#list').onclick=onItemClick;
 $('#home').onclick=e=>{
+ if(e.target.closest('[data-openbuilder]')){if(isNewTabClick(e))return;e.preventDefault();openBuilder();return}
  if(e.target.closest('[data-opensets]')){if(isNewTabClick(e))return;e.preventDefault();openSets();return}
  if(e.target.closest('.it')){onItemClick(e);return}
  const t=e.target.closest('[data-sec]');if(!t)return;
