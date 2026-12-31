@@ -230,7 +230,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .htile-big:active{transform:scale(.98)}
 .htile-big b{font-size:15px;font-weight:800;line-height:1.2;display:block;position:relative;z-index:1;overflow-wrap:anywhere}
 .htile-big .hsub{display:inline-block;font-size:11px;color:var(--mut);font-weight:700;margin-top:6px;padding:3px 8px;border-radius:999px;background:rgba(110,160,255,.13);position:relative;z-index:1}
-.htile-big img{width:62px;height:62px;object-fit:contain;border-radius:12px;background:#fff;align-self:flex-end;padding:4px;box-shadow:0 3px 10px rgba(15,23,42,.12);border:1px solid rgba(15,23,42,.06)}
+.htile-big img{width:66px;height:66px;object-fit:contain;border-radius:12px;background:#fff;align-self:flex-end;padding:4px;box-shadow:0 3px 10px rgba(15,23,42,.12);border:1px solid rgba(15,23,42,.06)}
 .hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
 .htile{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:13px;padding:9px;text-align:left;cursor:pointer;font:inherit;min-width:0;overflow:hidden;box-sizing:border-box;box-shadow:0 1px 4px rgba(16,24,40,.03)}
 .htile:hover{border-color:var(--ac)}
@@ -442,8 +442,8 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .htile-big.sets-tile:hover{border-color:#93c5fd;box-shadow:0 10px 28px rgba(11,87,208,.34)}
 .htile-big.sets-tile b{color:#fff;font-size:15.5px}
 .htile-big.sets-tile .hsub{color:#dbeafe;background:rgba(255,255,255,.15)}
-.sets-mini{display:grid;grid-template-columns:repeat(3,36px);gap:4px;flex:0 0 auto;align-self:flex-end}
-.sets-mini img{width:36px;height:36px;object-fit:contain;background:#fff;border-radius:8px;padding:2px;box-shadow:0 3px 8px rgba(0,0,0,.24)}
+.sets-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%;margin-top:2px}
+.sets-mini img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:9px;padding:3px;box-sizing:border-box;box-shadow:0 3px 8px rgba(0,0,0,.24)}
 .hsec-new{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(11,87,208,.16) 0%,rgba(110,160,255,.05) 100%);border:1px solid rgba(110,160,255,.35)}
 .hsec-new b{display:inline-flex;align-items:center;gap:7px;font-size:16.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
 .hsec-new .ndot{width:9px;height:9px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac)}
@@ -1095,10 +1095,11 @@ function renderListTools(){
 }
 function firstImg(arr){for(const x of arr){const v=x.v&&x.v[0];if(v&&v.i)return v.i;if(x.i)return x.i}return ''}
 function renderHome(){
+ const SEC_IMG={technika:'photos/50-mxf6a7zt.jpg',sinks:'photos/oute/t76050h.jpg',acc:'photos/fm-fm-5.jpg'};
  const secTiles=SECTIONS.map(s=>{
   const its=D.items.filter(x=>itemSec(x)===s.id);
   const fcnt=[...new Set(its.map(x=>x.f).filter(Boolean))].length;
-  const im=firstImg(its);
+  const im=SEC_IMG[s.id]||firstImg(its);
   return '<button type="button" class="htile-big" data-sec="'+esc(s.id)+'"><div><b>'+esc(s.name)+'</b><span class="hsub">'+modelCount(its.length)+(fcnt?' · '+fcnt+' '+plural(fcnt,'бренд','бренда','брендов'):'')+'</span></div>'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy">':'')+'</button>';
  }).join('');
  const catMap=new Map();
