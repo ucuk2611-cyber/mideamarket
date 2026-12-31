@@ -658,6 +658,11 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-d
 .mb-cell{background:var(--sf);border:1px solid var(--ln);border-radius:11px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
 .mb-cell small{font-size:11px;color:var(--mut);font-weight:600}
 .mb-cell b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.mb-cell .mb-sub{font-size:11px;color:#16a34a;font-weight:700;margin-top:1px}
+:root[data-theme="dark"] .mb-cell .mb-sub{color:#4ade80}
+.mb-cell .mb-old{text-decoration:line-through;color:var(--mut);font-weight:600;margin-right:4px}
+.dsc{flex-wrap:wrap;gap:6px}
+.dsc-chips{display:flex;align-items:center;gap:5px;flex-wrap:wrap;width:100%;margin-top:2px}
 .mb-cell.prof{border-color:rgba(34,197,94,.42);background:rgba(22,163,74,.09)}
 .mb-cell.prof b{color:#15803d}
 :root[data-theme="dark"] .mb-cell.prof b{color:#4ade80}
@@ -775,8 +780,8 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-d
 <div class="top"><h1>Ваш заказ</h1><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="lg" id="ordpx" hidden></button><button class="lg del" id="clr">Очистить корзину</button></div></div>
 <div id="projbar" class="proj-bar" hidden></div>
 <div id="lines"></div>
+<div class="dsc" id="discrow" hidden><label for="disc">Персональная скидка на корзину, %</label><input id="disc" type="number" inputmode="numeric" min="0" max="50" step="1" placeholder="0" autocomplete="off"><div class="dsc-chips" id="discchips"><button type="button" class="mb-chip" data-dsc="0">0%</button><button type="button" class="mb-chip" data-dsc="3">−3%</button><button type="button" class="mb-chip" data-dsc="5">−5%</button><button type="button" class="mb-chip" data-dsc="7">−7%</button><button type="button" class="mb-chip" data-dsc="10">−10%</button></div></div>
 <div id="marginbox" class="margin-box" hidden></div>
-<div class="dsc" id="discrow" hidden><label for="disc">Скидка, %</label><input id="disc" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="0" autocomplete="off"></div>
 <textarea id="cm" rows="2" placeholder="Комментарий к заказу (необязательно)"></textarea>
 <div class="acts">
 <button class="btn" id="kp" hidden>Предложение для клиента (PDF)</button>
@@ -1061,14 +1066,23 @@ function syncActiveProject(){
 }
 const keep=()=>{try{localStorage.setItem('midea_q',JSON.stringify(qty))}catch(e){}syncActiveProject()};
 // === White-label & Client Show Mode (Feature 1 & 2) ===
+const MIN_MARKUP=15;
+function normMarkup(raw,warn){
+ const s=String(raw==null?'':raw).trim();
+ if(!s)return 0;
+ const n=Math.round(Number(s));
+ if(!Number.isFinite(n)||n<MIN_MARKUP){if(warn)showToast('Минимальная наценка — '+MIN_MARKUP+'%');return MIN_MARKUP}
+ return Math.min(200,n);
+}
 let wl={brand:'',phone:'',markup:0,pin:''};
 try{
  const rwl=JSON.parse(localStorage.getItem('elicor_wl_v1')||'null');
  if(rwl&&typeof rwl==='object'){
+  const mkRaw=Number(rwl.markup)||0;
   wl={
    brand:String(rwl.brand||'').trim().slice(0,42),
    phone:String(rwl.phone||'').trim().slice(0,32),
-   markup:Math.max(0,Math.min(200,Math.round(Number(rwl.markup)||0))),
+   markup:mkRaw>0?Math.max(MIN_MARKUP,Math.min(200,Math.round(mkRaw))):0,
    pin:String(rwl.pin||'').replace(/\D/g,'').slice(0,4)
   };
  }
@@ -1088,10 +1102,10 @@ const showSupplierContacts=()=>(!!W||MGR)&&!DIZ&&!clientShow;
 const hideElicor=()=>DIZ||clientShow;
 let discPct=0;try{discPct=Math.max(0,Math.min(100,Math.round(Number(activeProj().discPct!=null?activeProj().discPct:localStorage.getItem('midea_disc_pct'))||0)))}catch(e){}
 try{localStorage.removeItem('midea_disc')}catch(e){}
-const discount=()=>isLogged()?Math.round(subtotal()*discPct/100):0;
+const discount=()=>wholesale()?Math.round(subtotal()*discPct/100):0;
 const total=()=>subtotal()-discount();
 const keepDisc=()=>{try{if(discPct)localStorage.setItem('midea_disc_pct',String(discPct));else localStorage.removeItem('midea_disc_pct')}catch(e){}syncActiveProject()};
-function setDisc(v){if(!isLogged())return;discPct=Math.max(0,Math.min(100,Math.round(Number(v)||0)));keepDisc()}
+function setDisc(v){if(!isLogged())return;discPct=Math.max(0,Math.min(50,Math.round(Number(v)||0)));keepDisc()}
 const safeFname=s=>String(s||'').replace(/[^\wА-Яа-яЁё-]+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'').slice(0,36);
 function brandSig(){
  if(isAuth()&&wl.brand)return{name:wl.brand,phone:wl.phone,custom:true};
@@ -1266,7 +1280,7 @@ function openPartnerModal(){
     '<div class="acc-grid">'+
      '<div class="acc-fld"><label for="wlbrand">Название салона / студии</label><input id="wlbrand" maxlength="42" placeholder="Например: Кухни Арт" value="'+esc(wl.brand)+'"></div>'+
      '<div class="acc-fld"><label for="wlphone">Телефон / WhatsApp салона</label><input id="wlphone" maxlength="32" placeholder="+7 999 000-00-00" value="'+esc(wl.phone)+'"></div>'+
-     '<div class="acc-fld"><label for="wlmarkup">Моя наценка к опту, % (0 = розница)</label><input id="wlmarkup" type="number" inputmode="numeric" min="0" max="200" step="1" placeholder="0" value="'+(wl.markup||'')+'"></div>'+
+     '<div class="acc-fld"><label for="wlmarkup">Наценка к опту, % (мин. 15%, пусто = розница)</label><input id="wlmarkup" type="number" inputmode="numeric" min="15" max="200" step="1" placeholder="от 15" value="'+(wl.markup>=MIN_MARKUP?wl.markup:'')+'"></div>'+
      '<div class="acc-fld"><label for="wlpin">PIN выхода из режима клиента (4 ц.)</label><input id="wlpin" type="password" inputmode="numeric" maxlength="4" placeholder="Необязательно" value="'+esc(wl.pin)+'"></div>'+
     '</div>'+
     '<button type="button" class="mod-btn" data-wlsave style="width:100%">Сохранить настройки салона</button>'+
@@ -1287,9 +1301,11 @@ function openPartnerModal(){
   if(e.target.closest('[data-wlsave]')){
    wl.brand=String($('#wlbrand').value||'').trim().slice(0,42);
    wl.phone=String($('#wlphone').value||'').trim().slice(0,32);
-   wl.markup=Math.max(0,Math.min(200,Math.round(Number($('#wlmarkup').value)||0)));
+   const prevMk=$('#wlmarkup').value;
+   wl.markup=normMarkup(prevMk,true);
+   $('#wlmarkup').value=wl.markup>=MIN_MARKUP?String(wl.markup):'';
    wl.pin=String($('#wlpin').value||'').replace(/\D/g,'').slice(0,4);
-   saveWl();mode();showToast('Настройки салона сохранены');return;
+   saveWl();mode();if(!prevMk.trim()||Number(prevMk)>=MIN_MARKUP)showToast('Настройки салона сохранены');return;
   }
   const dl=e.target.closest('[data-accdl]');
   if(dl){exportPriceListXlsx($('#pxlsonly').checked,dl);return}
@@ -2330,42 +2346,54 @@ $('#projbar').onclick=e=>{
 };
 function renderMarginBox(){
  const el=$('#marginbox');if(!el)return;
+ const dc=$('#discchips');
+ if(dc)dc.querySelectorAll('[data-dsc]').forEach(b=>b.classList.toggle('on',Number(b.dataset.dsc)===discPct));
  const a=sel().filter(hasPrice);
  if(!W||clientShow||!a.length){el.hidden=true;return}
  const optRaw=a.reduce((s,x)=>s+(optPr(x)||retPr(x))*qty[x.id],0);
- const optNet=useW&&discPct>0?Math.round(optRaw*(100-discPct)/100):optRaw;
+ const dscAmt=discPct>0?Math.round(optRaw*discPct/100):0;
+ const optNet=optRaw-dscAmt;
  const cliSum=a.reduce((s,x)=>s+clientPr(x)*qty[x.id],0);
  const prof=cliSum-optNet;
  const pct=optNet>0?Math.round(prof/optNet*100):0;
- const cliLbl=wl.markup>0?'Цена клиенту (опт +'+wl.markup+'%)':'Цена клиенту (розница)';
+ const cliLbl=wl.markup>=MIN_MARKUP?'Цена клиенту (опт +'+wl.markup+'%)':'Цена клиенту (розница)';
  const sign=prof>=0?'+':'−';
  el.hidden=false;
  el.innerHTML=
   '<div class="mb-hd"><b>Расчёт выгоды</b><span class="mb-tag">Только для вас · не попадёт в КП</span></div>'+
   '<div class="mb-grid">'+
-   '<div class="mb-cell"><small>Ваша закупка (опт)</small><b>'+money(optNet)+'</b></div>'+
+   '<div class="mb-cell"><small>Ваша закупка (опт)</small><b>'+money(optNet)+'</b>'+(dscAmt>0?'<div class="mb-sub"><span class="mb-old">'+money(optRaw)+'</span>−'+discPct+'% (−'+money(dscAmt)+')</div>':'')+'</div>'+
    '<div class="mb-cell"><small>'+esc(cliLbl)+'</small><b>'+money(cliSum)+'</b></div>'+
    '<div class="mb-cell prof"><small>Ваш заработок</small><b>'+sign+money(Math.abs(prof))+' ('+(prof>=0?'+':'')+pct+'%)</b></div>'+
   '</div>'+
   '<div class="mb-mkrow">'+
-   '<label for="mbmk">Наценка к опту, %:</label>'+
-   '<input id="mbmk" type="number" inputmode="numeric" min="0" max="200" step="1" value="'+(wl.markup||0)+'">'+
+   '<label for="mbmk">Наценка к опту, % (мин. 15%):</label>'+
+   '<input id="mbmk" type="number" inputmode="numeric" min="15" max="200" step="1" placeholder="15+" value="'+(wl.markup>=MIN_MARKUP?wl.markup:'')+'">'+
    '<button type="button" class="mb-chip'+(wl.markup===0?' on':'')+'" data-mk="0">Розница</button>'+
    '<button type="button" class="mb-chip'+(wl.markup===15?' on':'')+'" data-mk="15">+15%</button>'+
    '<button type="button" class="mb-chip'+(wl.markup===20?' on':'')+'" data-mk="20">+20%</button>'+
    '<button type="button" class="mb-chip'+(wl.markup===25?' on':'')+'" data-mk="25">+25%</button>'+
+   '<button type="button" class="mb-chip'+(wl.markup===30?' on':'')+'" data-mk="30">+30%</button>'+
   '</div>';
 }
+if($('#discchips'))$('#discchips').onclick=e=>{
+ const b=e.target.closest('[data-dsc]');if(!b||!isLogged())return;
+ setDisc(b.dataset.dsc);$('#disc').value=discPct||'';updateSum();bar();wa();
+ showToast(discPct?'Персональная скидка на корзину: −'+discPct+'%':'Скидка сброшена');
+};
 $('#marginbox').onclick=e=>{
  const b=e.target.closest('[data-mk]');if(!b)return;
- wl.markup=Math.max(0,Math.min(200,Math.round(Number(b.dataset.mk)||0)));
+ const v=Number(b.dataset.mk)||0;
+ wl.markup=v===0?0:normMarkup(v,true);
  saveWl();mode();
  showToast(wl.markup?'Наценка для клиента: +'+wl.markup+'%':'Цена для клиента: розница каталога');
 };
 $('#marginbox').onchange=e=>{
  if(e.target&&e.target.id==='mbmk'){
-  wl.markup=Math.max(0,Math.min(200,Math.round(Number(e.target.value)||0)));
+  const prev=String(e.target.value||'').trim();
+  wl.markup=normMarkup(prev,true);
   saveWl();mode();
+  if(!prev||Number(prev)>=MIN_MARKUP)showToast(wl.markup?'Наценка для клиента: +'+wl.markup+'%':'Цена для клиента: розница каталога');
  }
 };
 function updateSum(){const s=$('#sum');if(s)s.innerHTML=sumHtml();renderMarginBox()}
@@ -2483,7 +2511,7 @@ async function makeOffer(o){
  const wh=kpMode==='1'&&!clientShow&&!!W;
  const kpPrice=x=>{if(!hasPrice(x))return 0;if(wh)return optPr(x)||retPr(x);if(kpMode==='2'&&W&&wl.markup>0&&optPr(x)>0)return Math.round(optPr(x)*(1+wl.markup/100)/100)*100;return retPr(x)};
  const kpSub=a.reduce((s,x)=>s+kpPrice(x)*qty[x.id],0);
- const kpDsc=isLogged()?Math.round(kpSub*discPct/100):0;
+ const kpDsc=wh?Math.round(kpSub*discPct/100):0;
  const kpTot=kpSub-kpDsc;
  const doc=new jsPDF({unit:'mm',format:'a4'}),L=14,R=196,AC=[11,87,208],GR=[90,101,114],date=new Date().toLocaleDateString('ru-RU');
  doc.addFileToVFS('pf-r.ttf',FONTS[0]);doc.addFont('pf-r.ttf','PF','normal');
