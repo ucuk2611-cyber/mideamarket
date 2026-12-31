@@ -721,6 +721,7 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-d
   <a class="brand-logo" id="homebtn" href="./" aria-label="ELICOR — на главную"><span>ELICOR</span></a>
   <div class="brand-right"><button class="lg" id="lg" hidden>Вход</button><button class="lg cshow-exit" id="cshowexit" type="button" hidden title="Вернуться в рабочий режим" aria-label="Вернуться в рабочий режим">🔒</button></div>
 </div>
+<script>try{const _a=JSON.parse(localStorage.getItem('midea_auth2')||'{}');const _cs=sessionStorage.getItem('elicor_cshow')==='1'&&!_a.mgr;if(_cs||_a.diz){const _wl=JSON.parse(localStorage.getItem('elicor_wl_v1')||'{}');const _b=String(_wl.brand||'').trim();const _hb=document.getElementById('homebtn');if(_hb){if(_b){const _sp=_hb.querySelector('span');if(_sp)_sp.textContent=_b}else{_hb.hidden=true}}document.title=(_b||'Каталог техники')+' — Каталог встраиваемой техники'}}catch(e){}</script>
 <div class="top-ctrl">
   <button class="catbtn" id="catbtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Разделы: выбрать раздел, группу и фирму"><span>Разделы</span><span class="ca" aria-hidden="true">▾</span></button>
   <div class="top-right"><button class="lg" id="thmbtn" type="button" aria-label="Сменить тему" title="Сменить тему">☀</button><button class="lg" id="cshowbtn" type="button" hidden title="Режим показа клиенту" aria-label="Режим показа клиенту"><span class="cs-ico" aria-hidden="true">👁️</span><span class="cs-txt">Режим показа клиенту</span></button><button class="lg" id="px" hidden></button></div>
@@ -2238,7 +2239,7 @@ $('#s').oninput=e=>{qs=e.target.value;$('#hs').value=qs;$('#hsclr').hidden=!qs;i
 $('#s').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();closeCatalog()}};
 $('#hs').oninput=e=>{const wasHome=view==='home';qs=e.target.value;$('#s').value=qs;$('#hsclr').hidden=!qs;if(qs.trim()){if(wasHome){searchAll=true;grp='Все';firm='Все';view='list';pushNav()}else{view='list';replaceNav()}}else if(searchAll){searchAll=false;view='home';replaceNav()}chips();draw();setHint()};
 $('#hsclr').onclick=()=>{qs='';$('#hs').value='';$('#s').value='';$('#hsclr').hidden=true;if(searchAll){searchAll=false;view='home'}replaceNav();chips();draw()};
-$('#homebtn').onclick=e=>{if(isNewTabClick(e))return;e.preventDefault();try{sessionStorage.setItem('elicor_skip_splash','1')}catch(err){}const base=location.origin+location.pathname;if(location.href===base)location.reload();else location.assign(base)};
+$('#homebtn').onclick=e=>{if(isNewTabClick(e))return;e.preventDefault();if(hideElicor()){if($('#ord').style.display==='block')$('#ord').style.display='none';goHome();return}try{sessionStorage.setItem('elicor_skip_splash','1')}catch(err){}const base=location.origin+location.pathname;if(location.href===base)location.reload();else location.assign(base)};
 function onItemClick(e){const r=e.target.closest('.it');if(!r)return;
  const x=byId[r.dataset.id];if(!x)return;
  const gs=e.target.closest('[data-gotoset]');
