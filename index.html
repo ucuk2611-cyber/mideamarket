@@ -376,7 +376,20 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;line-height:1.3}
 .set-row-l{min-width:0;display:flex;flex-direction:column}
 .set-row-l b{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.set-row-l span{font-size:11.5px;color:var(--mut)}
+.set-row-l>span{font-size:11.5px;color:var(--mut)}
+.set-link{display:inline-flex;align-items:center;min-width:0;max-width:100%;font-weight:700;color:var(--ink);text-decoration:none;cursor:pointer;transition:color .14s}
+.set-link .sl-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit;font-size:inherit}
+.set-link:hover{color:var(--ac)}
+.set-link:hover .sl-t{text-decoration:underline;text-underline-offset:2px}
+.qv-imgbox{position:relative;isolation:isolate;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:center;height:250px;overflow:hidden;cursor:zoom-in;flex:none}
+.qv-imgbox img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.qv-imgbox .stk{position:absolute;left:10px;top:10px;z-index:3;margin:0;pointer-events:none}
+.qv-meta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:2px 0}
+.qv-price{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.qv-price.req{font-size:15px;color:var(--mut);font-weight:600}
+.qv-cat{font-size:12.5px;color:var(--mut);font-weight:600}
+.qv-specs{font-size:13px;line-height:1.5;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:11px 13px}
+.qv-specs .qv-sh{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);margin-bottom:6px}
 .set-row-p{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink)}
 .set-row-p.req{color:var(--mut);font-weight:500;font-size:12px}
 .set-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -1178,7 +1191,9 @@ function renderSets(){
    if(hp)sum+=pr(v);else req++;
    const sq=stockQty(v);
    const dot=sq===null?'':(sq>0?'<span class="sdot-ok" title="В наличии"></span>':'<span class="sdot-no" title="Нет в наличии"></span>');
-   return '<div class="set-row"><div class="set-row-l"><b style="display:flex;align-items:center">'+dot+'<span style="overflow:hidden;text-overflow:ellipsis;color:inherit;font-size:inherit">'+esc(full(v))+'</span></b><span>'+esc(x.g||'')+(sq===0?' · нет в наличии':'')+'</span></div><span class="set-row-p'+(hp?'':' req')+'">'+(hp?money(pr(v)):'По запросу')+'</span></div>';
+   const md=v.m||x.m;
+   const itemHref='#all=1&q='+encodeURIComponent(md);
+   return '<div class="set-row"><div class="set-row-l"><a href="'+esc(itemHref)+'" class="set-link" data-qv="'+esc(x.id)+'" title="Посмотреть фото и характеристики">'+dot+'<span class="sl-t">'+esc(full(v))+'</span></a><span>'+esc(x.g||'')+(sq===0?' · нет в наличии':'')+'</span></div><span class="set-row-p'+(hp?'':' req')+'">'+(hp?money(pr(v)):'По запросу')+'</span></div>';
   }).join('');
   const totTxt=sum===0&&req>0?'По запросу':money(sum)+(req>0?' + запрос':'');
   const modeLbl=isLogged()&&useW?'Опт за комплект':'Итого за комплект';
@@ -1345,7 +1360,43 @@ $('#home').onclick=e=>{
  qs='';$('#hs').value='';$('#s').value='';$('#hsclr').hidden=true;
  searchAll=false;view='list';chips();draw();bar();pushNav();window.scrollTo(0,0);
 };
+function openQuickView(itemId){
+ const x=byId[itemId];if(!x)return;
+ const v=x.v?variant(x):x;
+ const md=v.m||x.m;
+ const hp=hasPrice(v);
+ const specs=descHtml(v.d||x.d)||'<div style="color:var(--mut)">Подробные характеристики уточняйте у менеджера.</div>';
+ const itemHref='#all=1&q='+encodeURIComponent(md);
+ const ov=document.createElement('div');
+ ov.className='mod-ov';
+ ov.innerHTML='<div class="mod-box wide" role="dialog" aria-modal="true">'+
+  '<div class="mod-hd"><div><b>'+esc(full(v))+'</b><div class="mod-sub">'+esc([x.g,x.f].filter(Boolean).join(' · '))+'</div></div><button type="button" class="mod-btn" data-qvx style="padding:6px 11px;font-size:18px;line-height:1" aria-label="Закрыть">×</button></div>'+
+  '<div class="mod-bd">'+
+   (v.i?'<div class="qv-imgbox" data-qvlb title="Нажмите, чтобы увеличить фото">'+stockBadge(v)+'<img src="'+esc(v.i)+'" alt="'+esc(md)+'"></div>':'')+
+   '<div class="qv-meta"><div class="qv-price'+(hp?'':' req')+'">'+esc(priceText(v))+'</div><div class="qv-cat">Модель: '+esc(md)+'</div></div>'+
+   '<div class="qv-specs"><div class="qv-sh">Характеристики</div>'+specs+'</div>'+
+  '</div>'+
+  '<div class="mod-ft"><a class="mod-btn" href="'+esc(itemHref)+'" data-qvcat style="text-decoration:none">Открыть в каталоге</a><button type="button" class="mod-btn pri" data-qvx>Закрыть</button></div>'+
+ '</div>';
+ const close=()=>{ov.remove();document.removeEventListener('keydown',onKey)};
+ const onKey=ev=>{if(ev.key==='Escape'&&$('#lb').hidden)close()};
+ document.addEventListener('keydown',onKey);
+ ov.onclick=ev=>{
+  if(ev.target===ov||ev.target.closest('[data-qvx]')){close();return}
+  if(ev.target.closest('[data-qvlb]')&&v.i){openLb(v.i,full(v)+' · '+priceText(v));return}
+  const catA=ev.target.closest('[data-qvcat]');
+  if(catA){
+   if(isNewTabClick(ev))return;
+   ev.preventDefault();close();
+   qs=md;$('#hs').value=qs;$('#s').value=qs;$('#hsclr').hidden=false;
+   searchAll=true;grp='Все';firm='Все';view='list';
+   chips();draw();bar();pushNav();window.scrollTo(0,0);
+  }
+ };
+ document.body.appendChild(ov);
+}
 $('#sets').onclick=e=>{
+ const qv=e.target.closest('[data-qv]');if(qv){if(isNewTabClick(e))return;e.preventDefault();openQuickView(qv.dataset.qv);return}
  const sb=e.target.closest('[data-sb]');if(sb){setBrand=sb.dataset.sb;renderSets();return}
  const sc=e.target.closest('[data-sc]');if(sc){setColor=sc.dataset.sc;renderSets();return}
  const ss=e.target.closest('[data-sstk]');if(ss){setOnlyStock=!setOnlyStock;renderSets();return}
