@@ -165,6 +165,11 @@ main{max-width:1000px;margin:0 auto;padding:10px;display:grid;gap:12px;grid-temp
 #shhint .sh-txt b{color:#93c5fd;font-weight:800}
 #shhint .sh-x{appearance:none;border:0;background:rgba(255,255,255,.1);color:#cbd5e1;width:26px;height:26px;border-radius:50%;font-size:16px;line-height:1;cursor:pointer;flex:none}
 #shhint .sh-ok{appearance:none;border:0;background:var(--btn-bg);color:#fff;font:inherit;font-size:13px;font-weight:800;padding:8px 14px;border-radius:10px;cursor:pointer;align-self:flex-end}
+#csbanner{position:fixed;left:50%;top:50%;z-index:150;pointer-events:none;width:min(340px,calc(100vw - 36px));padding:18px 20px;border-radius:18px;text-align:center;background:rgba(10,16,28,.94);color:#fff;border:1.5px solid rgba(96,165,250,.62);box-shadow:0 22px 54px rgba(0,0,0,.58);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
+#csbanner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#csbanner .csb-ico{font-size:30px;line-height:1;margin-bottom:8px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+#csbanner .csb-ttl{font-size:17px;font-weight:800;line-height:1.25;color:#fff}
+#csbanner .csb-sub{font-size:13px;font-weight:600;color:#cbd5e1;margin-top:6px;line-height:1.35}
 @media (min-width:900px){
 main{max-width:1320px;padding:20px;gap:16px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
 .it{padding:15px;gap:14px}
@@ -822,6 +827,7 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-d
 <section id="sets" hidden></section>
 <section id="builder" hidden></section>
 <div id="toast"></div>
+<div id="csbanner" hidden role="status" aria-live="polite"><div class="csb-ico"></div><div class="csb-ttl"></div><div class="csb-sub"></div></div>
 <div id="shhint" hidden role="status" aria-live="polite"><div class="sh-top"><div><div class="sh-ttl">💡 Не нужно делать скриншот!</div><div class="sh-txt">Нажмите <b>JPG</b> — сайт соберёт красивую карточку с фото, ценой и характеристиками для WhatsApp, или <b>⬆</b> — чтобы отправить товар прямой ссылкой.</div></div><button type="button" class="sh-x" data-shx aria-label="Закрыть">×</button></div><button type="button" class="sh-ok" data-shx>Понятно</button></div>
 <div id="cmpbar" hidden><button type="button" id="cmpopen">⚖ Сравнить (<span id="cmpcnt">0</span>)</button><button type="button" class="cmpx" id="cmpclr" aria-label="Очистить сравнение" title="Очистить">×</button></div>
 <button id="topbtn" type="button" aria-label="Наверх" title="Наверх">↑</button>
@@ -1332,12 +1338,23 @@ const clientPr=x=>{
  return retPr(x);
 };
 const pr=x=>{if(!hasPrice(x))return 0;if(wholesale())return optPr(x)||retPr(x);return clientPr(x)};
+let _csbT=null;
+function showClientBanner(on){
+ const el=$('#csbanner');if(!el)return;
+ el.querySelector('.csb-ico').textContent=on?'👁️':'🔓';
+ el.querySelector('.csb-ttl').textContent=on?'Режим показа клиенту включён':'Рабочий режим включён';
+ el.querySelector('.csb-sub').textContent=on?'Закупочные цены и контакты скрыты · для выхода нажмите 🔒 вверху':'Калькулятор выгоды и все рабочие функции снова доступны';
+ clearTimeout(_csbT);
+ el.hidden=false;
+ requestAnimationFrame(()=>el.classList.add('on'));
+ _csbT=setTimeout(()=>{el.classList.remove('on');setTimeout(()=>{el.hidden=true},240)},2000);
+}
 function setClientShow(on){
  if(!isAuth()||MGR)on=false;
  clientShow=!!on;
  try{if(clientShow)sessionStorage.setItem('elicor_cshow','1');else sessionStorage.removeItem('elicor_cshow')}catch(e){}
  mode();
- showToast(clientShow?'Режим показа клиенту включён':'Возврат в рабочий режим');
+ showClientBanner(clientShow);
 }
 function mode(){
  if(MGR&&clientShow){clientShow=false;try{sessionStorage.removeItem('elicor_cshow')}catch(e){}}
