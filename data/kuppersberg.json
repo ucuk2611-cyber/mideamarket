@@ -24,7 +24,8 @@
                       "w":  27040,
                       "g":  "Электрические варочные панели",
                       "i":  "photos/kuppersberg/kp3.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp4",
@@ -35,7 +36,8 @@
                       "w":  28880,
                       "g":  "Индукционные варочные панели",
                       "i":  "photos/kuppersberg/kp4.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp5",
@@ -46,7 +48,8 @@
                       "w":  8720,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp5.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp6",
@@ -57,7 +60,8 @@
                       "w":  17120,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp6.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp7",
@@ -68,7 +72,8 @@
                       "w":  18160,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp7.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "белый"
                   },
                   {
                       "id":  "kp8",
@@ -79,7 +84,8 @@
                       "w":  21192,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp8.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp9",
@@ -90,7 +96,8 @@
                       "w":  19752,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp9.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp10",
@@ -101,7 +108,8 @@
                       "w":  16240,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp10.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp11",
@@ -112,7 +120,8 @@
                       "w":  15840,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp11.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "нержавейка"
                   },
                   {
                       "id":  "kp12",
@@ -123,7 +132,8 @@
                       "w":  20472,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp12.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp13",
@@ -134,7 +144,8 @@
                       "w":  20872,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp13.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "белый"
                   },
                   {
                       "id":  "kp14",
@@ -145,7 +156,8 @@
                       "w":  22000,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp14.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp15",
@@ -156,7 +168,8 @@
                       "w":  34152,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp15.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp16",
@@ -167,7 +180,8 @@
                       "w":  23040,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp16.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp17",
@@ -178,7 +192,8 @@
                       "w":  30080,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp17.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp18",
@@ -189,7 +204,8 @@
                       "w":  27512,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp18.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "графит"
                   },
                   {
                       "id":  "kp19",
@@ -200,7 +216,8 @@
                       "w":  29032,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp19.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "kp20",
@@ -211,7 +228,8 @@
                       "w":  29032,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp20.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "белый"
                   },
                   {
                       "id":  "kp21",
@@ -222,7 +240,8 @@
                       "w":  20072,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp21.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "нержавейка"
                   },
                   {
                       "id":  "kp22",
@@ -233,7 +252,8 @@
                       "w":  32392,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp22.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "графит"
                   },
                   {
                       "id":  "kp23",
@@ -244,7 +264,8 @@
                       "w":  32392,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp23.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "kp24",
@@ -255,7 +276,8 @@
                       "w":  21120,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp24.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp25",
@@ -266,7 +288,8 @@
                       "w":  20480,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp25.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "нержавейка"
                   },
                   {
                       "id":  "kp26",
@@ -277,7 +300,8 @@
                       "w":  35992,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp26.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "kp27",
@@ -288,7 +312,8 @@
                       "w":  20472,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp27.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp28",
@@ -299,7 +324,8 @@
                       "w":  20560,
                       "g":  "Газовые варочные панели",
                       "i":  "photos/kuppersberg/kp28.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp30",
@@ -310,7 +336,8 @@
                       "w":  11272,
                       "g":  "Вытяжки",
                       "i":  "photos/kuppersberg/kp30.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "серебристый"
                   },
                   {
                       "id":  "kp31",
@@ -321,7 +348,8 @@
                       "w":  9360,
                       "g":  "Вытяжки",
                       "i":  "photos/kuppersberg/kp31.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "нержавейка"
                   },
                   {
                       "id":  "kp32",
@@ -332,7 +360,8 @@
                       "w":  11680,
                       "g":  "Вытяжки",
                       "i":  "photos/kuppersberg/kp32.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "нержавейка"
                   },
                   {
                       "id":  "kp33",
@@ -343,7 +372,8 @@
                       "w":  11680,
                       "g":  "Вытяжки",
                       "i":  "photos/kuppersberg/kp33.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "нержавейка"
                   },
                   {
                       "id":  "kp34",
@@ -354,7 +384,8 @@
                       "w":  18480,
                       "g":  "Вытяжки",
                       "i":  "photos/kuppersberg/kp34.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "kp35",
@@ -365,7 +396,8 @@
                       "w":  18160,
                       "g":  "Вытяжки",
                       "i":  "photos/kuppersberg/kp35.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp36",
@@ -376,7 +408,8 @@
                       "w":  25280,
                       "g":  "Вытяжки",
                       "i":  "photos/kuppersberg/kp36.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "белый"
                   },
                   {
                       "id":  "kp38",
@@ -387,7 +420,8 @@
                       "w":  41272,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp38.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "белый"
                   },
                   {
                       "id":  "kp39",
@@ -398,7 +432,8 @@
                       "w":  49272,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp39.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp40",
@@ -409,7 +444,8 @@
                       "w":  42800,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp40.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "серый"
                   },
                   {
                       "id":  "kp41",
@@ -420,7 +456,8 @@
                       "w":  44400,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp41.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "белый"
                   },
                   {
                       "id":  "kp42",
@@ -431,7 +468,8 @@
                       "w":  42392,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp42.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp43",
@@ -442,7 +480,8 @@
                       "w":  45192,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp43.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "белый"
                   },
                   {
                       "id":  "kp44",
@@ -453,7 +492,8 @@
                       "w":  44080,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp44.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp45",
@@ -464,7 +504,8 @@
                       "w":  38800,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp45.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp46",
@@ -475,7 +516,8 @@
                       "w":  23440,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp46.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp47",
@@ -486,7 +528,8 @@
                       "w":  40400,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp47.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp48",
@@ -497,7 +540,8 @@
                       "w":  31200,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp48.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp49",
@@ -508,7 +552,8 @@
                       "w":  28640,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp49.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp50",
@@ -519,7 +564,8 @@
                       "w":  33360,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp50.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp51",
@@ -530,7 +576,8 @@
                       "w":  41032,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp51.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp52",
@@ -541,7 +588,8 @@
                       "w":  44560,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp52.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "белый"
                   },
                   {
                       "id":  "kp53",
@@ -552,7 +600,8 @@
                       "w":  32320,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp53.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp54",
@@ -563,7 +612,8 @@
                       "w":  38792,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp54.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp55",
@@ -574,7 +624,8 @@
                       "w":  31360,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp55.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp56",
@@ -585,7 +636,8 @@
                       "w":  28880,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp56.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp57",
@@ -596,7 +648,8 @@
                       "w":  28880,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp57.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp58",
@@ -607,7 +660,8 @@
                       "w":  20632,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp58.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp59",
@@ -618,7 +672,8 @@
                       "w":  48952,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp59.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp60",
@@ -629,7 +684,8 @@
                       "w":  40152,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp60.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp61",
@@ -640,7 +696,8 @@
                       "w":  20632,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp61.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "нержавейка"
                   },
                   {
                       "id":  "kp62",
@@ -651,7 +708,8 @@
                       "w":  40400,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp62.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp63",
@@ -662,7 +720,8 @@
                       "w":  61512,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp63.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp64",
@@ -673,7 +732,8 @@
                       "w":  57280,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp64.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "нержавейка"
                   },
                   {
                       "id":  "kp65",
@@ -684,7 +744,8 @@
                       "w":  125520,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp65.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp66",
@@ -695,7 +756,8 @@
                       "w":  57360,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp66.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp67",
@@ -706,7 +768,8 @@
                       "w":  50872,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp67.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "графит"
                   },
                   {
                       "id":  "kp68",
@@ -717,7 +780,8 @@
                       "w":  49520,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp68.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp69",
@@ -728,7 +792,8 @@
                       "w":  47200,
                       "g":  "Духовые шкафы",
                       "i":  "photos/kuppersberg/kp69.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "белый"
                   },
                   {
                       "id":  "kp71",
@@ -739,7 +804,8 @@
                       "w":  20952,
                       "g":  "Индукционные варочные панели",
                       "i":  "photos/kuppersberg/kp71.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp72",
@@ -750,7 +816,8 @@
                       "w":  30800,
                       "g":  "Индукционные варочные панели",
                       "i":  "photos/kuppersberg/kp72.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "kp73",
@@ -761,7 +828,8 @@
                       "w":  24640,
                       "g":  "Индукционные варочные панели",
                       "i":  "photos/kuppersberg/kp73.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp74",
@@ -772,7 +840,8 @@
                       "w":  17600,
                       "g":  "Индукционные варочные панели",
                       "i":  "photos/kuppersberg/kp74.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp75",
@@ -783,7 +852,8 @@
                       "w":  34080,
                       "g":  "Индукционные варочные панели",
                       "i":  "photos/kuppersberg/kp75.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp76",
@@ -794,7 +864,8 @@
                       "w":  16320,
                       "g":  "Индукционные варочные панели",
                       "i":  "photos/kuppersberg/kp76.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp77",
@@ -805,7 +876,8 @@
                       "w":  115920,
                       "g":  "Индукционные варочные панели",
                       "i":  "photos/kuppersberg/kp77.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "kp78",
@@ -816,7 +888,8 @@
                       "w":  23280,
                       "g":  "Индукционные варочные панели",
                       "i":  "photos/kuppersberg/kp78.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp80",
@@ -827,7 +900,8 @@
                       "w":  44160,
                       "g":  "Микроволновые печи",
                       "i":  "photos/kuppersberg/kp80.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp81",
@@ -838,7 +912,8 @@
                       "w":  30800,
                       "g":  "Микроволновые печи",
                       "i":  "photos/kuppersberg/kp81.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "kp82",
@@ -849,7 +924,8 @@
                       "w":  44160,
                       "g":  "Микроволновые печи",
                       "i":  "photos/kuppersberg/kp82.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp83",
@@ -860,7 +936,8 @@
                       "w":  51352,
                       "g":  "Микроволновые печи",
                       "i":  "photos/kuppersberg/kp83.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp84",
@@ -871,7 +948,8 @@
                       "w":  21992,
                       "g":  "Микроволновые печи",
                       "i":  "photos/kuppersberg/kp84.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp85",
@@ -882,7 +960,8 @@
                       "w":  21360,
                       "g":  "Микроволновые печи",
                       "i":  "photos/kuppersberg/kp85.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp86",
@@ -893,7 +972,8 @@
                       "w":  25032,
                       "g":  "Микроволновые печи",
                       "i":  "photos/kuppersberg/kp86.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp87",
@@ -904,7 +984,8 @@
                       "w":  23440,
                       "g":  "Микроволновые печи",
                       "i":  "photos/kuppersberg/kp87.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp88",
@@ -915,7 +996,8 @@
                       "w":  125520,
                       "g":  "Микроволновые печи",
                       "i":  "photos/kuppersberg/kp88.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp89",
@@ -926,7 +1008,8 @@
                       "w":  35192,
                       "g":  "Микроволновые печи",
                       "i":  "photos/kuppersberg/kp89.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp90",
@@ -937,7 +1020,8 @@
                       "w":  44160,
                       "g":  "Микроволновые печи",
                       "i":  "photos/kuppersberg/kp90.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp92",
@@ -1036,7 +1120,8 @@
                       "w":  45760,
                       "g":  "Стиральные и сушильные машины",
                       "i":  "photos/kuppersberg/kp101.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "белый"
                   },
                   {
                       "id":  "kp103",
@@ -1058,7 +1143,8 @@
                       "w":  12240,
                       "g":  "Электрические варочные панели",
                       "i":  "photos/kuppersberg/kp105.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp106",
@@ -1069,7 +1155,8 @@
                       "w":  12880,
                       "g":  "Электрические варочные панели",
                       "i":  "photos/kuppersberg/kp106.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp107",
@@ -1080,7 +1167,8 @@
                       "w":  16792,
                       "g":  "Электрические варочные панели",
                       "i":  "photos/kuppersberg/kp107.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp108",
@@ -1091,7 +1179,8 @@
                       "w":  24160,
                       "g":  "Электрические варочные панели",
                       "i":  "photos/kuppersberg/kp108.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "kp109",
@@ -1102,7 +1191,8 @@
                       "w":  27120,
                       "g":  "Электрические варочные панели",
                       "i":  "photos/kuppersberg/kp109.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "kp110",
@@ -1113,7 +1203,8 @@
                       "w":  18152,
                       "g":  "Электрические варочные панели",
                       "i":  "photos/kuppersberg/kp110.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp111",
@@ -1124,7 +1215,8 @@
                       "w":  17440,
                       "g":  "Электрические варочные панели",
                       "i":  "photos/kuppersberg/kp111.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp112",
@@ -1135,7 +1227,8 @@
                       "w":  41752,
                       "g":  "Электрические варочные панели",
                       "i":  "photos/kuppersberg/kp112.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "kp113",
@@ -1146,7 +1239,8 @@
                       "w":  13440,
                       "g":  "Электрические варочные панели",
                       "i":  "photos/kuppersberg/kp113.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   }
               ]
 }

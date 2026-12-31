@@ -37,7 +37,8 @@
                       "i":  "photos/reex-r4-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  29600
+                      "w":  29600,
+                      "c":  "серый"
                   },
                   {
                       "id":  "r5",
@@ -49,7 +50,8 @@
                       "i":  "photos/reex-5-hq.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  23440
+                      "w":  23440,
+                      "c":  "серый"
                   },
                   {
                       "id":  "r6",
@@ -61,7 +63,8 @@
                       "i":  "photos/reex-r6-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  34400
+                      "w":  34400,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r7",
@@ -73,7 +76,8 @@
                       "i":  "photos/reex-r7-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  30380
+                      "w":  30380,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r8",
@@ -85,7 +89,8 @@
                       "i":  "photos/reex-r8-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  28224
+                      "w":  28224,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r9",
@@ -97,7 +102,8 @@
                       "i":  "photos/reex-r9-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  24510
+                      "w":  24510,
+                      "c":  "черный"
                   },
                   {
                       "id":  "rn-10",
@@ -123,7 +129,8 @@
                       "i":  "photos/reex-r11-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  26813
+                      "w":  26813,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r12",
@@ -135,7 +142,8 @@
                       "i":  "photos/reex-r12-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  22380
+                      "w":  22380,
+                      "c":  "черный"
                   },
                   {
                       "id":  "rn-13",
@@ -161,7 +169,8 @@
                       "i":  "photos/reex-r14-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  23890
+                      "w":  23890,
+                      "c":  "черный"
                   },
                   {
                       "id":  "rn-15",
@@ -186,7 +195,8 @@
                       "i":  "photos/reex-r16-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  29232
+                      "w":  29232,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r17",
@@ -198,7 +208,8 @@
                       "i":  "photos/reex-r17-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  24225
+                      "w":  24225,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r18",
@@ -210,7 +221,8 @@
                       "i":  "photos/reex-r18-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  24300
+                      "w":  24300,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r19",
@@ -222,7 +234,8 @@
                       "i":  "photos/reex-r19-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  26915
+                      "w":  26915,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r20",
@@ -234,7 +247,8 @@
                       "i":  "photos/reex-r20-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  22695
+                      "w":  22695,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r21",
@@ -246,7 +260,8 @@
                       "i":  "photos/reex-r21-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  24696
+                      "w":  24696,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r22",
@@ -258,7 +273,8 @@
                       "i":  "photos/reex-r22-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  22579
+                      "w":  22579,
+                      "c":  "белый"
                   },
                   {
                       "id":  "rn-23",
@@ -284,7 +300,8 @@
                       "i":  "photos/reex-24-hq.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  24293
+                      "w":  24293,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r25",
@@ -296,7 +313,8 @@
                       "i":  "photos/r25-my8zddia.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  29600
+                      "w":  29600,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "r26",
@@ -308,7 +326,8 @@
                       "i":  "photos/reex-r26-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  24050
+                      "w":  24050,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "r27",
@@ -320,7 +339,8 @@
                       "i":  "photos/reex-r27-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  24100
+                      "w":  24100,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "rn-28",
@@ -374,7 +394,8 @@
                       "i":  "photos/reex-r28-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  24293
+                      "w":  24293,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "r29",
@@ -386,7 +407,8 @@
                       "i":  "photos/reex-r29-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  24779
+                      "w":  24779,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "r30",
@@ -398,7 +420,8 @@
                       "i":  "photos/reex-r30-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  24696
+                      "w":  24696,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "rn-34",
@@ -438,7 +461,8 @@
                       "i":  "photos/reex-r31-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  15925
+                      "w":  15925,
+                      "c":  "серый"
                   },
                   {
                       "id":  "r32",
@@ -450,7 +474,8 @@
                       "i":  "photos/reex-r32-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  20872
+                      "w":  20872,
+                      "c":  "серый"
                   },
                   {
                       "id":  "r33",
@@ -462,7 +487,8 @@
                       "i":  "photos/reex-r33-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  17562
+                      "w":  17562,
+                      "c":  "серый"
                   },
                   {
                       "id":  "r34",
@@ -474,7 +500,8 @@
                       "i":  "photos/reex-r34-hq.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  20664
+                      "w":  20664,
+                      "c":  "серый"
                   },
                   {
                       "id":  "rn-40",
@@ -499,7 +526,8 @@
                       "i":  "photos/r36-my937gf6-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  19432
+                      "w":  19432,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r37",
@@ -511,7 +539,8 @@
                       "i":  "photos/r37-my93goik-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  16834
+                      "w":  16834,
+                      "c":  "черный"
                   },
                   {
                       "id":  "rn-43",
@@ -537,7 +566,8 @@
                       "i":  "photos/r38-my9raqny-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  17438
+                      "w":  17438,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r45",
@@ -549,7 +579,8 @@
                       "i":  "photos/r45-my93vkdl-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  17438
+                      "w":  17438,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r39",
@@ -561,7 +592,8 @@
                       "i":  "photos/r39-my93h1sw-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  15490
+                      "w":  15490,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r40",
@@ -573,7 +605,8 @@
                       "i":  "photos/r40-my93hjbs-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  15090
+                      "w":  15090,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r41",
@@ -585,7 +618,8 @@
                       "i":  "photos/r41-my93s3hm-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  13000
+                      "w":  13000,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r42",
@@ -597,7 +631,8 @@
                       "i":  "photos/r42-my93tcm0-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  14011
+                      "w":  14011,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r43",
@@ -609,7 +644,8 @@
                       "i":  "photos/r43-my93tyho-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  14112
+                      "w":  14112,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r44",
@@ -621,7 +657,8 @@
                       "i":  "photos/r44-my9rd2pu-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  17438
+                      "w":  17438,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r46",
@@ -633,7 +670,8 @@
                       "i":  "photos/r46-my93wnjk-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  13160
+                      "w":  13160,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r47",
@@ -645,7 +683,8 @@
                       "i":  "photos/reex-r47-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  14300
+                      "w":  14300,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r48",
@@ -657,7 +696,8 @@
                       "i":  "photos/reex-r48-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  17273
+                      "w":  17273,
+                      "c":  "золото"
                   },
                   {
                       "id":  "r49",
@@ -669,7 +709,8 @@
                       "i":  "photos/r49-my93xbqw-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  16128
+                      "w":  16128,
+                      "c":  "черный"
                   },
                   {
                       "id":  "rn-56",
@@ -707,7 +748,8 @@
                       "i":  "photos/reex-r52-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  11138
+                      "w":  11138,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r53",
@@ -719,7 +761,8 @@
                       "i":  "photos/reex-53-hq.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  10584
+                      "w":  10584,
+                      "c":  "черный"
                   },
                   {
                       "id":  "rn-60",
@@ -745,7 +788,8 @@
                       "i":  "photos/r54-my940kbo-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  7358
+                      "w":  7358,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r55",
@@ -757,7 +801,8 @@
                       "i":  "photos/reex-r55-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  18100
+                      "w":  18100,
+                      "c":  "черный"
                   },
                   {
                       "id":  "rn-63",
@@ -782,7 +827,8 @@
                       "i":  "photos/reex-57-hq.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  16000
+                      "w":  16000,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r58",
@@ -794,7 +840,8 @@
                       "i":  "photos/reex-r58-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  19656
+                      "w":  19656,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r59",
@@ -806,7 +853,8 @@
                       "i":  "photos/r59-my94bxh7-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  19656
+                      "w":  19656,
+                      "c":  "черный"
                   },
                   {
                       "id":  "rn-67",
@@ -832,7 +880,8 @@
                       "i":  "photos/reex-r60-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  6955
+                      "w":  6955,
+                      "c":  "черный"
                   },
                   {
                       "id":  "rn-69",
@@ -858,7 +907,8 @@
                       "i":  "photos/r62-my9ru7oa.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  21180
+                      "w":  21180,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r63",
@@ -870,7 +920,8 @@
                       "i":  "photos/reex-r63-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  18560
+                      "w":  18560,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r64",
@@ -881,7 +932,8 @@
                       "g":  "Газовые варочные панели",
                       "i":  "photos/r64-my951475-gcrop.jpg",
                       "n":  false,
-                      "np":  true
+                      "np":  true,
+                      "c":  "белый"
                   },
                   {
                       "id":  "rn-73",
@@ -907,7 +959,8 @@
                       "i":  "photos/r65-my9582zw-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  16862
+                      "w":  16862,
+                      "c":  "белый"
                   },
                   {
                       "id":  "rn-75",
@@ -932,7 +985,8 @@
                       "i":  "photos/r67-my9s1czv.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  17270
+                      "w":  17270,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r68",
@@ -944,7 +998,8 @@
                       "i":  "photos/r68-my95icew-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  17273
+                      "w":  17273,
+                      "c":  "белый"
                   },
                   {
                       "id":  "rn-78",
@@ -982,7 +1037,8 @@
                       "g":  "Газовые варочные панели",
                       "i":  "photos/r71-my9sn8sp.jpg",
                       "n":  false,
-                      "np":  true
+                      "np":  true,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r72",
@@ -994,7 +1050,8 @@
                       "i":  "photos/r72-my9snf8g.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  7358
+                      "w":  7358,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r73",
@@ -1006,7 +1063,8 @@
                       "i":  "photos/reex-r73-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  11848
+                      "w":  11848,
+                      "c":  "белый"
                   },
                   {
                       "id":  "rn-83",
@@ -1031,7 +1089,8 @@
                       "i":  "photos/reex-r75-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  10483
+                      "w":  10483,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r76",
@@ -1043,7 +1102,8 @@
                       "i":  "photos/r76-my9snwyd.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  12338
+                      "w":  12338,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r77",
@@ -1054,7 +1114,8 @@
                       "g":  "Газовые варочные панели",
                       "i":  "photos/r77-my9so1zs.jpg",
                       "n":  false,
-                      "np":  true
+                      "np":  true,
+                      "c":  "белый"
                   },
                   {
                       "id":  "rn-87",
@@ -1079,7 +1140,8 @@
                       "i":  "photos/r79-my9sodfg.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  19500
+                      "w":  19500,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r80",
@@ -1091,7 +1153,8 @@
                       "i":  "photos/r80-my9sofyb.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  16849
+                      "w":  16849,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r81",
@@ -1103,7 +1166,8 @@
                       "i":  "photos/reex-81-hq.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  15848
+                      "w":  15848,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r82",
@@ -1115,7 +1179,8 @@
                       "i":  "photos/r82-my9x2lxw.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  18346
+                      "w":  18346,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "rn-92",
@@ -1141,7 +1206,8 @@
                       "i":  "photos/reex-r83-hq-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  16934
+                      "w":  16934,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "rn-94",
@@ -1166,7 +1232,8 @@
                       "i":  "photos/reex-r84-hq-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  16183
+                      "w":  16183,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "rn-96",
@@ -1192,7 +1259,8 @@
                       "i":  "photos/reex-r85-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  12902
+                      "w":  12902,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "r86",
@@ -1204,7 +1272,8 @@
                       "i":  "photos/r86-my9wyy11-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  14918
+                      "w":  14918,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "r87",
@@ -1216,7 +1285,8 @@
                       "i":  "photos/reex-r87-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  16934
+                      "w":  16934,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "rn-100",
@@ -1242,7 +1312,8 @@
                       "i":  "photos/r88-my9xe80u-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  16934
+                      "w":  16934,
+                      "c":  "золото"
                   },
                   {
                       "id":  "rn-102",
@@ -1295,7 +1366,8 @@
                       "i":  "photos/reex-r92-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  12096
+                      "w":  12096,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "r93",
@@ -1307,7 +1379,8 @@
                       "i":  "photos/reex-r93-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  10685
+                      "w":  10685,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "r94",
@@ -1319,7 +1392,8 @@
                       "i":  "photos/r94-my9tij2x.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  10282
+                      "w":  10282,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "r95",
@@ -1331,7 +1405,8 @@
                       "i":  "photos/reex-r95-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  11927
+                      "w":  11927,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "r96",
@@ -1342,7 +1417,8 @@
                       "g":  "Газовые варочные панели",
                       "i":  "photos/r96-my9tj79o.jpg",
                       "n":  false,
-                      "np":  true
+                      "np":  true,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "r97",
@@ -1354,7 +1430,8 @@
                       "i":  "photos/reex-r97-hq.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  23585
+                      "w":  23585,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "rn-111",
@@ -1407,7 +1484,8 @@
                       "i":  "photos/reex-r101-hq-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  7000
+                      "w":  7000,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "r102",
@@ -1419,7 +1497,8 @@
                       "i":  "photos/r102-my9tj0hl-gcrop.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  6168
+                      "w":  6168,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "rn-116",
@@ -1614,7 +1693,8 @@
                       "i":  "photos/r103-mya1aduw-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  9944
+                      "w":  9944,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r104",
@@ -1626,7 +1706,8 @@
                       "i":  "photos/r104-my9y1kc2-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  9300
+                      "w":  9300,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r105",
@@ -1638,7 +1719,8 @@
                       "i":  "photos/r105-mya1a81j-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  6937
+                      "w":  6937,
+                      "c":  "черный"
                   },
                   {
                       "id":  "rn-133",
@@ -1691,7 +1773,8 @@
                       "i":  "photos/r108-mya19qut-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  5000
+                      "w":  5000,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r109",
@@ -1703,7 +1786,8 @@
                       "i":  "photos/r109-mya19mvf-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  5000
+                      "w":  5000,
+                      "c":  "серый"
                   },
                   {
                       "id":  "r110",
@@ -1715,7 +1799,8 @@
                       "i":  "photos/r110-mya19hlj-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  5425
+                      "w":  5425,
+                      "c":  "нержавейка"
                   },
                   {
                       "id":  "r111",
@@ -1727,7 +1812,8 @@
                       "i":  "photos/r111-mya19bo0-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  7430
+                      "w":  7430,
+                      "c":  "серый"
                   },
                   {
                       "id":  "r112",
@@ -1739,7 +1825,8 @@
                       "i":  "photos/r112-my9y82ro-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  9700
+                      "w":  9700,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r113",
@@ -1751,7 +1838,8 @@
                       "i":  "photos/r113-mya18xpa-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  6939
+                      "w":  6939,
+                      "c":  "белый"
                   },
                   {
                       "id":  "rn-143",
@@ -1776,7 +1864,8 @@
                       "i":  "photos/r115-mya18n5w-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  6950
+                      "w":  6950,
+                      "c":  "белый"
                   },
                   {
                       "id":  "nmya1b4ax",
@@ -1788,7 +1877,8 @@
                       "i":  "photos/nmya1b4ax-mya1bmsx-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  6950
+                      "w":  6950,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r116",
@@ -1800,7 +1890,8 @@
                       "i":  "photos/r116-mya18goy-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  5000
+                      "w":  5000,
+                      "c":  "белый"
                   },
                   {
                       "id":  "r117",
@@ -1812,7 +1903,8 @@
                       "i":  "photos/r117-mya18bgl-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  7119
+                      "w":  7119,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "r118",
@@ -1824,7 +1916,8 @@
                       "i":  "photos/r118-mya185hv-gcrop.jpg",
                       "n":  true,
                       "np":  false,
-                      "w":  5000
+                      "w":  5000,
+                      "c":  "бежевый"
                   },
                   {
                       "id":  "rn-148",
@@ -1832,7 +1925,7 @@
                       "g":  "Аксессуары",
                       "f":  "REEX",
                       "t":  "Угольный фильтр к вытяжке",
-                      "c":  "",
+                      "c":  "черный",
                       "d":  "в комлекте 2 шт , рекомендована замена фильтра через 6 месяцев после использования\nПроизводство: Турция, гарантия 3 года",
                       "p":  1215,
                       "i":  "photos/rn-148-mya1dh7q.jpg",
@@ -1850,7 +1943,8 @@
                       "i":  "photos/r120-mya1dkde.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  1000
+                      "w":  1000,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r121",
@@ -1862,7 +1956,8 @@
                       "i":  "photos/r121-mya1diwe.jpg",
                       "n":  false,
                       "np":  false,
-                      "w":  1000
+                      "w":  1000,
+                      "c":  "черный"
                   },
                   {
                       "id":  "r119",
@@ -1872,7 +1967,8 @@
                       "p":  1215,
                       "g":  "Вытяжки",
                       "i":  "photos/r119-mya1dm2x.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   }
               ]
 }

@@ -1,4 +1,16 @@
-# Block AI scrapers and model training crawlers
+# Block all search engines and AI crawlers (direct-link catalog only)
+User-agent: Yandex
+Disallow: /
+
+User-agent: Googlebot
+Disallow: /
+
+User-agent: Bingbot
+Disallow: /
+
+User-agent: Mail.RU_Bot
+Disallow: /
+
 User-agent: GPTBot
 Disallow: /
 
@@ -63,4 +75,4 @@ User-agent: Moonshot
 Disallow: /
 
 User-agent: *
-Disallow: /data/
+Disallow: /

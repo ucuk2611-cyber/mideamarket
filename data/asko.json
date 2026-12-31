@@ -11,7 +11,8 @@
                       "i":  "photos/asko/hs60w.jpg",
                       "n":  false,
                       "a":  "Выдвижная полка Asko HS60W",
-                      "src":  "https://ru.asko.com/laundry/hidden-helpers/746295/"
+                      "src":  "https://ru.asko.com/laundry/hidden-helpers/746295/",
+                      "c":  "белый"
                   },
                   {
                       "id":  "asko-w1084bw",
@@ -24,7 +25,8 @@
                       "i":  "photos/asko/w1084bw.jpg",
                       "n":  false,
                       "a":  "Соло стиральная машина ASKO W1084BW ( 8 кг )",
-                      "src":  "https://ru.asko.com/laundry/washing-machines/classic/746386/"
+                      "src":  "https://ru.asko.com/laundry/washing-machines/classic/746386/",
+                      "c":  "белый"
                   },
                   {
                       "id":  "asko-w3096cw",
@@ -37,7 +39,8 @@
                       "i":  "photos/asko/w3096cw.jpg",
                       "n":  false,
                       "a":  "Соло стиральная машина ASKO W3096CW ( 9 кг)",
-                      "src":  "https://ru.asko.com/laundry/washing-machines/logic/745663/"
+                      "src":  "https://ru.asko.com/laundry/washing-machines/logic/745663/",
+                      "c":  "белый"
                   },
                   {
                       "id":  "asko-w3096rw",
@@ -50,7 +53,8 @@
                       "i":  "photos/asko/w3096rw.jpg",
                       "n":  false,
                       "a":  "Соло стиральная машина ASKO W3096RW",
-                      "src":  "https://ru.asko.com/laundry/washing-machines/logic/745812/"
+                      "src":  "https://ru.asko.com/laundry/washing-machines/logic/745812/",
+                      "c":  "белый"
                   },
                   {
                       "id":  "asko-w3114cxlw",
@@ -63,7 +67,8 @@
                       "i":  "photos/asko/w3114cxlw.jpg",
                       "n":  false,
                       "a":  "Соло стиральная машина ASKO W3114CXLW ( 11 кг )",
-                      "src":  "https://ru.asko.com/laundry/washing-machines/logic/745664/"
+                      "src":  "https://ru.asko.com/laundry/washing-machines/logic/745664/",
+                      "c":  "белый"
                   },
                   {
                       "id":  "asko-t108hbw",
@@ -76,7 +81,8 @@
                       "i":  "photos/asko/t108hbw.jpg",
                       "n":  false,
                       "a":  "Соло сушильная машина ASKO T108HBW ( 8 кг )",
-                      "src":  "https://ru.asko.com/laundry/drying-machines/classic/746365/"
+                      "src":  "https://ru.asko.com/laundry/drying-machines/classic/746365/",
+                      "c":  "белый"
                   },
                   {
                       "id":  "asko-t108hw",
@@ -89,7 +95,8 @@
                       "i":  "photos/asko/t108hw.jpg",
                       "n":  false,
                       "a":  "Соло сушильная машина ASKO T108HW",
-                      "src":  "https://ru.asko.com/laundry/drying-machines/classic/745173/"
+                      "src":  "https://ru.asko.com/laundry/drying-machines/classic/745173/",
+                      "c":  "белый"
                   },
                   {
                       "id":  "asko-t309hcw",
@@ -102,7 +109,8 @@
                       "i":  "photos/asko/t309hcw.jpg",
                       "n":  false,
                       "a":  "Соло сушильная машина ASKO T309HCW",
-                      "src":  "https://ru.asko.com/laundry/drying-machines/logic/745172/"
+                      "src":  "https://ru.asko.com/laundry/drying-machines/logic/745172/",
+                      "c":  "белый"
                   },
                   {
                       "id":  "asko-t310hcxlw-p",
@@ -115,7 +123,8 @@
                       "i":  "photos/asko/t310hcxlw-p.jpg",
                       "n":  false,
                       "a":  "Сушильная машина Asko T310HCXLW.P",
-                      "src":  "https://ru.asko.com/laundry/drying-machines/logic/745171/"
+                      "src":  "https://ru.asko.com/laundry/drying-machines/logic/745171/",
+                      "c":  "белый"
                   }
               ],
     "groups":  [

@@ -18,7 +18,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-1.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "серый"
                   },
                   {
                       "id":  "ac-2",
@@ -30,7 +31,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-2.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "ac-3",
@@ -42,7 +44,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-3.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "серый"
                   },
                   {
                       "id":  "ac-4",
@@ -54,7 +57,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-k30300b.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "графит"
                   },
                   {
                       "id":  "ac-5",
@@ -66,7 +70,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-5.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "нержавейка"
                   },
                   {
                       "id":  "ac-6",
@@ -78,7 +83,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-6.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "графит"
                   },
                   {
                       "id":  "ac-7",
@@ -90,7 +96,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-7.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "серый"
                   },
                   {
                       "id":  "ac-8",
@@ -102,7 +109,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-8.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "ac-9",
@@ -114,7 +122,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-9.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "ac-10",
@@ -126,7 +135,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-10.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "золото"
                   },
                   {
                       "id":  "ac-11",
@@ -138,7 +148,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-11.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "нержавейка"
                   },
                   {
                       "id":  "ac-12",
@@ -150,7 +161,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-12.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бронза"
                   },
                   {
                       "id":  "ac-13",
@@ -162,7 +174,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-13.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "сатин"
                   },
                   {
                       "id":  "ac-14",
@@ -174,7 +187,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-14.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "графит"
                   },
                   {
                       "id":  "ac-15",
@@ -186,7 +200,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-15.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бронза"
                   },
                   {
                       "id":  "ac-16",
@@ -198,7 +213,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-16.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "сатин"
                   },
                   {
                       "id":  "ac-17",
@@ -210,7 +226,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-17.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "графит"
                   },
                   {
                       "id":  "ac-18",
@@ -222,7 +239,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-18.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "графит"
                   },
                   {
                       "id":  "ac-19",
@@ -234,7 +252,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-19.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "сатин"
                   },
                   {
                       "id":  "ac-20",
@@ -246,7 +265,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-20.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "нержавейка"
                   },
                   {
                       "id":  "ac-21",
@@ -258,7 +278,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-21.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бронза"
                   },
                   {
                       "id":  "ac-22",
@@ -270,7 +291,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-22.png",
-                      "n":  false
+                      "n":  false,
+                      "c":  "серый"
                   },
                   {
                       "id":  "ac-23",
@@ -282,7 +304,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-23.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "ac-24",
@@ -294,7 +317,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-24.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бронза"
                   },
                   {
                       "id":  "ac-25",
@@ -306,7 +330,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-25.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "сатин"
                   },
                   {
                       "id":  "ac-26",
@@ -318,7 +343,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-26.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "оружейная сталь"
                   },
                   {
                       "id":  "ac-27",
@@ -330,7 +356,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-27.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "ac-28",
@@ -342,7 +369,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-28.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бронза"
                   },
                   {
                       "id":  "ac-29",
@@ -354,7 +382,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-29.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "сатин"
                   },
                   {
                       "id":  "ac-30",
@@ -366,7 +395,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-30.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "золото"
                   },
                   {
                       "id":  "ac-31",
@@ -378,7 +408,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-31.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "сатин"
                   },
                   {
                       "id":  "ac-32",
@@ -390,7 +421,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-32.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бронза"
                   },
                   {
                       "id":  "ac-33",
@@ -402,7 +434,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-33.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "оружейная сталь"
                   },
                   {
                       "id":  "ac-34",
@@ -414,7 +447,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-34.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "сатин"
                   },
                   {
                       "id":  "ac-35",
@@ -426,7 +460,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-35.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "хром"
                   },
                   {
                       "id":  "ac-36",
@@ -438,7 +473,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-36.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "оружейная сталь"
                   },
                   {
                       "id":  "ac-37",
@@ -450,7 +486,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-37.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "белый"
                   },
                   {
                       "id":  "ac-38",
@@ -462,7 +499,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-38.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "графит"
                   },
                   {
                       "id":  "ac-39",
@@ -474,7 +512,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-39.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "графит"
                   },
                   {
                       "id":  "ac-40",
@@ -486,7 +525,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-40.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "золото"
                   },
                   {
                       "id":  "ac-41",
@@ -498,7 +538,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-41.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "ac-42",
@@ -510,7 +551,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-42.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "сатин"
                   },
                   {
                       "id":  "ac-43",
@@ -522,7 +564,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-43.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "ac-44",
@@ -534,7 +577,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-44.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "оружейная сталь"
                   },
                   {
                       "id":  "ac-45",
@@ -546,7 +590,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-45.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "золото"
                   },
                   {
                       "id":  "ac-46",
@@ -558,7 +603,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-46.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "ac-47",
@@ -570,7 +616,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-47.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "сатин"
                   },
                   {
                       "id":  "ac-48",
@@ -582,7 +629,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-48.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "ac-49",
@@ -594,7 +642,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-49.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "золото"
                   },
                   {
                       "id":  "ac-50",
@@ -606,7 +655,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-50.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "золото"
                   },
                   {
                       "id":  "ac-51",
@@ -618,7 +668,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-51.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "хром"
                   },
                   {
                       "id":  "ac-52",
@@ -630,7 +681,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-52.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "золото"
                   },
                   {
                       "id":  "ac-53",
@@ -642,7 +694,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-53.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "золото"
                   },
                   {
                       "id":  "ac-54",
@@ -654,7 +707,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-54.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "графит"
                   },
                   {
                       "id":  "ac-55",
@@ -666,7 +720,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-55.png",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бронза"
                   },
                   {
                       "id":  "ac-56",
@@ -678,7 +733,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-56.png",
-                      "n":  false
+                      "n":  false,
+                      "c":  "сатин"
                   },
                   {
                       "id":  "ac-57",
@@ -690,7 +746,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-57.png",
-                      "n":  false
+                      "n":  false,
+                      "c":  "графит"
                   },
                   {
                       "id":  "ac-58",
@@ -702,7 +759,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-58.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бронза"
                   },
                   {
                       "id":  "ac-59",
@@ -714,7 +772,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-59.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "сатин"
                   },
                   {
                       "id":  "ac-60",
@@ -726,7 +785,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-60.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "графит"
                   },
                   {
                       "id":  "ac-61",
@@ -738,7 +798,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-61.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "бронза"
                   },
                   {
                       "id":  "ac-62",
@@ -750,7 +811,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-62.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "графит"
                   },
                   {
                       "id":  "ac-63",
@@ -762,7 +824,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-63.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "сатин"
                   },
                   {
                       "id":  "ac-64",
@@ -774,7 +837,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-64.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "сатин"
                   },
                   {
                       "id":  "ac-65",
@@ -786,7 +850,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/disp-franke-te75s.png",
-                      "n":  false
+                      "n":  false,
+                      "c":  "нержавейка"
                   },
                   {
                       "id":  "ac-66",
@@ -798,7 +863,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/disp-fcd1002e-real.png",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "ac-67",
@@ -810,7 +876,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/disp-fcd602-real.png",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "ac-68",
@@ -822,7 +889,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/disp-fcd703-real.png",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "ac-69",
@@ -834,7 +902,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/disp-zorg-zr75d.png",
-                      "n":  false
+                      "n":  false,
+                      "c":  "черный"
                   },
                   {
                       "id":  "ac-70",
@@ -846,7 +915,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-70.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "серый"
                   },
                   {
                       "id":  "ac-71",
@@ -858,7 +928,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-71.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "серый"
                   },
                   {
                       "id":  "ac-72",
@@ -870,7 +941,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-72.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "серый"
                   },
                   {
                       "id":  "ac-73",
@@ -882,7 +954,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-73.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "серый"
                   },
                   {
                       "id":  "ac-74",
@@ -894,7 +967,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-74.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "серый"
                   },
                   {
                       "id":  "ac-75",
@@ -906,7 +980,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-75.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "серый"
                   },
                   {
                       "id":  "ac-76",
@@ -918,7 +993,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-76.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "белый"
                   },
                   {
                       "id":  "ac-77",
@@ -930,7 +1006,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-77.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "нержавейка"
                   },
                   {
                       "id":  "ac-78",
@@ -942,7 +1019,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-78.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "нержавейка"
                   },
                   {
                       "id":  "ac-79",
@@ -954,7 +1032,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-79.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "нержавейка"
                   },
                   {
                       "id":  "ac-80",
@@ -966,7 +1045,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-80.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "нержавейка"
                   },
                   {
                       "id":  "ac-81",
@@ -978,7 +1058,8 @@
                       "p":  0,
                       "np":  true,
                       "i":  "photos/acc-ac-81.jpg",
-                      "n":  false
+                      "n":  false,
+                      "c":  "нержавейка"
                   }
               ]
 }
