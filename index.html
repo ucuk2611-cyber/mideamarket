@@ -13,7 +13,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="noai, noimageai">
+<meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<meta name="yandex" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -57,6 +59,33 @@ main{max-width:1000px;margin:0 auto;padding:10px;display:grid;gap:12px;grid-temp
 @media (hover:hover){.it:hover .imbox img{transform:scale(1.035)}}
 .imbox .stk{position:absolute;left:8px;top:8px;z-index:3;margin:0;box-shadow:0 1px 4px rgba(0,0,0,.08);pointer-events:none}
 .imbox .nw-b{position:absolute;right:8px;top:8px;z-index:3;background:var(--ac);color:var(--on);font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.12);pointer-events:none}
+.imbox .set-tag{position:absolute;left:8px;bottom:8px;z-index:3;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(21,59,138,.90);color:#fff;text-decoration:none;border:1px solid rgba(147,197,253,.55);box-shadow:0 2px 8px rgba(15,35,75,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .14s,background .14s}
+.imbox .set-tag:hover{background:#1d4ed8;transform:translateY(-1px)}
+.cmpb{appearance:none;border:1px solid var(--ln);background:var(--sf);color:var(--mut);width:34px;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1;cursor:pointer;padding:0;transition:.15s;flex:0 0 34px}
+.cmpb:hover{border-color:var(--ac);color:var(--ac)}
+.cmpb.on{background:var(--btn-bg);border-color:var(--ac);color:var(--on);box-shadow:0 2px 8px rgba(26,95,214,.25)}
+@media (max-width:410px){.row-acts{gap:4px}.cmpb,.favb{width:31px;height:31px;flex:0 0 31px;font-size:14px}.shr{width:34px;height:34px}.jbtn{height:34px;padding:0 7px;font-size:11.5px}.q .qadd{height:34px;padding:0 11px;font-size:12.5px}}
+#cmpbar{position:fixed;left:14px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:24;display:inline-flex;align-items:center;gap:6px;background:var(--btn-bg);color:var(--on);padding:4px 6px 4px 12px;border-radius:999px;box-shadow:0 8px 24px rgba(15,35,75,.28);border:1px solid rgba(255,255,255,.22);-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}
+#cmpbar button{appearance:none;border:0;background:none;color:inherit;font:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:5px 4px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#cmpbar .cmpx{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.18);justify-content:center;font-size:16px;padding:0}
+#cmpbar .cmpx:hover{background:rgba(255,255,255,.32)}
+.mod-box.cmp-box{width:min(940px,100%)}
+.cmp-sw{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;user-select:none}
+.cmp-sw input{width:16px;height:16px;accent-color:var(--ac);margin:0;cursor:pointer}
+.cmp-wrap{overflow:auto;max-height:70vh;overscroll-behavior:contain}
+.cmp-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:460px}
+.cmp-tbl th,.cmp-tbl td{padding:9px 11px;border-bottom:1px solid var(--ln);border-right:1px solid var(--ln);vertical-align:top;text-align:left}
+.cmp-tbl th:last-child,.cmp-tbl td:last-child{border-right:0}
+.cmp-tbl th.cmp-k{position:sticky;left:0;z-index:2;background:var(--sf);color:var(--mut);font-size:12px;font-weight:700;width:155px;min-width:120px}
+.cmp-tbl tr.diff td{background:rgba(37,99,235,.06)}
+.cmp-tbl tr.diff th.cmp-k{color:var(--ac)}
+.cmp-head{position:relative;display:flex;flex-direction:column;gap:7px;min-width:170px}
+.cmp-head img{width:100%;height:110px;object-fit:contain;background:#fff;border-radius:10px;padding:6px;box-sizing:border-box;border:1px solid var(--ln);cursor:zoom-in}
+.cmp-head b{font-size:13.5px;line-height:1.25;color:var(--ink)}
+.cmp-rm{position:absolute;right:4px;top:4px;width:26px;height:26px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);color:var(--mut);font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cmp-rm:hover{border-color:#dc2626;color:#dc2626}
+.cmp-pr{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cmp-add{appearance:none;border:0;background:var(--btn-bg);color:var(--on);font:inherit;font-size:12.5px;font-weight:700;padding:7px 10px;border-radius:9px;cursor:pointer;width:100%}
 .bd{flex:1;min-width:0;display:flex;flex-direction:column}
 .m{font-weight:800;font-size:15.5px;line-height:1.25;overflow-wrap:anywhere}
 .nw{color:var(--ac);font-size:11px;font-weight:800;margin-left:4px}
@@ -594,6 +623,7 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile{text-decoration:none;bo
 <main id="list"></main>
 <section id="sets" hidden></section>
 <div id="toast"></div>
+<div id="cmpbar" hidden><button type="button" id="cmpopen">⚖ Сравнить (<span id="cmpcnt">0</span>)</button><button type="button" class="cmpx" id="cmpclr" aria-label="Очистить сравнение" title="Очистить">×</button></div>
 <button id="topbtn" type="button" aria-label="Наверх" title="Наверх">↑</button>
 <div class="bar"><div><div style="font-size:12px;color:var(--mut)" id="cnt">Ничего не выбрано</div><b id="tot">0 ₽</b></div><button class="btn" id="open">Мой заказ</button></div>
 
@@ -669,7 +699,105 @@ let WA='79896656959';
 const $=s=>document.querySelector(s);
 const money=n=>n.toLocaleString('ru-RU')+'\u00a0₽';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let SETS=[],setBrand='Все',setColor='Все',setOnlyStock=false,pendingSetId='';
+let SETS=[],SETS_BY_ITEM={},setBrand='Все',setColor='Все',setOnlyStock=false,pendingSetId='';
+function rebuildSetIndex(){
+ SETS_BY_ITEM={};
+ SETS.forEach(s=>{(s.items||[]).forEach(id=>{if(!SETS_BY_ITEM[id])SETS_BY_ITEM[id]=[];SETS_BY_ITEM[id].push(s)})});
+}
+let CMP=[];
+try{const sc=JSON.parse(localStorage.getItem('elicor_cmp')||'[]');if(Array.isArray(sc))CMP=sc.slice(0,4)}catch(e){}
+function saveCmp(){try{localStorage.setItem('elicor_cmp',JSON.stringify(CMP))}catch(e){}}
+function updCmpBar(){
+ CMP=CMP.filter(id=>!!byId[id]);
+ const bar=$('#cmpbar');if(!bar)return;
+ bar.hidden=!CMP.length;
+ const c=$('#cmpcnt');if(c)c.textContent=CMP.length;
+}
+function toggleCmp(id){
+ const i=CMP.indexOf(id);
+ if(i>=0){CMP.splice(i,1);showToast('Убрано из сравнения')}
+ else{
+  if(CMP.length>=4){showToast('Можно сравнить до 4 моделей');return}
+  CMP.push(id);showToast('Добавлено к сравнению ('+CMP.length+')');
+ }
+ saveCmp();updCmpBar();
+ document.querySelectorAll('.it[data-id="'+id.replace(/"/g,'')+'"] .cmpb').forEach(b=>b.classList.toggle('on',CMP.includes(id)));
+}
+function parseSpecsMap(d){
+ const map=new Map();
+ String(d||'').split(/\r?\n/).forEach(line=>{
+  const s=line.trim();if(!s)return;
+  const i=s.indexOf(':');
+  if(i>0&&i<46){
+   const k=s.slice(0,i).trim(),val=s.slice(i+1).trim();
+   if(k&&val&&!map.has(k))map.set(k,val);
+  }
+ });
+ return map;
+}
+function openCompareModal(){
+ updCmpBar();
+ if(!CMP.length)return;
+ const items=CMP.map(id=>byId[id]).filter(Boolean);
+ if(!items.length)return;
+ let onlyDiff=false;
+ const ov=document.createElement('div');
+ ov.className='mod-ov';
+ const render=()=>{
+  const curItems=CMP.map(id=>byId[id]).filter(Boolean);
+  if(!curItems.length){close();return}
+  const vs=curItems.map(x=>x.v?variant(x):x);
+  const specMaps=vs.map((v,idx)=>parseSpecsMap(v.d||curItems[idx].d));
+  const allKeys=[];
+  specMaps.forEach(m=>m.forEach((_,k)=>{if(!allKeys.includes(k))allKeys.push(k)}));
+  const headCols=curItems.map((x,idx)=>{
+   const v=vs[idx],md=v.m||x.m,inCart=qty[v.id]||0;
+   return '<td><div class="cmp-head"><button type="button" class="cmp-rm" data-cmprm="'+esc(x.id)+'" aria-label="Убрать">×</button>'+
+    (v.i?'<img src="'+esc(v.i)+'" alt="'+esc(md)+'" data-cmplb="'+esc(v.i)+'" data-cmplbt="'+esc(full(v)+' · '+priceText(v))+'">':'')+
+    '<b>'+esc(full(v))+'</b>'+
+    '<div class="cmp-pr">'+esc(priceText(v))+'</div>'+
+    '<div>'+stockBadge(v)+'</div>'+
+    '<button type="button" class="cmp-add" data-cmpadd="'+esc(v.id)+'">'+(inCart?'В корзине ('+inCart+') +1':'В корзину')+'</button>'+
+   '</div></td>';
+  }).join('');
+  const makeRow=(label,vals)=>{
+   const norm=vals.map(z=>String(z||'—').trim().toLowerCase());
+   const isDiff=vals.length>1&&new Set(norm).size>1;
+   if(onlyDiff&&!isDiff)return '';
+   return '<tr'+(isDiff?' class="diff"':'')+'><th class="cmp-k">'+esc(label)+'</th>'+vals.map(z=>'<td>'+esc(z||'—')+'</td>').join('')+'</tr>';
+  };
+  let bodyRows='';
+  bodyRows+=makeRow('Бренд',curItems.map(x=>x.f||'—'));
+  bodyRows+=makeRow('Категория',curItems.map(x=>x.g||'—'));
+  bodyRows+=makeRow('Цвет',curItems.map((x,idx)=>{const cs=itemColors(x);return cs.length?cs.map(c=>c.name).join(', '):(vs[idx].c||x.c||'—')}));
+  allKeys.forEach(k=>{bodyRows+=makeRow(k,specMaps.map(m=>m.get(k)||'—'))});
+  ov.innerHTML='<div class="mod-box cmp-box" role="dialog" aria-modal="true">'+
+   '<div class="mod-hd"><div><b>Сравнение моделей ('+curItems.length+')</b><div class="mod-sub">Отличия выделены синим</div></div><div style="display:flex;align-items:center;gap:12px"><label class="cmp-sw"><input type="checkbox" id="cmpdiff"'+(onlyDiff?' checked':'')+'>Только отличия</label><button type="button" class="mod-btn" data-cmpx style="padding:6px 11px;font-size:18px;line-height:1" aria-label="Закрыть">×</button></div></div>'+
+   '<div class="cmp-wrap"><table class="cmp-tbl"><tbody><tr><th class="cmp-k">Модель</th>'+headCols+'</tr>'+bodyRows+'</tbody></table></div>'+
+   '<div class="mod-ft"><button type="button" class="mod-btn" data-cmpclear>Очистить список</button><button type="button" class="mod-btn pri" data-cmpx>Закрыть</button></div>'+
+  '</div>';
+  const df=ov.querySelector('#cmpdiff');
+  if(df)df.onchange=()=>{onlyDiff=df.checked;render()};
+ };
+ const close=()=>{ov.remove();document.removeEventListener('keydown',onKey);if($('#pick').hidden&&$('#lb').hidden&&!document.querySelector('.mod-ov:not([hidden])'))document.body.classList.remove('locked')};
+ const onKey=ev=>{if(ev.key==='Escape'&&$('#lb').hidden)close()};
+ document.addEventListener('keydown',onKey);
+ document.body.classList.add('locked');
+ ov.onclick=ev=>{
+  if(ev.target===ov||ev.target.closest('[data-cmpx]')){close();return}
+  if(ev.target.closest('[data-cmpclear]')){CMP=[];saveCmp();updCmpBar();document.querySelectorAll('.cmpb.on').forEach(b=>b.classList.remove('on'));close();return}
+  const rm=ev.target.closest('[data-cmprm]');
+  if(rm){CMP=CMP.filter(id=>id!==rm.dataset.cmprm);saveCmp();updCmpBar();document.querySelectorAll('.it[data-id="'+rm.dataset.cmprm.replace(/"/g,'')+'"] .cmpb').forEach(b=>b.classList.remove('on'));render();return}
+  const ad=ev.target.closest('[data-cmpadd]');
+  if(ad){chg(ad.dataset.cmpadd,1);render();return}
+  const lb=ev.target.closest('[data-cmplb]');
+  if(lb){openLb(lb.dataset.cmplb,lb.dataset.cmplbt||'');return}
+ };
+ render();
+ document.body.appendChild(ov);
+}
+$('#cmpopen').onclick=openCompareModal;
+$('#cmpclr').onclick=()=>{CMP=[];saveCmp();updCmpBar();document.querySelectorAll('.cmpb.on').forEach(b=>b.classList.remove('on'));showToast('Список сравнения очищен')};
 const SET_HEX={'чёрный':'#1e293b','белый':'#f8fafc','бежевый':'#e5d3b3','серый':'#94a3b8'};
 let qty={},grp='Все',qs='',firm='Все',view='home',searchAll=false,navDepth=0,applyingPop=false,sortBy='orig',colFilter='',onlyStock=false,STOCK=null,STOCK_DATE='';
 function curNavState(extra){return Object.assign({v:view,b:brand,g:grp,f:firm,q:qs,sa:searchAll,ord:$('#ord').style.display==='block',pick:!$('#pick').hidden,lb:!$('#lb').hidden},extra||{})}
@@ -1019,8 +1147,10 @@ function stockBadge(x){
 }
 function row(x){const vv=x.v||[],v=vv.length?variant(x):null,px=v||x,im=v?v.i:x.i,n=v?qty[v.id]||0:qty[x.id]||0,any=vv.length?vv.some(z=>qty[z.id]>0):n>0,md=v?v.m||x.m:x.m,note=v?v.note||x.note||'':x.note||'';let colors='';
  if(vv.length){const idx=vv.indexOf(v);colors='<div class="pick"><div class="pickh">Цвет: <b class="cname">'+esc(v.k)+'</b></div><div class="sws" role="group" aria-label="Цвет">'+vv.map((z,i)=>'<button type="button" class="sw'+(i===idx?' on':'')+'" style="background:'+esc(z.h)+'" title="'+esc(z.k)+'" aria-label="'+esc(z.k)+'" aria-pressed="'+(i===idx)+'" data-v="'+i+'"></button>').join('')+'</div></div>'}
- const media='<div class="imbox">'+stockBadge(px)+(x.n?'<span class="nw-b">Новинка</span>':'')+(im?'<img src="'+esc(im)+'" alt="'+esc(md+(v?' · '+v.k:''))+'" loading="lazy">':'<div class="ph"></div>')+'</div>';
- return '<article class="it'+(x.id==='combo'?' promo':'')+(any?' sel':'')+'" data-id="'+esc(x.id)+'">'+media+'<div class="bd"><div class="m"><span class="mn">'+esc(md)+'</span>'+(note?' <span class="knote">('+esc(note)+')</span>':'')+'</div><div class="t">'+esc(x.t+(x.f?' · '+x.f:''))+'</div>'+colors+'<div class="d"><div class="dl">'+descHtml(v&&v.d?v.d:x.d)+'</div></div><div class="row"><span class="pr'+(hasPrice(px)?'':' req')+'">'+priceText(px)+'</span><div class="row-acts"><button type="button" class="favb'+(favs.has(x.id)?' on':'')+'" data-fav aria-label="В избранное" title="В избранное">'+(favs.has(x.id)?'♥':'♡')+'</button><button type="button" class="jbtn" data-jpg aria-label="Скачать карточку JPG" title="Выгрузить красивую карточку в JPEG">JPG</button><button type="button" class="shr" data-shr aria-label="Поделиться товаром" title="Поделиться"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><div class="q'+(n===0?' zero':'')+'"><button type="button" class="qadd" data-a="1">В корзину</button><button type="button" data-a="-1" aria-label="Меньше">−</button><span>'+n+'</span><button type="button" data-a="1" aria-label="Больше">+</button></div></div></div></div></article>'}
+ const inSets=SETS_BY_ITEM[x.id]||(v&&SETS_BY_ITEM[v.id])||[];
+ const setBadge=inSets.length?'<a href="#sets&set='+esc(inSets[0].id)+'" class="set-tag" data-gotoset="'+esc(inSets[0].id)+'" title="Смотреть готовый комплект с этим товаром">✦ '+(inSets.length>1?'В '+inSets.length+' комплектах':'В комплекте')+' →</a>':'';
+ const media='<div class="imbox">'+stockBadge(px)+(x.n?'<span class="nw-b">Новинка</span>':'')+setBadge+(im?'<img src="'+esc(im)+'" alt="'+esc(md+(v?' · '+v.k:''))+'" loading="lazy">':'<div class="ph"></div>')+'</div>';
+ return '<article class="it'+(x.id==='combo'?' promo':'')+(any?' sel':'')+'" data-id="'+esc(x.id)+'">'+media+'<div class="bd"><div class="m"><span class="mn">'+esc(md)+'</span>'+(note?' <span class="knote">('+esc(note)+')</span>':'')+'</div><div class="t">'+esc(x.t+(x.f?' · '+x.f:''))+'</div>'+colors+'<div class="d"><div class="dl">'+descHtml(v&&v.d?v.d:x.d)+'</div></div><div class="row"><span class="pr'+(hasPrice(px)?'':' req')+'">'+priceText(px)+'</span><div class="row-acts"><button type="button" class="cmpb'+(CMP.includes(x.id)?' on':'')+'" data-cmp aria-label="Сравнить" title="Добавить к сравнению">⚖</button><button type="button" class="favb'+(favs.has(x.id)?' on':'')+'" data-fav aria-label="В избранное" title="В избранное">'+(favs.has(x.id)?'♥':'♡')+'</button><button type="button" class="jbtn" data-jpg aria-label="Скачать карточку JPG" title="Выгрузить красивую карточку в JPEG">JPG</button><button type="button" class="shr" data-shr aria-label="Поделиться товаром" title="Поделиться"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><div class="q'+(n===0?' zero':'')+'"><button type="button" class="qadd" data-a="1">В корзину</button><button type="button" data-a="-1" aria-label="Меньше">−</button><span>'+n+'</span><button type="button" data-a="1" aria-label="Больше">+</button></div></div></div></div></article>'}
 const inSec=x=>searchAll||itemSec(x)===brand;
 let toastT=null;
 function showToast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2200)}
@@ -1230,7 +1360,7 @@ function openSets(){
 function draw(){
  if(view==='sets'&&!qs.trim()){
   $('#home').hidden=true;$('#list').hidden=true;$('#ltools').hidden=true;$('#ctxrow').hidden=false;$('#sets').hidden=false;
-  $('#ctx').textContent='Готовые комплекты · '+SETS.length;
+  $('#ctx').textContent='Готовые комплекты · '+SETS.length;syncTitle();
   renderSets();if(!$('#pick').hidden)setHint();return;
  }
  $('#sets').hidden=true;
@@ -1239,6 +1369,7 @@ function draw(){
  $('#list').hidden=showHome;
  $('#ctxrow').hidden=showHome;
  $('#ltools').hidden=showHome;
+ syncTitle();
  if(showHome){renderHome();if(!$('#pick').hidden)setHint();return}
  renderListTools();
  if(colFilter){D.items.forEach(x=>{if(x.v){const idx=x.v.findIndex(v=>(v.k||'').trim()===colFilter);if(idx>=0)picked[x.id]=idx}})}
@@ -1282,7 +1413,18 @@ function firmNames(){const a=[];D.items.forEach(x=>{if(inSec(x)&&(grp==='Все'
 const countGroup=g=>D.items.filter(x=>inSec(x)&&(firm==='Все'||x.f===firm)&&(g==='Все'||x.g===g)).length;
 const countFirm=f=>D.items.filter(x=>inSec(x)&&(grp==='Все'||x.g===grp)&&(f==='Все'||x.f===f)).length;
 const countSection=s=>D.items.filter(x=>itemSec(x)===s.id).length;
-function ctx(){const s=SECTIONS.find(x=>x.id===brand)||SECTIONS[0],parts=searchAll?['Весь каталог']:[s.name];if(grp!=='Все')parts.push(grp);if(firm!=='Все')parts.push(firm);if(qs.trim())parts.push('поиск: '+qs.trim());$('#ctx').textContent=parts.join(' · ')}
+function syncTitle(){
+ if($('#ord').style.display==='block'){document.title='Мой заказ — ELICOR';return}
+ if(view==='sets'&&!qs.trim()){document.title='Готовые комплекты — ELICOR';return}
+ if(view==='home'&&!qs.trim()){document.title='ELICOR — Каталог встраиваемой техники';return}
+ if(qs.trim()){document.title='Поиск: '+qs.trim()+' — ELICOR';return}
+ const s=SECTIONS.find(x=>x.id===brand)||SECTIONS[0];
+ const parts=[];
+ if(grp!=='Все')parts.push(grp);else parts.push(s.name);
+ if(firm!=='Все')parts.push(firm);
+ document.title=parts.join(' · ')+' — ELICOR';
+}
+function ctx(){const s=SECTIONS.find(x=>x.id===brand)||SECTIONS[0],parts=searchAll?['Весь каталог']:[s.name];if(grp!=='Все')parts.push(grp);if(firm!=='Все')parts.push(firm);if(qs.trim())parts.push('поиск: '+qs.trim());$('#ctx').textContent=parts.join(' · ');syncTitle()}
 function chips(){const fnames=firmNames();if(firm!=='Все'&&!fnames.includes(firm))firm='Все';ctx()}
 function setHint(){const n=filteredItems().length;$('#cathint').textContent='Найдено товаров: '+n}
 const plural=(n,a,b,c)=>{const n10=n%10,n100=n%100;return n10===1&&n100!==11?a:n10>=2&&n10<=4&&(n100<10||n100>=20)?b:c};
@@ -1323,6 +1465,10 @@ $('#hsclr').onclick=()=>{qs='';$('#hs').value='';$('#s').value='';$('#hsclr').hi
 $('#homebtn').onclick=e=>{if(isNewTabClick(e))return;e.preventDefault();try{sessionStorage.setItem('elicor_skip_splash','1')}catch(err){}const base=location.origin+location.pathname;if(location.href===base)location.reload();else location.assign(base)};
 function onItemClick(e){const r=e.target.closest('.it');if(!r)return;
  const x=byId[r.dataset.id];if(!x)return;
+ const gs=e.target.closest('[data-gotoset]');
+ if(gs){if(isNewTabClick(e))return;e.preventDefault();pendingSetId=gs.dataset.gotoset;openSets();return}
+ const cb=e.target.closest('[data-cmp]');
+ if(cb){toggleCmp(x.id);return}
  const sw=e.target.closest('.sw');
  if(sw&&x.v){const i=+sw.dataset.v,v=x.v[i];if(!v)return;picked[x.id]=i;const im=r.querySelector('img');if(im){im.src=v.i;im.alt=(v.m||x.m)+' · '+v.k}const stb=r.querySelector('.imbox .stk');if(stb){const tmp=document.createElement('div');tmp.innerHTML=stockBadge(v);if(tmp.firstChild)stb.replaceWith(tmp.firstChild)}const mn=r.querySelector('.mn');if(mn)mn.textContent=v.m||x.m;const pe=r.querySelector('.pr');if(pe){pe.textContent=priceText(v);pe.classList.toggle('req',!hasPrice(v))}const cn=r.querySelector('.cname');if(cn)cn.textContent=v.k;const dl=r.querySelector('.dl');if(dl)dl.innerHTML=descHtml(v.d||x.d);r.querySelectorAll('.sw').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false')});const qEl=r.querySelector('.q');const nv=qty[v.id]||0;if(qEl){qEl.classList.toggle('zero',nv===0);qEl.querySelector('span').textContent=nv}r.classList.toggle('sel',x.v.some(z=>qty[z.id]>0));return}
  if(e.target.tagName==='IMG'){const v=x.v?variant(x):x;openLb(v.i,full(v)+' · '+priceText(v));return}
@@ -1449,8 +1595,8 @@ function lines(){const a=sel();
 $('#lines').onclick=e=>{const r=e.target.closest('.ln'),b=e.target.closest('button[data-a]');if(r&&b)chg(r.dataset.id,+b.dataset.a)};
 $('#disc').oninput=e=>{setDisc(e.target.value);updateSum();bar();wa()};
 $('#disc').onblur=e=>{e.target.value=discPct||'';updateSum();bar();wa()};
-$('#open').onclick=()=>{$('#ord').style.display='block';$('#msg').textContent='';lines();pushNav({ord:true})};
-$('#back').onclick=()=>navBackOr(()=>{$('#ord').style.display='none';replaceNav({ord:false})});
+$('#open').onclick=()=>{$('#ord').style.display='block';$('#msg').textContent='';lines();pushNav({ord:true});syncTitle()};
+$('#back').onclick=()=>navBackOr(()=>{$('#ord').style.display='none';replaceNav({ord:false});syncTitle()});
 $('#cm').oninput=wa;
 
 function orderText(){const a=sel();
@@ -1975,7 +2121,24 @@ document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 
 const BRANDS=[{id:'midea',name:'Midea',cat:'data/catalog.json',opt:'data/opt.enc.json'},{id:'reex',name:'Reex',cat:'data/reex.json',opt:'data/reex.opt.enc.json'},{id:'gefest',name:'Gefest',cat:'data/gefest.json',opt:'data/gefest.opt.enc.json'},{id:'sinks',name:'Кухонные мойки',cat:'data/sinks.json'},{id:'kuppersberg',name:'Kuppersberg',cat:'data/kuppersberg.json'},{id:'asko',name:'ASKO',cat:'data/asko.json'},{id:'beko',name:'BEKO',cat:'data/beko.json'},{id:'gorenje',name:'GORENJE',cat:'data/gorenje.json'},{id:'hotpoint',name:'Hotpoint-Ariston',cat:'data/hotpoint.json'},{id:'hyundai',name:'Hyundai',cat:'data/hyundai.json'},{id:'dikalan',name:'DIKALAN',cat:'data/dikalan.json'},{id:'oute',name:'OUTE',cat:'data/oute.json'},{id:'fmark',name:'FMARK',cat:'data/fmark.json'},{id:'accessories',name:'Аксессуары и измельчители',cat:'data/accessories.json'}];
 function tabs(){ctx()}
-Promise.all(BRANDS.map(b=>fetch(b.cat+'?v='+CACHE_V).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>({b,j})).catch(()=>null))).then(res=>{
+const CAT_CACHE_KEY='elicor_cat_v1';
+function loadCatalogData(){
+ try{
+  const raw=sessionStorage.getItem(CAT_CACHE_KEY);
+  if(raw){
+   const parsed=JSON.parse(raw);
+   if(parsed&&parsed.v===CACHE_V&&Array.isArray(parsed.res)&&parsed.res.length){
+    return Promise.resolve(parsed.res);
+   }
+  }
+ }catch(e){}
+ return Promise.all(BRANDS.map(b=>fetch(b.cat+'?v='+CACHE_V).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>({b,j})).catch(()=>null))).then(res=>{
+  res=res.filter(Boolean);
+  if(res.length){try{sessionStorage.setItem(CAT_CACHE_KEY,JSON.stringify({v:CACHE_V,res}))}catch(e){}}
+  return res;
+ });
+}
+loadCatalogData().then(res=>{
  res=res.filter(Boolean);if(!res.length)throw 0;
  D={items:[],groups:[]};G={};
  res.forEach(({b,j})=>{
@@ -1992,12 +2155,16 @@ Promise.all(BRANDS.map(b=>fetch(b.cat+'?v='+CACHE_V).then(r=>{if(!r.ok)throw 0;r
  byId=Object.fromEntries(D.items.flatMap(x=>x.v?[x,...x.v]:[x]).map(x=>[x.id,x]));
  Object.keys(qty).forEach(k=>{if(!byId[k]||!(qty[k]>0))delete qty[k]});
  if(!G[brand])brand=SECTIONS[0].id;
- fetch('data/stock.json?v='+CACHE_V).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){STOCK=j.items;STOCK_DATE=j.date||'';draw()}}).catch(()=>{});
- fetch('data/sets.json?v='+CACHE_V).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.sets)){SETS=j.sets;draw()}}).catch(()=>{});
+ try{const cs=JSON.parse(sessionStorage.getItem('elicor_sets_v1')||'null');if(cs&&cs.v===CACHE_V&&Array.isArray(cs.sets)){SETS=cs.sets;rebuildSetIndex()}}catch(e){}
+ try{const ck=JSON.parse(sessionStorage.getItem('elicor_stk_v1')||'null');if(ck&&ck.v===CACHE_V&&ck.items){STOCK=ck.items;STOCK_DATE=ck.date||''}}catch(e){}
+ fetch('data/stock.json?v='+CACHE_V).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){STOCK=j.items;STOCK_DATE=j.date||'';try{sessionStorage.setItem('elicor_stk_v1',JSON.stringify({v:CACHE_V,items:STOCK,date:STOCK_DATE}))}catch(e){}draw()}}).catch(()=>{});
+ fetch('data/sets.json?v='+CACHE_V).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.sets)){SETS=j.sets;rebuildSetIndex();try{sessionStorage.setItem('elicor_sets_v1',JSON.stringify({v:CACHE_V,sets:SETS}))}catch(e){}draw()}}).catch(()=>{});
  const _sk=$('#home-skel');if(_sk)_sk.remove();
  const _fc=$('#favcnt');if(_fc)_fc.textContent=favs.size?favs.size:'';
+ updCmpBar();
  const initSt=parseHash();
  if(initSt){applyNavState(initSt);replaceNav(initSt)}else{replaceNav();chips();draw();bar()}
+ syncTitle();
  loadOpt()}).catch(()=>{$('#list').innerHTML='<p style="padding:14px">Не удалось загрузить каталог. Откройте сайт по ссылке с хостинга, а не как файл на компьютере.</p>'});
 (function(){const sp=document.getElementById('splash');if(!sp)return;const hide=()=>{sp.classList.add('hide');setTimeout(()=>sp.remove(),520)};setTimeout(hide,1500);sp.onclick=hide})();
 (function(){
