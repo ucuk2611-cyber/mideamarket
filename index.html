@@ -488,6 +488,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 @keyframes spIn{to{opacity:1;transform:scale(1)}}
 @keyframes spShine{0%{background-position:120% 0}100%{background-position:-60% 0}}
 @keyframes spLine{to{width:min(220px,56vw)}}
+a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile{text-decoration:none;box-sizing:border-box}
 @media (min-width:900px){
   header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:16px;padding:12px 24px 12px}
   .brand-row{grid-column:2;grid-row:1;margin:0}
@@ -503,10 +504,10 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-logo">ELICOR</div><div class="sp-line"></div></div>
-<script>try{if(sessionStorage.getItem('elicor_skip_splash')==='1'){sessionStorage.removeItem('elicor_skip_splash');document.getElementById('splash').remove()}}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('elicor_skip_splash')==='1'||(location.hash&&location.hash.length>1)){sessionStorage.removeItem('elicor_skip_splash');document.getElementById('splash').remove()}}catch(e){}</script>
 <header>
 <div class="brand-row">
-  <button class="brand-logo" id="homebtn" type="button" aria-label="ELICOR — на главную"><span>ELICOR</span></button>
+  <a class="brand-logo" id="homebtn" href="./" aria-label="ELICOR — на главную"><span>ELICOR</span></a>
 </div>
 <div class="top-ctrl">
   <button class="catbtn" id="catbtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Разделы: выбрать раздел, группу и фирму"><span>Разделы</span><span class="ca" aria-hidden="true">▾</span></button>
@@ -667,6 +668,15 @@ function navHash(st){
  if(st.q)p.set('q',st.q);
  return '#'+p.toString();
 }
+function hrefFor(sec,g,f){
+ if(sec==='__sets')return '#sets';
+ const p=new URLSearchParams();
+ p.set('s',sec);
+ if(g&&g!=='Все')p.set('g',g);
+ if(f&&f!=='Все')p.set('f',f);
+ return '#'+p.toString();
+}
+const isNewTabClick=e=>e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0;
 function pushNav(extra){
  if(applyingPop)return;
  const st=curNavState(extra);
@@ -1070,7 +1080,7 @@ function filteredItems(){
 function renderListTools(){
  const gs=searchAll?[]:(G[brand]||[]).filter(g=>D.items.some(x=>itemSec(x)===brand&&(firm==='Все'||x.f===firm)&&x.g===g));
  $('#qchips').hidden=!gs.length;
- $('#qchips').innerHTML=gs.length?'<button type="button" class="qchip'+(grp==='Все'?' on':'')+'" data-g="Все">Все</button>'+gs.map(g=>'<button type="button" class="qchip'+(grp===g?' on':'')+'" data-g="'+esc(g)+'">'+esc(g)+'</button>').join(''):'';
+ $('#qchips').innerHTML=gs.length?'<a href="'+esc(hrefFor(brand,'Все',firm))+'" class="qchip'+(grp==='Все'?' on':'')+'" data-g="Все">Все</a>'+gs.map(g=>'<a href="'+esc(hrefFor(brand,g,firm))+'" class="qchip'+(grp===g?' on':'')+'" data-g="'+esc(g)+'">'+esc(g)+'</a>').join(''):'';
  $('#sort').value=sortBy;
  // Brand chip dropdown right next to sort
  const fMap=new Map();
@@ -1112,7 +1122,7 @@ function renderHome(){
   const its=D.items.filter(x=>itemSec(x)===s.id);
   const fcnt=[...new Set(its.map(x=>x.f).filter(Boolean))].length;
   const im=SEC_IMG[s.id]||firstImg(its);
-  return '<button type="button" class="htile-big" data-sec="'+esc(s.id)+'"><div><b>'+esc(s.name)+'</b><span class="hsub">'+modelCount(its.length)+(fcnt?' · '+fcnt+' '+plural(fcnt,'бренд','бренда','брендов'):'')+'</span></div>'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy">':'')+'</button>';
+  return '<a href="'+esc(hrefFor(s.id))+'" class="htile-big" data-sec="'+esc(s.id)+'"><div><b>'+esc(s.name)+'</b><span class="hsub">'+modelCount(its.length)+(fcnt?' · '+fcnt+' '+plural(fcnt,'бренд','бренда','брендов'):'')+'</span></div>'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy">':'')+'</a>';
  }).join('');
  const catMap=new Map();
  D.items.forEach(x=>{
@@ -1123,7 +1133,7 @@ function renderHome(){
   const c=catMap.get(key);c.cnt++;
   if(!c.im){const v=x.v&&x.v[0];c.im=(v&&v.i)||x.i||''}
  });
- const catTiles=[...catMap.values()].map(c=>'<button type="button" class="htile" data-sec="'+esc(c.sec)+'" data-grp="'+esc(c.g)+'">'+(c.im?'<img src="'+esc(c.im)+'" alt="" loading="lazy">':'<div class="ph"></div>')+'<div class="hi"><b>'+esc(c.g)+'</b><span>'+modelCount(c.cnt)+'</span></div></button>').join('');
+ const catTiles=[...catMap.values()].map(c=>'<a href="'+esc(hrefFor(c.sec,c.g))+'" class="htile" data-sec="'+esc(c.sec)+'" data-grp="'+esc(c.g)+'">'+(c.im?'<img src="'+esc(c.im)+'" alt="" loading="lazy">':'<div class="ph"></div>')+'<div class="hi"><b>'+esc(c.g)+'</b><span>'+modelCount(c.cnt)+'</span></div></a>').join('');
  const bMap=new Map();
  D.items.forEach(x=>{
   if(!x.f)return;
@@ -1131,10 +1141,10 @@ function renderHome(){
   if(!bMap.has(x.f))bMap.set(x.f,{f:x.f,sec:sec.id,cnt:0});
   bMap.get(x.f).cnt++;
  });
- const brandChips=[...bMap.values()].map(b=>'<button type="button" class="hbrand" data-sec="'+esc(b.sec)+'" data-firm="'+esc(b.f)+'">'+esc(b.f)+' <span>'+b.cnt+'</span></button>').join('');
+ const brandChips=[...bMap.values()].map(b=>'<a href="'+esc(hrefFor(b.sec,'Все',b.f))+'" class="hbrand" data-sec="'+esc(b.sec)+'" data-firm="'+esc(b.f)+'">'+esc(b.f)+' <span>'+b.cnt+'</span></a>').join('');
  const news=D.items.filter(x=>x.n).slice(0,8);
  const setThumbs=SETS.slice(0,1).flatMap(s=>(s.items||[]).slice(0,3).map(id=>byId[id]&&byId[id].i).filter(Boolean));
- const setsTile=SETS.length?'<button type="button" class="htile-big sets-tile" data-opensets="1"><div><b>Готовые комплекты</b><span class="hsub">'+SETS.length+' '+plural(SETS.length,'подборка','подборки','подборок')+' · в едином стиле</span></div>'+(setThumbs.length?'<div class="sets-mini">'+setThumbs.map(u=>'<img src="'+esc(u)+'" alt="" loading="lazy">').join('')+'</div>':'')+'</button>':'';
+ const setsTile=SETS.length?'<a href="#sets" class="htile-big sets-tile" data-opensets="1"><div><b>Готовые комплекты</b><span class="hsub">'+SETS.length+' '+plural(SETS.length,'подборка','подборки','подборок')+' · в едином стиле</span></div>'+(setThumbs.length?'<div class="sets-mini">'+setThumbs.map(u=>'<img src="'+esc(u)+'" alt="" loading="lazy">').join('')+'</div>':'')+'</a>':'';
  const contactCard='<footer class="hfooter"><div class="hf-top"><div class="hf-brand"><span class="hf-logo">ELICOR</span><span>Встраиваемая техника, кухонные мойки, смесители и готовые комплекты</span></div><div class="hcontact-acts"><a class="tel-btn" href="tel:+79896656959">+7 989 665-69-59</a>'+(WA?'<a class="wa-btn" href="https://wa.me/'+esc(WA)+'?text='+encodeURIComponent('Здравствуйте! Подскажите, пожалуйста, по каталогу ELICOR.')+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26C2.16 6.45 6.6 2 12.06 2c2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>WhatsApp</a>':'')+'</div></div><div class="hf-legal">Информация на сайте носит справочный характер и не является публичной офертой (ст. 437 ГК РФ). Актуальные цены, характеристики и наличие уточняйте у менеджера.</div></footer>';
  $('#home').innerHTML=
   '<div><div class="hhero">'+secTiles+setsTile+'</div></div>'+
@@ -1218,7 +1228,7 @@ function draw(){
  $('#list').innerHTML=a.length?a.map(row).join(''):'<p style="padding:14px;color:var(--mut)">Ничего не найдено. Измените запрос или выберите другую категорию.</p>';
  if(!$('#pick').hidden)setHint();
 }
-$('#qchips').onclick=e=>{const b=e.target.closest('.qchip');if(!b)return;grp=b.dataset.g;colFilter='';$('#coltray').hidden=true;chips();draw();bar();replaceNav();window.scrollTo(0,0)};
+$('#qchips').onclick=e=>{const b=e.target.closest('.qchip');if(!b)return;if(isNewTabClick(e))return;e.preventDefault();grp=b.dataset.g;colFilter='';$('#coltray').hidden=true;chips();draw();bar();replaceNav();window.scrollTo(0,0)};
 $('#sort').onchange=e=>{sortBy=e.target.value;draw()};
 $('#firmsel').onchange=e=>{firm=e.target.value;colFilter='';$('#coltray').hidden=true;chips();draw();bar();replaceNav();window.scrollTo(0,0)};
 $('#colbtn').onclick=()=>{$('#coltray').hidden=!$('#coltray').hidden};
@@ -1260,21 +1270,21 @@ function setHint(){const n=filteredItems().length;$('#cathint').textContent='Н�
 const plural=(n,a,b,c)=>{const n10=n%10,n100=n%100;return n10===1&&n100!==11?a:n10>=2&&n10<=4&&(n100<10||n100>=20)?b:c};
 const modelCount=n=>n+' '+plural(n,'модель','модели','моделей');
 let catStep='section';
-const tileBtn=(v,label,sub,on,extra)=>'<button type="button" class="tile'+(extra?' '+extra:'')+(on?' on':'')+'" data-v="'+esc(v)+'"><span>'+esc(label)+'</span><span class="n">'+esc(sub)+'</span></button>';
+const tileBtn=(v,label,sub,on,extra,href)=>'<a href="'+esc(href||'#')+'" class="tile'+(extra?' '+extra:'')+(on?' on':'')+'" data-v="'+esc(v)+'"><span>'+esc(label)+'</span><span class="n">'+esc(sub)+'</span></a>';
 function renderCatalog(){
  const sec=SECTIONS.find(x=>x.id===brand)||SECTIONS[0];
  $('#catback').hidden=catStep==='section';
  if(catStep==='section'){
   $('#pickh').textContent='Каталог';$('#catpath').textContent='Выберите раздел';
-  $('#catgrid').innerHTML=SECTIONS.map(s=>tileBtn(s.id,s.name,modelCount(countSection(s)),s.id===brand,'big')).join('')+(SETS.length?tileBtn('__sets','Готовые комплекты',SETS.length+' '+plural(SETS.length,'подборка','подборки','подборок'),view==='sets','big'):'');
+  $('#catgrid').innerHTML=SECTIONS.map(s=>tileBtn(s.id,s.name,modelCount(countSection(s)),s.id===brand,'big',hrefFor(s.id))).join('')+(SETS.length?tileBtn('__sets','Готовые комплекты',SETS.length+' '+plural(SETS.length,'подборка','подборки','подборок'),view==='sets','big','#sets'):'');
  }else if(catStep==='firm'){
   $('#pickh').textContent='Фирма';$('#catpath').textContent=sec.name+(brand==='sinks'&&grp!=='Все'?' → '+grp:'')+' → выберите фирму';
-  $('#catgrid').innerHTML=firmNames().map(f=>tileBtn(f,f,modelCount(countFirm(f)),f===firm,'')).join('');
+  $('#catgrid').innerHTML=firmNames().map(f=>tileBtn(f,f,modelCount(countFirm(f)),f===firm,'',hrefFor(brand,grp,f))).join('');
  }else{
   $('#pickh').textContent='Категория';$('#catpath').textContent=sec.name+(firm!=='Все'?' → '+firm:'')+' → выберите категорию';
   const gs=(G[brand]||[]).filter(g=>countGroup(g)>0);
-  const allTile=brand==='sinks'?'':tileBtn('Все','Все категории',modelCount(countGroup('Все')),grp==='Все','all');
-  $('#catgrid').innerHTML=allTile+gs.map(g=>tileBtn(g,g,modelCount(countGroup(g)),g===grp,'')).join('');
+  const allTile=brand==='sinks'?'':tileBtn('Все','Все категории',modelCount(countGroup('Все')),grp==='Все','all',hrefFor(brand,'Все',firm));
+  $('#catgrid').innerHTML=allTile+gs.map(g=>tileBtn(g,g,modelCount(countGroup(g)),g===grp,'',hrefFor(brand,g,firm))).join('');
  }
  setHint();
 }
@@ -1284,7 +1294,7 @@ $('#catbtn').onclick=openCatalog;
 $('#pickx').onclick=()=>navBackOr(()=>closeCatalog(false));
 $('#catshow').onclick=()=>closeCatalog(false);
 $('#catback').onclick=()=>{const ord=brand==='sinks'?['section','group','firm']:['section','firm','group'],i=ord.indexOf(catStep);if(i<=0)return;if(catStep==='firm')firm='Все';if(catStep==='group')grp='Все';catStep=ord[i-1];chips();draw();bar();renderCatalog()};
-$('#pick').onclick=e=>{if(e.target===$('#pick')){navBackOr(()=>closeCatalog(false));return}const b=e.target.closest('.tile');if(!b)return;const v=b.dataset.v;view='list';searchAll=false;
+$('#pick').onclick=e=>{if(e.target===$('#pick')){navBackOr(()=>closeCatalog(false));return}const b=e.target.closest('.tile');if(!b)return;if(isNewTabClick(e))return;e.preventDefault();const v=b.dataset.v;view='list';searchAll=false;
  if(catStep==='section'){if(v==='__sets'){closeCatalog(false);openSets();return}brand=v;firm='Все';grp='Все';qs='';$('#s').value='';$('#hs').value='';$('#hsclr').hidden=true;chips();draw();bar();catStep=brand==='sinks'?'group':'firm';renderCatalog()}
  else if(catStep==='firm'){firm=v;if(brand==='sinks'){closeCatalog(false);chips();draw();bar();pushNav();window.scrollTo(0,0)}else{grp='Все';chips();draw();bar();catStep='group';renderCatalog()}}
  else{grp=v;if(brand==='sinks'){firm='Все';chips();draw();bar();catStep='firm';renderCatalog()}else{closeCatalog(false);chips();draw();bar();pushNav();window.scrollTo(0,0)}}};
@@ -1292,7 +1302,7 @@ $('#s').oninput=e=>{qs=e.target.value;$('#hs').value=qs;$('#hsclr').hidden=!qs;i
 $('#s').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();closeCatalog()}};
 $('#hs').oninput=e=>{const wasHome=view==='home';qs=e.target.value;$('#s').value=qs;$('#hsclr').hidden=!qs;if(qs.trim()){if(wasHome){searchAll=true;grp='Все';firm='Все';view='list';pushNav()}else{view='list';replaceNav()}}else if(searchAll){searchAll=false;view='home';replaceNav()}chips();draw();setHint()};
 $('#hsclr').onclick=()=>{qs='';$('#hs').value='';$('#s').value='';$('#hsclr').hidden=true;if(searchAll){searchAll=false;view='home'}replaceNav();chips();draw()};
-$('#homebtn').onclick=()=>{try{sessionStorage.setItem('elicor_skip_splash','1')}catch(e){}const base=location.origin+location.pathname;if(location.href===base)location.reload();else location.assign(base)};
+$('#homebtn').onclick=e=>{if(isNewTabClick(e))return;e.preventDefault();try{sessionStorage.setItem('elicor_skip_splash','1')}catch(err){}const base=location.origin+location.pathname;if(location.href===base)location.reload();else location.assign(base)};
 function onItemClick(e){const r=e.target.closest('.it');if(!r)return;
  const x=byId[r.dataset.id];if(!x)return;
  const sw=e.target.closest('.sw');
@@ -1325,9 +1335,11 @@ function onItemClick(e){const r=e.target.closest('.it');if(!r)return;
  if(b){const v=x.v?variant(x):x;chg(v.id,+b.dataset.a)}else if(e.target.closest('.d'))e.target.closest('.d').classList.toggle('open')}
 $('#list').onclick=onItemClick;
 $('#home').onclick=e=>{
- if(e.target.closest('[data-opensets]')){openSets();return}
+ if(e.target.closest('[data-opensets]')){if(isNewTabClick(e))return;e.preventDefault();openSets();return}
  if(e.target.closest('.it')){onItemClick(e);return}
  const t=e.target.closest('[data-sec]');if(!t)return;
+ if(isNewTabClick(e))return;
+ e.preventDefault();
  brand=t.dataset.sec;grp=t.dataset.grp||'Все';firm=t.dataset.firm||'Все';
  qs='';$('#hs').value='';$('#s').value='';$('#hsclr').hidden=true;
  searchAll=false;view='list';chips();draw();bar();pushNav();window.scrollTo(0,0);
