@@ -153,6 +153,18 @@ main{max-width:1000px;margin:0 auto;padding:10px;display:grid;gap:12px;grid-temp
 #lb .lbzoom{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:8px}
 #lb .lbzoom button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,20,20,.55);color:#fff;font:inherit;font-size:24px;font-weight:700;line-height:1;cursor:pointer}
 #lb .lbzoom button:active{background:rgba(255,255,255,.25)}
+#lb .lb-acts{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;z-index:2}
+#lb .lb-acts button{appearance:none;border:1px solid rgba(255,255,255,.28);background:rgba(22,30,44,.84);color:#fff;font:inherit;font-size:13px;font-weight:800;padding:9px 15px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:.15s}
+#lb .lb-acts button.pri{background:var(--btn-bg);border-color:rgba(147,197,253,.5)}
+#lb .lb-acts button:active{transform:scale(.97)}
+#shhint{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(14px);z-index:135;width:min(380px,calc(100vw - 24px));background:rgba(12,18,30,.95);color:#f1f5f9;border:1px solid rgba(96,165,250,.48);border-radius:16px;padding:13px 14px;box-shadow:0 14px 36px rgba(0,0,0,.48);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:9px;opacity:0;transition:opacity .25s ease,transform .25s ease}
+#shhint.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#shhint .sh-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+#shhint .sh-ttl{font-size:14px;font-weight:800;color:#fff;line-height:1.25}
+#shhint .sh-txt{font-size:12.5px;color:#cbd5e1;line-height:1.4}
+#shhint .sh-txt b{color:#93c5fd;font-weight:800}
+#shhint .sh-x{appearance:none;border:0;background:rgba(255,255,255,.1);color:#cbd5e1;width:26px;height:26px;border-radius:50%;font-size:16px;line-height:1;cursor:pointer;flex:none}
+#shhint .sh-ok{appearance:none;border:0;background:var(--btn-bg);color:#fff;font:inherit;font-size:13px;font-weight:800;padding:8px 14px;border-radius:10px;cursor:pointer;align-self:flex-end}
 @media (min-width:900px){
 main{max-width:1320px;padding:20px;gap:16px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
 .it{padding:15px;gap:14px}
@@ -810,6 +822,7 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-d
 <section id="sets" hidden></section>
 <section id="builder" hidden></section>
 <div id="toast"></div>
+<div id="shhint" hidden role="status" aria-live="polite"><div class="sh-top"><div><div class="sh-ttl">💡 Не нужно делать скриншот!</div><div class="sh-txt">Нажмите <b>JPG</b> — сайт соберёт красивую карточку с фото, ценой и характеристиками для WhatsApp, или <b>⬆</b> — чтобы отправить товар прямой ссылкой.</div></div><button type="button" class="sh-x" data-shx aria-label="Закрыть">×</button></div><button type="button" class="sh-ok" data-shx>Понятно</button></div>
 <div id="cmpbar" hidden><button type="button" id="cmpopen">⚖ Сравнить (<span id="cmpcnt">0</span>)</button><button type="button" class="cmpx" id="cmpclr" aria-label="Очистить сравнение" title="Очистить">×</button></div>
 <button id="topbtn" type="button" aria-label="Наверх" title="Наверх">↑</button>
 <div class="bar"><div><div style="font-size:12px;color:var(--mut)" id="cnt">Ничего не выбрано</div><b id="tot">0 ₽</b></div><button class="btn" id="open">Мой заказ</button></div>
@@ -833,7 +846,7 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-d
 </div></section>
 <div id="lgm" hidden><div class="box"><h2 style="margin:0;font-size:17px">Вход</h2><input id="lu" placeholder="Логин" autocomplete="username" autocapitalize="none"><input id="lp" type="password" placeholder="Пароль" autocomplete="current-password"><button class="btn" id="lgo">Войти</button><button class="btn g" id="lgc">Отмена</button><div id="lgmsg" style="font-size:13px;color:var(--mut);min-height:18px"></div></div></div>
 <div id="kpm" hidden><div class="box"><h2 style="margin:0;font-size:17px">Предложение для клиента</h2><label id="kpxw" hidden style="font-size:13px;color:var(--mut)">Цены в предложении<select id="kpx"><option value="0">Розничные (каталог)</option><option value="2">Моя цена для клиента</option><option value="1">Оптовые, с НДС</option></select></label><div id="kpwl" style="font-size:12px;color:var(--mut);line-height:1.35"></div><button class="btn" id="kgo">Скачать предложение</button><button class="btn g" id="kcc">Отмена</button><div id="kmsg" style="font-size:13px;color:var(--mut);min-height:18px"></div></div></div>
-<div id="lb" hidden><img alt=""><div class="cap"></div><div class="lbzoom"><button id="lbminus" type="button" aria-label="Уменьшить фото" title="Уменьшить фото">−</button><button id="lbplus" type="button" aria-label="Увеличить фото" title="Увеличить фото">+</button></div></div>
+<div id="lb" hidden><img alt=""><div class="cap"></div><div class="lb-acts" id="lbacts" hidden><button type="button" class="pri" id="lbjpg">JPG карточка</button><button type="button" id="lbshr">⬆ Поделиться</button></div><div class="lbzoom"><button id="lbminus" type="button" aria-label="Уменьшить фото" title="Уменьшить фото">−</button><button id="lbplus" type="button" aria-label="Увеличить фото" title="Увеличить фото">+</button></div></div>
 <div id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pickh"><div class="sheet">
 <div class="phd"><button class="catback" id="catback" type="button" aria-label="Назад" hidden>←</button><h2 id="pickh">Каталог</h2><button class="lg" id="pickx" type="button">Закрыть</button></div>
 <div class="catpath" id="catpath"></div>
@@ -2311,7 +2324,7 @@ function onItemClick(e){const r=e.target.closest('.it');if(!r)return;
  if(cb){toggleCmp(x.id);return}
  const sw=e.target.closest('.sw');
  if(sw&&x.v){const i=+sw.dataset.v,v=x.v[i];if(!v)return;picked[x.id]=i;const im=r.querySelector('img');if(im){im.src=v.i;im.alt=(v.m||x.m)+' · '+v.k}const stb=r.querySelector('.imbox .stk');if(stb){const tmp=document.createElement('div');tmp.innerHTML=stockBadge(v);if(tmp.firstChild)stb.replaceWith(tmp.firstChild)}const mn=r.querySelector('.mn');if(mn)mn.textContent=v.m||x.m;const pe=r.querySelector('.pr');if(pe){pe.textContent=priceText(v);pe.classList.toggle('req',!hasPrice(v))}const cn=r.querySelector('.cname');if(cn)cn.textContent=v.k;const dl=r.querySelector('.dl');if(dl)dl.innerHTML=descHtml(v.d||x.d);r.querySelectorAll('.sw').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false')});const qEl=r.querySelector('.q');const nv=qty[v.id]||0;if(qEl){qEl.classList.toggle('zero',nv===0);qEl.querySelector('span').textContent=nv}r.classList.toggle('sel',x.v.some(z=>qty[z.id]>0));return}
- if(e.target.tagName==='IMG'){const v=x.v?variant(x):x;openLb(v.i,full(v)+' · '+priceText(v));return}
+ if(e.target.tagName==='IMG'){const v=x.v?variant(x):x;openLb(v.i,full(v)+' · '+priceText(v),{x,v});return}
  const fb=e.target.closest('[data-fav]');
  if(fb){
   if(favs.has(x.id))favs.delete(x.id);else favs.add(x.id);
@@ -2336,7 +2349,7 @@ function onItemClick(e){const r=e.target.closest('.it');if(!r)return;
   return;
  }
  const b=e.target.closest('button[data-a]');
- if(b){const v=x.v?variant(x):x;chg(v.id,+b.dataset.a)}else if(e.target.closest('.d'))e.target.closest('.d').classList.toggle('open')}
+ if(b){const v=x.v?variant(x):x;chg(v.id,+b.dataset.a)}else if(e.target.closest('.d')){const dEl=e.target.closest('.d');dEl.classList.toggle('open');if(dEl.classList.contains('open'))showShareHint()}}
 $('#list').onclick=onItemClick;
 $('#home').onclick=e=>{
  if(e.target.closest('[data-cshow]')){setClientShow(true);return}
@@ -2375,7 +2388,7 @@ function openQuickView(itemId){
  document.body.classList.add('locked');
  ov.onclick=ev=>{
   if(ev.target===ov||ev.target.closest('[data-qvx]')){close();return}
-  if(ev.target.closest('[data-qvlb]')&&v.i){openLb(v.i,full(v)+' · '+priceText(v));return}
+  if(ev.target.closest('[data-qvlb]')&&v.i){openLb(v.i,full(v)+' · '+priceText(v),{x,v});return}
   const catA=ev.target.closest('[data-qvcat]');
   if(catA){
    if(isNewTabClick(ev))return;
@@ -3198,10 +3211,48 @@ $('#lbplus').onclick=e=>{e.stopPropagation();lbZoom(lbScale*1.5)};
 $('#lbminus').onclick=e=>{e.stopPropagation();lbZoom(lbScale/1.5)};
 $('#lb').addEventListener('wheel',e=>{if($('#lb').hidden)return;e.preventDefault();lbZoom(lbScale*Math.exp(-e.deltaY*0.0015))},{passive:false});
 function resetPageZoom(){const m=document.querySelector('meta[name="viewport"]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover')}
-function openLb(src,cap){lbReset();lbImg.src=src;lbImg.alt=cap||'';$('#lb .cap').textContent=cap||'';$('#lb').hidden=false;document.body.classList.add('locked');pushNav({lb:true})}
-function closeLb(){if($('#lb').hidden)return;if(history.state&&history.state.lb&&navDepth>0){history.back();return}$('#lb').hidden=true;lbReset();document.body.classList.remove('locked');resetPageZoom()}
-$('#lb').onclick=e=>{if(e.target.closest&&e.target.closest('.lbzoom'))return;if(lbMoved){lbMoved=false;return}closeLb()};
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#pick').hidden)closeCatalog();else if(!$('#lb').hidden)closeLb()}});
+let lbCtx=null,shHintShown=false,shHintT=null;
+function showShareHint(force){
+ if(!force){
+  if(shHintShown)return;
+  try{if(localStorage.getItem('elicor_shhint_v1')==='1'){shHintShown=true;return}}catch(e){}
+ }
+ const el=$('#shhint');if(!el)return;
+ shHintShown=true;
+ clearTimeout(shHintT);
+ shHintT=setTimeout(()=>{el.hidden=false;requestAnimationFrame(()=>el.classList.add('on'))},force?50:550);
+}
+function hideShareHint(){
+ const el=$('#shhint');if(!el)return;
+ el.classList.remove('on');
+ setTimeout(()=>{el.hidden=true},240);
+ try{localStorage.setItem('elicor_shhint_v1','1')}catch(e){}
+}
+if($('#shhint'))$('#shhint').onclick=e=>{if(e.target.closest('[data-shx]'))hideShareHint()};
+function openLb(src,cap,ctxItem){
+ lbReset();lbCtx=ctxItem||null;
+ lbImg.src=src;lbImg.alt=cap||'';
+ $('#lb .cap').textContent=cap||'';
+ const la=$('#lbacts');if(la)la.hidden=!lbCtx;
+ $('#lb').hidden=false;document.body.classList.add('locked');pushNav({lb:true});
+ if(lbCtx)showShareHint();
+}
+function closeLb(){if($('#lb').hidden)return;if(history.state&&history.state.lb&&navDepth>0){history.back();return}$('#lb').hidden=true;lbCtx=null;lbReset();document.body.classList.remove('locked');resetPageZoom()}
+if($('#lbjpg'))$('#lbjpg').onclick=e=>{e.stopPropagation();if(lbCtx)exportProductJpg(lbCtx.x,lbCtx.v,$('#lbjpg'))};
+if($('#lbshr'))$('#lbshr').onclick=e=>{
+ e.stopPropagation();if(!lbCtx)return;
+ const {x,v}=lbCtx,md=v.m||x.m;
+ const url=location.origin+location.pathname+'#all=1&q='+encodeURIComponent(md);
+ const text=full(v)+' — '+priceText(v);
+ if(navigator.share){navigator.share({title:md,text,url}).catch(()=>{})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text+'\n'+url).then(()=>showToast('Скопировано для отправки')).catch(()=>showToast('Не удалось скопировать'))}
+ else{showToast(text)}
+};
+$('#lb').onclick=e=>{if(e.target.closest&&(e.target.closest('.lbzoom')||e.target.closest('.lb-acts')))return;if(lbMoved){lbMoved=false;return}closeLb()};
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(!$('#pick').hidden)closeCatalog();else if(!$('#lb').hidden)closeLb()}
+ if(e.key==='PrintScreen')showShareHint(true);
+});
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
