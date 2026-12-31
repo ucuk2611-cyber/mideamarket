@@ -1321,22 +1321,50 @@ function promptExitClientShow(){
  let m=$('#cshow-mod');
  if(!m){m=document.createElement('div');m.id='cshow-mod';m.className='mod-ov';document.body.appendChild(m)}
  const hasPin=!!wl.pin;
- m.innerHTML='<div class="mod-box" role="dialog" aria-modal="true" style="max-width:340px">'+
-  '<div class="mod-hd"><div><b>Вернуться в оптовый режим?</b><div class="mod-sub">'+(hasPin?'Введите ваш 4-значный PIN-код':'Снова откроются оптовые цены и остатки')+'</div></div></div>'+
-  (hasPin?'<div class="mod-bd"><input id="cspin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN-код" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;font-size:18px;letter-spacing:.35em;text-align:center;box-sizing:border-box"><div id="cspmsg" style="font-size:12.5px;color:#dc2626;min-height:18px;margin-top:6px;text-align:center"></div></div>':'')+
-  '<div class="mod-ft"><button type="button" class="mod-btn" data-csno>Отмена</button><button type="button" class="mod-btn pri" data-csyes>Вернуться</button></div></div>';
- m.hidden=false;document.body.classList.add('locked');
+ let resetMode=false;
  const close=()=>{m.hidden=true;if($('#pick').hidden&&$('#lb').hidden&&!document.querySelector('.mod-ov:not([hidden])'))document.body.classList.remove('locked')};
- const confirmExit=()=>{
+ const render=()=>{
+  const sub=resetMode?'Введите пароль от вашего аккаунта для сброса PIN':(hasPin?'Введите ваш 4-значный PIN-код':'Снова откроются оптовые цены и остатки');
+  const body=resetMode
+   ?'<div class="mod-bd"><input id="cspass" type="password" autocomplete="current-password" placeholder="Пароль аккаунта" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;text-align:center;box-sizing:border-box"><div id="cspmsg" style="font-size:12.5px;color:#dc2626;min-height:18px;margin-top:6px;text-align:center"></div><div style="text-align:center;margin-top:2px"><button type="button" data-csback style="appearance:none;border:0;background:none;color:var(--ac);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:4px 8px">← Ввести PIN-код</button></div></div>'
+   :(hasPin?'<div class="mod-bd"><input id="cspin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN-код" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;font-size:18px;letter-spacing:.35em;text-align:center;box-sizing:border-box"><div id="cspmsg" style="font-size:12.5px;color:#dc2626;min-height:18px;margin-top:6px;text-align:center"></div><div style="text-align:center;margin-top:2px"><button type="button" data-csforgot style="appearance:none;border:0;background:none;color:var(--mut);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:underline;padding:4px 8px">Забыли PIN?</button></div></div>':'');
+  m.innerHTML='<div class="mod-box" role="dialog" aria-modal="true" style="max-width:340px">'+
+   '<div class="mod-hd"><div><b>'+(resetMode?'Сброс PIN-кода':'Вернуться в рабочий режим?')+'</b><div class="mod-sub">'+sub+'</div></div></div>'+
+   body+
+   '<div class="mod-ft"><button type="button" class="mod-btn" data-csno>Отмена</button><button type="button" class="mod-btn pri" data-csyes>'+(resetMode?'Сбросить PIN':'Вернуться')+'</button></div></div>';
+  const inp=resetMode?$('#cspass'):$('#cspin');
+  if(inp){inp.focus();inp.onkeydown=ev=>{if(ev.key==='Enter')confirmExit()}}
+ };
+ const confirmExit=async()=>{
+  if(resetMode){
+   const pw=String(($('#cspass')&&$('#cspass').value)||'').trim();
+   if(!pw){$('#cspmsg').textContent='Введите пароль аккаунта';return}
+   let ok=false;
+   try{
+    const a=JSON.parse(localStorage.getItem('midea_auth2')||'{}');
+    const cur=MGR?a.mgr:DIZ?a.diz:a.opt;
+    if(cur&&cur[1]&&pw===String(cur[1]).trim())ok=true;
+    if(!ok&&DIZ&&DIZF){try{await unseal(DIZF,cur?cur[0]:'diz',pw);ok=true}catch(e){}}
+    if(!ok&&MGR&&MGRF&&cur){try{await unseal(MGRF,cur[0],pw);ok=true}catch(e){}}
+    if(!ok&&!MGR&&!DIZ&&OPTS.length&&cur){try{await unsealAll(cur[0],pw);ok=true}catch(e){}}
+   }catch(e){}
+   if(!ok){$('#cspmsg').textContent='Неверный пароль аккаунта';return}
+   wl.pin='';saveWl();close();setClientShow(false);
+   showToast('PIN сброшен — вы в рабочем режиме');
+   return;
+  }
   if(hasPin){
-   const val=String($('#cspin').value||'').trim();
+   const val=String(($('#cspin')&&$('#cspin').value)||'').trim();
    if(val!==wl.pin){$('#cspmsg').textContent='Неверный PIN-код';return}
   }
   close();setClientShow(false);
  };
- if(hasPin){const inp=$('#cspin');if(inp){inp.focus();inp.onkeydown=ev=>{if(ev.key==='Enter')confirmExit()}}}
+ render();
+ m.hidden=false;document.body.classList.add('locked');
  m.onclick=e=>{
   if(e.target===m||e.target.closest('[data-csno]')){close();return}
+  if(e.target.closest('[data-csforgot]')){resetMode=true;render();return}
+  if(e.target.closest('[data-csback]')){resetMode=false;render();return}
   if(e.target.closest('[data-csyes]')){confirmExit()}
  };
 }
