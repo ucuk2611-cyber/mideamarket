@@ -584,7 +584,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 <div id="msg"></div>
 </div></section>
 <div id="lgm" hidden><div class="box"><h2 style="margin:0;font-size:17px">Вход</h2><input id="lu" placeholder="Логин" autocomplete="username" autocapitalize="none"><input id="lp" type="password" placeholder="Пароль" autocomplete="current-password"><button class="btn" id="lgo">Войти</button><button class="btn g" id="lgc">Отмена</button><div id="lgmsg" style="font-size:13px;color:var(--mut);min-height:18px"></div></div></div>
-<div id="kpm" hidden><div class="box"><h2 style="margin:0;font-size:17px">Предложение для клиента</h2><input id="kn" placeholder="Для кого (имя или компания)"><input id="kc" placeholder="Ваши контакты (компания, телефон)"><label id="kpxw" hidden style="font-size:13px;color:var(--mut)">Цены в предложении<select id="kpx"><option value="0">Розничные</option><option value="1">Оптовые, с НДС</option></select></label><textarea id="kt" rows="3" placeholder="Условия или примечание (необязательно)"></textarea><button class="btn" id="kgo">Скачать предложение</button><button class="btn g" id="kcc">Отмена</button><div id="kmsg" style="font-size:13px;color:var(--mut);min-height:18px"></div></div></div>
+<div id="kpm" hidden><div class="box"><h2 style="margin:0;font-size:17px">Предложение для клиента</h2><label id="kpxw" hidden style="font-size:13px;color:var(--mut)">Цены в предложении<select id="kpx"><option value="0">Розничные</option><option value="1">Оптовые, с НДС</option></select></label><button class="btn" id="kgo">Скачать предложение</button><button class="btn g" id="kcc">Отмена</button><div id="kmsg" style="font-size:13px;color:var(--mut);min-height:18px"></div></div></div>
 <div id="lb" hidden><img alt=""><div class="cap"></div><div class="lbzoom"><button id="lbminus" type="button" aria-label="Уменьшить фото" title="Уменьшить фото">−</button><button id="lbplus" type="button" aria-label="Увеличить фото" title="Увеличить фото">+</button></div></div>
 <div id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pickh"><div class="sheet">
 <div class="phd"><button class="catback" id="catback" type="button" aria-label="Назад" hidden>←</button><h2 id="pickh">Каталог</h2><button class="lg" id="pickx" type="button">Закрыть</button></div>
@@ -1525,8 +1525,6 @@ async function makeOffer(o){
  return doc.output('blob')}
 $('#clr').onclick=()=>{if(!sel().length)return;if(!confirm('Очистить корзину? Все выбранные позиции будут удалены.'))return;qty={};discPct=0;keepDisc();$('#disc').value='';keep();draw();bar();lines()};
 $('#kp').onclick=()=>{if(!sel().length){$('#msg').textContent='Сначала выберите позиции в каталоге.';return}
- // kn stays user-entered in KP modal
- try{if(!$('#kc').value)$('#kc').value=localStorage.getItem('midea_contact')||''}catch(e){}
  $('#kpxw').hidden=!W;$('#kpx').value=useW?'1':'0';$('#kmsg').textContent='';$('#kpm').hidden=false};
 $('#kpx').onchange=e=>{useW=e.target.value==='1';try{localStorage.setItem('midea_usew',useW?'1':'0')}catch(x){}mode()};
 $('#kcc').onclick=()=>{$('#kpm').hidden=true};
@@ -1534,10 +1532,9 @@ $('#kgo').onclick=async()=>{const m=$('#kmsg'),b=$('#kgo');m.textContent='';
  b.disabled=true;try{await ensurePdf()}catch(e){m.textContent='Модуль PDF не загрузился. Попробуйте ещё раз.';b.disabled=false;return}
  if(!window.jspdf){m.textContent='Модуль PDF не загрузился. Обновите страницу.';b.disabled=false;return}
  b.disabled=true;b.textContent='Готовлю…';
- try{const o={to:$('#kn').value.trim(),contact:$('#kc').value.trim(),note:$('#kt').value.trim()};
-  try{localStorage.setItem('midea_contact',o.contact)}catch(e){}
+ try{const o={to:'',contact:'',note:''};
   const blob=await Promise.race([makeOffer(o),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),60000))]);
-  await giveFile(blob,'Предложение_'+(o.to||'клиент').replace(/[^\wА-Яа-яЁё-]+/g,'_')+'.pdf',m,'клиенту')}
+  await giveFile(blob,'Предложение_ELICOR.pdf',m,'клиенту')}
  catch(x){console.error(x);m.textContent='Не удалось создать файл ('+(x&&x.message||'ошибка')+').'}
  finally{b.disabled=false;b.textContent='Скачать предложение'}};
 
