@@ -117,10 +117,8 @@ main{max-width:1320px;padding:20px;gap:16px;grid-template-columns:repeat(auto-fi
 .it{padding:15px;gap:14px}
 .imbox{height:260px;padding:12px}
 .m{font-size:16px}.t{font-size:13px}.d{font-size:13px}.pr{font-size:20px}
-header{padding:16px 24px 12px}
+header{padding:14px 24px 10px}
 header input{max-width:520px}
-.brand-row{margin-bottom:12px}
-.brand-logo{font-size:clamp(28px,2.2vw,34px);letter-spacing:.08em;padding:11px 36px;border-radius:14px}
 }
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.top h1{margin:0}
 .lg{border:1px solid var(--ln);background:none;color:var(--ac);border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -490,6 +488,17 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 @keyframes spIn{to{opacity:1;transform:scale(1)}}
 @keyframes spShine{0%{background-position:120% 0}100%{background-position:-60% 0}}
 @keyframes spLine{to{width:min(220px,56vw)}}
+@media (min-width:900px){
+  header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:16px;padding:12px 24px 12px}
+  .brand-row{grid-column:2;grid-row:1;margin:0}
+  .top-ctrl{display:contents}
+  .top-ctrl .catbtn{grid-column:1;grid-row:1;justify-self:start}
+  .top-right{grid-column:3;grid-row:1;justify-self:end}
+  .hsearch{grid-column:1 / -1;grid-row:2;width:100%;max-width:520px;margin-top:10px;justify-self:start}
+  .ctxrow{grid-column:1 / -1;grid-row:3}
+  .brand-logo{font-size:clamp(36px,3vw,44px);letter-spacing:.14em;padding:15px 68px;min-width:min(360px,34vw);border-radius:16px}
+  .brand-logo span{padding-left:.14em}
+}
 </style>
 </head>
 <body>
