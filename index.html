@@ -412,7 +412,8 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .set-card.hl{box-shadow:0 0 0 3px var(--ac),0 8px 28px rgba(11,87,208,.22);transition:box-shadow .3s}
 .set-part{appearance:none;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;padding:11px 12px;border-radius:11px;cursor:pointer;white-space:nowrap;transition:.15s}
 .set-part:hover{border-color:var(--ac);color:var(--ac)}
-.mod-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:95;display:flex;align-items:center;justify-content:center;padding:14px}
+.mod-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:95;display:flex;align-items:center;justify-content:center;padding:14px;overscroll-behavior:contain}
+html:has(.mod-ov:not([hidden])),body:has(.mod-ov:not([hidden])){overflow:hidden}
 .mod-box{background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:16px;width:min(480px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .mod-box.wide{width:min(640px,100%)}
 .mod-hd{padding:14px 16px;border-bottom:1px solid var(--ln);display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
@@ -421,7 +422,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .mod-pill.blue{background:var(--ac);color:var(--on)}
 .mod-hd b{font-size:16.5px;font-weight:800;line-height:1.25;display:block}
 .mod-sub{font-size:12.5px;color:var(--mut);margin-top:3px}
-.mod-bd{padding:14px 16px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.mod-bd{padding:14px 16px;overflow:auto;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
 .mod-prod{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:10px}
 .mod-prod.oos{background:rgba(220,38,38,.07);border-color:rgba(220,38,38,.35)}
 .mod-prod img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;flex:0 0 56px}
@@ -1378,9 +1379,10 @@ function openQuickView(itemId){
   '</div>'+
   '<div class="mod-ft"><a class="mod-btn" href="'+esc(itemHref)+'" data-qvcat style="text-decoration:none">Открыть в каталоге</a><button type="button" class="mod-btn pri" data-qvx>Закрыть</button></div>'+
  '</div>';
- const close=()=>{ov.remove();document.removeEventListener('keydown',onKey)};
+ const close=()=>{ov.remove();document.removeEventListener('keydown',onKey);if($('#pick').hidden&&$('#lb').hidden&&!document.querySelector('.mod-ov:not([hidden])'))document.body.classList.remove('locked')};
  const onKey=ev=>{if(ev.key==='Escape'&&$('#lb').hidden)close()};
  document.addEventListener('keydown',onKey);
+ document.body.classList.add('locked');
  ov.onclick=ev=>{
   if(ev.target===ov||ev.target.closest('[data-qvx]')){close();return}
   if(ev.target.closest('[data-qvlb]')&&v.i){openLb(v.i,full(v)+' · '+priceText(v));return}
