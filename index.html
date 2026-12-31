@@ -692,7 +692,7 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-d
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/116578107" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <div id="splash" aria-hidden="true"><div class="sp-logo">ELICOR</div><div class="sp-line"></div></div>
-<script>try{if(sessionStorage.getItem('elicor_skip_splash')==='1'||(location.hash&&location.hash.length>1)){sessionStorage.removeItem('elicor_skip_splash');document.getElementById('splash').remove()}}catch(e){}</script>
+<script>try{const _a=JSON.parse(localStorage.getItem('midea_auth2')||'{}');if(sessionStorage.getItem('elicor_skip_splash')==='1'||sessionStorage.getItem('elicor_cshow')==='1'||_a.diz||(location.hash&&location.hash.length>1)){sessionStorage.removeItem('elicor_skip_splash');document.getElementById('splash').remove()}}catch(e){}</script>
 <header>
 <div class="brand-row">
   <a class="brand-logo" id="homebtn" href="./" aria-label="ELICOR — на главную"><span>ELICOR</span></a>
@@ -783,7 +783,7 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-d
 <button class="btn" id="pdf">Скачать PDF</button>
 <button class="btn g" id="xls">Скачать Excel</button>
 <button type="button" class="btn g" id="wa">Отправить списком</button>
-<a class="wa-btn" id="wadirect" href="https://wa.me/79896656959" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26C2.16 6.45 6.6 2 12.06 2c2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>Написать в WhatsApp</a>
+<a class="wa-btn" id="wadirect" hidden href="https://wa.me/79896656959" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26C2.16 6.45 6.6 2 12.06 2c2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>Написать в WhatsApp</a>
 <button class="btn g" id="back">Вернуться в каталог</button>
 </div>
 <div id="msg"></div>
@@ -1082,8 +1082,10 @@ const subtotal=()=>sel().reduce((a,x)=>a+pr(x)*qty[x.id],0);
 const hasPrice=x=>!!x&&!x.np&&Number(x.p)>0;
 const priceText=x=>hasPrice(x)?money(pr(x)):'По запросу';
 const reqCount=()=>sel().filter(x=>!hasPrice(x)).length;
-const isAuth=()=>!!(W||MGR);
+const isAuth=()=>!!(W||MGR||DIZ);
 const isLogged=()=>isAuth()&&!clientShow;
+const showSupplierContacts=()=>(!!W||MGR)&&!DIZ&&!clientShow;
+const hideElicor=()=>DIZ||clientShow;
 let discPct=0;try{discPct=Math.max(0,Math.min(100,Math.round(Number(activeProj().discPct!=null?activeProj().discPct:localStorage.getItem('midea_disc_pct'))||0)))}catch(e){}
 try{localStorage.removeItem('midea_disc')}catch(e){}
 const discount=()=>isLogged()?Math.round(subtotal()*discPct/100):0;
@@ -1135,7 +1137,7 @@ const a2b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function dkey(u,p,salt){const k=await crypto.subtle.importKey('raw',_en.encode(u.trim().toLowerCase()+'\n'+p.trim()),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function unseal(o,u,p){const k=await dkey(u,p,a2b(o.s));return JSON.parse(_de.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a2b(o.i)},k,a2b(o.d))))}
 async function seal(m,u,p){const s=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await dkey(u,p,s);return{v:1,s:b2a(s),i:b2a(iv),d:b2a(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,_en.encode(JSON.stringify(m))))}}
-let W=null,OPTS=[],MGRF=null,MGR=false,useW=false;
+let W=null,OPTS=[],MGRF=null,MGR=false,DIZF=null,DIZ=false,useW=false,_optCreds=null;
 const wholesale=()=>!!(W&&useW&&!clientShow);
 const optPr=x=>{if(!x)return 0;if(W&&W[x.id]>0)return Number(W[x.id]);if(x.w>0)return Number(x.w);return 0};
 const retPr=x=>x&&Number(x.p)>0?Number(x.p):0;
@@ -1151,13 +1153,13 @@ function setClientShow(on){
  clientShow=!!on;
  try{if(clientShow)sessionStorage.setItem('elicor_cshow','1');else sessionStorage.removeItem('elicor_cshow')}catch(e){}
  mode();
- showToast(clientShow?'Режим показа клиенту включён':'Возврат в оптовый режим');
+ showToast(clientShow?'Режим показа клиенту включён':'Возврат в рабочий режим');
 }
 function mode(){
- const auth=isAuth(),cshow=auth&&clientShow,logged=auth&&!cshow;
+ const auth=isAuth(),cshow=auth&&clientShow,logged=auth&&!cshow,noElicor=hideElicor();
  const b=$('#lg');
- b.hidden=cshow||!(OPTS.length||MGRF);
- b.textContent=MGR?'Менеджер':W?'Опт':'Вход';
+ b.hidden=cshow||!(OPTS.length||MGRF||DIZF);
+ b.textContent=MGR?'Менеджер':DIZ?'Дизайнер':W?'Опт':'Вход';
  b.classList.toggle('on',logged);
  const csb=$('#cshowbtn'),cse=$('#cshowexit');
  if(csb)csb.hidden=!logged;
@@ -1166,24 +1168,29 @@ function mode(){
  $('#px').hidden=!W||cshow;$('#px').textContent=pxLabel;
  $('#ordpx').hidden=!W||cshow;$('#ordpx').textContent=pxLabel;
  $('#kp').hidden=!auth;
- const wd=$('#wadirect');if(wd)wd.hidden=cshow;
- const logoSp=$('#homebtn span');
- if(logoSp)logoSp.textContent=(cshow&&wl.brand)?wl.brand:'ELICOR';
+ const wd=$('#wadirect');if(wd)wd.hidden=!showSupplierContacts();
+ const brRow=document.querySelector('.brand-row'),logoSp=$('#homebtn span');
+ const noLogo=noElicor&&!wl.brand;
+ if(brRow)brRow.hidden=noLogo;
+ if(logoSp&&!noLogo)logoSp.textContent=(noElicor&&wl.brand)?wl.brand:'ELICOR';
  if(!logged&&discPct&&!auth){discPct=0;keepDisc();$('#disc').value=''}
  $('#discrow').hidden=!logged;
  draw();bar();if($('#ord').style.display==='block')lines();syncTitle();
 }
 async function unsealAll(u,p){const r=await Promise.allSettled(OPTS.map(o=>unseal(o,u,p)));const ok=r.filter(x=>x.status==='fulfilled').map(x=>x.value);if(!ok.length)throw new Error('bad');return Object.assign({},...ok)}
 function store(k,v){try{const a=JSON.parse(localStorage.getItem('midea_auth2')||'{}');if(v)a[k]=v;else delete a[k];localStorage.setItem('midea_auth2',JSON.stringify(a))}catch(e){}}
-async function tryOpt(u,p){W=await unsealAll(u,p);useW=localStorage.getItem('midea_usew')!=='0'}
-async function tryMgr(u,p){const c=await unseal(MGRF,u,p);MGR=true;try{W=await unsealAll(c.u,c.p)}catch(e){};useW=localStorage.getItem('midea_usew')!=='0'&&!!W}
+async function tryOpt(u,p){W=await unsealAll(u,p);_optCreds={u,p};useW=localStorage.getItem('midea_usew')!=='0'}
+async function tryMgr(u,p){const c=await unseal(MGRF,u,p);MGR=true;_optCreds={u:c.u,p:c.p};try{W=await unsealAll(c.u,c.p)}catch(e){};useW=localStorage.getItem('midea_usew')!=='0'&&!!W}
+async function tryDiz(u,p){const c=await unseal(DIZF,u,p);DIZ=true;try{W=await unsealAll(c.u,c.p)}catch(e){};useW=localStorage.getItem('midea_usew')!=='0'&&!!W}
 async function loadOpt(){OPTS=[];for(const b of BRANDS){try{if(!b.opt)continue;const r=await fetch(b.opt+'?'+Date.now());if(r.ok)OPTS.push(await r.json())}catch(e){}}
  try{const r=await fetch('data/manager.json?'+Date.now());MGRF=r.ok?await r.json():null}catch(e){MGRF=null}
- $('#lg').hidden=!(OPTS.length||MGRF);if(!OPTS.length&&!MGRF)return;
+ try{const r=await fetch('data/diz.json?'+Date.now());DIZF=r.ok?await r.json():null}catch(e){DIZF=null}
+ $('#lg').hidden=!(OPTS.length||MGRF||DIZF);if(!OPTS.length&&!MGRF&&!DIZF)return;
  let a={};try{a=JSON.parse(localStorage.getItem('midea_auth2')||'{}');const o=JSON.parse(localStorage.getItem('midea_auth')||'null');if(o&&!a.opt)a.opt=o}catch(e){}
  try{if(a.opt&&OPTS.length)await tryOpt(a.opt[0],a.opt[1])}catch(e){W=null}
  try{if(a.mgr&&MGRF){await tryMgr(a.mgr[0],a.mgr[1]);useW=localStorage.getItem('midea_usew')!=='0'&&!!W}}catch(e){MGR=false}
- if(W||MGR)mode()}
+ try{if(!MGR&&!W&&a.diz&&DIZF){await tryDiz(a.diz[0],a.diz[1]);useW=localStorage.getItem('midea_usew')!=='0'&&!!W}}catch(e){DIZ=false}
+ if(W||MGR||DIZ)mode()}
 async function exportPriceListXlsx(onlyInStock,btn){
  if(!isLogged()){showToast('Доступно только в режиме партнёра');return}
  const oldTxt=btn?btn.textContent:'';
@@ -1215,8 +1222,9 @@ async function exportPriceListXlsx(onlyInStock,btn){
   ws['!cols']=[{wch:18},{wch:26},{wch:14},{wch:22},{wch:44},{wch:16},{wch:13},{wch:12},{wch:12},{wch:60}];
   if(rows.length>1)ws['!autofilter']={ref:'A1:J'+rows.length};
   const dt=new Date().toLocaleDateString('ru-RU');
+  const sigNm=brandSig().name||(hideElicor()?'Каталог техники':'ELICOR');
   const ws2=X.utils.aoa_to_sheet([
-   ['Прайс-лист каталога',brandSig().name||'ELICOR'],
+   ['Прайс-лист каталога',sigNm],
    ['Дата выгрузки',dt],
    ['Актуальность остатков',STOCK_DATE||dt],
    ['Фильтр',onlyInStock?'Только в наличии':'Весь каталог'],
@@ -1228,7 +1236,7 @@ async function exportPriceListXlsx(onlyInStock,btn){
   X.utils.book_append_sheet(wb,ws,'Прайс-лист');
   X.utils.book_append_sheet(wb,ws2,'Сводка');
   const blob=new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-  const fn='Прайс_ELICOR_'+(onlyInStock?'в_наличии_':'')+dt.replace(/\./g,'-')+'.xlsx';
+  const fn='Прайс_'+(safeFname(brandSig().name)||(hideElicor()?'каталог':'ELICOR'))+'_'+(onlyInStock?'в_наличии_':'')+dt.replace(/\./g,'-')+'.xlsx';
   const dummyMsg={textContent:''};
   await giveFile(blob,fn,dummyMsg,'себе');
   showToast('Прайс Excel готов ('+totalSku+' поз.)');
@@ -1242,7 +1250,8 @@ async function exportPriceListXlsx(onlyInStock,btn){
 function openPartnerModal(){
  let m=$('#out-mod');
  if(!m){m=document.createElement('div');m.id='out-mod';m.className='mod-ov';document.body.appendChild(m)}
- const role=MGR?'Менеджер':'Оптовый партнёр';
+ const role=MGR?'Менеджер':DIZ?'Дизайнер / Кухоньщик':'Оптовый партнёр';
+ const dizGenBlock=(!DIZF&&_optCreds&&(MGR||W)&&!DIZ)?'<div class="acc-sec"><h3>🔑 Активация входа diz / 0505</h3><p>Нажмите один раз — браузер зашифрует файл <b>diz.json</b> с вашими оптовыми ключами (пароли никуда не отправляются).</p><button type="button" class="mod-btn" data-gendiz style="width:100%">Скачать файл diz.json</button></div>':'';
  m.innerHTML='<div class="mod-box wide" role="dialog" aria-modal="true" style="max-width:460px">'+
   '<div class="mod-hd"><div><b>Кабинет партнёра</b><div class="mod-sub">Вход: '+esc(role)+(STOCK_DATE?' · Остатки: '+esc(STOCK_DATE):'')+'</div></div><button type="button" class="mod-btn" data-accx style="padding:6px 11px;font-size:18px;line-height:1" aria-label="Закрыть">×</button></div>'+
   '<div class="mod-bd" style="display:flex;flex-direction:column;gap:12px">'+
@@ -1253,7 +1262,7 @@ function openPartnerModal(){
    '</div>'+
    '<div class="acc-sec">'+
     '<h3>🏷 Мой салон (для КП и JPG)</h3>'+
-    '<p>Сохраняется только на вашем устройстве. В КП (PDF) и карточках JPG будут ваши контакты вместо бренда поставщика.</p>'+
+    '<p>Сохраняется только на вашем устройстве. В шапке сайта, КП (PDF) и карточках JPG будут ваши контакты вместо бренда поставщика.</p>'+
     '<div class="acc-grid">'+
      '<div class="acc-fld"><label for="wlbrand">Название салона / студии</label><input id="wlbrand" maxlength="42" placeholder="Например: Кухни Арт" value="'+esc(wl.brand)+'"></div>'+
      '<div class="acc-fld"><label for="wlphone">Телефон / WhatsApp салона</label><input id="wlphone" maxlength="32" placeholder="+7 999 000-00-00" value="'+esc(wl.phone)+'"></div>'+
@@ -1267,11 +1276,12 @@ function openPartnerModal(){
     '<label class="acc-chk"><input type="checkbox" id="pxlsonly" checked> Только товары в наличии</label>'+
     '<button type="button" class="mod-btn" data-accdl style="width:100%">Скачать прайс-лист (.xlsx)</button>'+
    '</div>'+
+   dizGenBlock+
   '</div>'+
   '<div class="mod-ft" style="justify-content:space-between"><button type="button" class="mod-btn warn" data-outask>Выйти из аккаунта</button><button type="button" class="mod-btn" data-accx>Закрыть</button></div></div>';
  m.hidden=false;document.body.classList.add('locked');
  const close=()=>{m.hidden=true;if($('#pick').hidden&&$('#lb').hidden&&!document.querySelector('.mod-ov:not([hidden])'))document.body.classList.remove('locked')};
- m.onclick=e=>{
+ m.onclick=async e=>{
   if(e.target===m||e.target.closest('[data-accx]')){close();return}
   if(e.target.closest('[data-accshow]')){close();setClientShow(true);return}
   if(e.target.closest('[data-wlsave]')){
@@ -1283,12 +1293,24 @@ function openPartnerModal(){
   }
   const dl=e.target.closest('[data-accdl]');
   if(dl){exportPriceListXlsx($('#pxlsonly').checked,dl);return}
+  const gd=e.target.closest('[data-gendiz]');
+  if(gd&&_optCreds){
+   gd.disabled=true;gd.textContent='Шифрую…';
+   try{
+    const obj=await seal({u:_optCreds.u,p:_optCreds.p},'diz','0505');
+    const blob=new Blob([JSON.stringify(obj)],{type:'application/json'});
+    const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='diz.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+    showToast('Файл diz.json сохранён в Загрузки');
+   }catch(err){showToast('Ошибка шифрования')}
+   finally{gd.disabled=false;gd.textContent='Скачать файл diz.json'}
+   return;
+  }
   if(e.target.closest('[data-outask]')){
    if(!confirm('Выйти из аккаунта «'+role+'»?'))return;
    close();
-   W=null;MGR=false;useW=false;clientShow=false;
+   W=null;MGR=false;DIZ=false;useW=false;clientShow=false;_optCreds=null;
    try{sessionStorage.removeItem('elicor_cshow')}catch(err){}
-   store('opt',null);store('mgr',null);
+   store('opt',null);store('mgr',null);store('diz',null);
    try{localStorage.removeItem('midea_auth')}catch(err){}
    mode();showToast('Вы вышли из аккаунта');
   }
@@ -1329,8 +1351,14 @@ async function doLogin(){const m=$('#lgmsg'),u=$('#lu').value,p=$('#lp').value;
  if(!u.trim()||!p.trim()){m.textContent='Введите логин и пароль.';return}
  if(!window.crypto||!crypto.subtle){m.textContent='Вход работает только на защищённой странице (https).';return}
  m.textContent='Проверяю…';
- try{await tryOpt(u,p);store('opt',[u,p]);loginDone()}
- catch(e){try{if(!MGRF)throw 0;await tryMgr(u,p);store('mgr',[u,p]);loginDone()}catch(x){m.textContent='Неверный логин или пароль.'}}}
+ try{await tryOpt(u,p);store('opt',[u,p]);store('mgr',null);store('diz',null);loginDone()}
+ catch(e){
+  try{if(!MGRF)throw 0;await tryMgr(u,p);store('mgr',[u,p]);store('opt',null);store('diz',null);loginDone()}
+  catch(x){
+   try{if(!DIZF)throw 0;await tryDiz(u,p);store('diz',[u,p]);store('opt',null);store('mgr',null);loginDone()}
+   catch(y){m.textContent='Неверный логин или пароль.'}
+  }
+ }}
 $('#lgo').onclick=doLogin;$('#lp').onkeydown=e=>{if(e.key==='Enter')doLogin()};
 
 let _prevBarN=-1;
@@ -1644,10 +1672,10 @@ function renderHome(){
  const bldSub=bldPicked.length?('Собрано '+bldPicked.length+' '+plural(bldPicked.length,'модель','модели','моделей')+' · '+builderSumText(bldPicked)+' — продолжить'):'Духовка, варочная, вытяжка, СВЧ, посудомойка, холодильник — соберите в одном стиле';
  const builderBanner='<a href="#builder" class="builder-banner" data-openbuilder="1"><div class="bb-left"><div class="bb-ico">✦</div><div class="bb-txt"><b>Подобрать свой комплект</b><span>'+esc(bldSub)+'</span></div></div><span class="bb-cta">'+(bldPicked.length?'Открыть →':'Собрать →')+'</span></a>';
  const partnerBar=isLogged()?'<div class="partner-bar"><div class="pbar-lbl"><span class="pbar-dot"></span><span>Кабинет партнёра'+(wl.brand?' · '+esc(wl.brand):'')+'</span>'+(STOCK_DATE?'<small>· ост. '+esc(STOCK_DATE)+'</small>':'')+'</div><div class="pbar-acts"><button type="button" class="pbar-btn pri" data-dlprice="1">📊 Прайс Excel</button><button type="button" class="pbar-btn" data-cshow="1">👁 Показать клиенту</button><button type="button" class="pbar-btn" data-openwl="1">⚙ Мой салон</button></div></div>':'';
- const contactCard=clientShow?(
-  '<footer class="hfooter"><div class="hf-top"><div class="hf-brand"><span class="hf-logo">'+esc(wl.brand||'Каталог техники')+'</span><span>Встраиваемая техника, кухонные мойки, смесители и комплекты</span></div>'+(wl.phone?'<div class="hcontact-acts"><a class="tel-btn" href="tel:'+esc(wl.phone.replace(/[^\d+]/g,''))+'">'+esc(wl.phone)+'</a></div>':'')+'</div><div class="hf-legal">Информация носит справочный характер и не является публичной офертой (ст. 437 ГК РФ).</div></footer>'
- ):(
+ const contactCard=showSupplierContacts()?(
   '<footer class="hfooter"><div class="hf-top"><div class="hf-brand"><span class="hf-logo">ELICOR</span><span>Встраиваемая техника, кухонные мойки, смесители и готовые комплекты</span></div><div class="hcontact-acts"><a class="tel-btn" href="tel:+79896656959">+7 989 665-69-59</a>'+(WA?'<a class="wa-btn" href="https://wa.me/'+esc(WA)+'?text='+encodeURIComponent('Здравствуйте! Подскажите, пожалуйста, по каталогу ELICOR.')+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26C2.16 6.45 6.6 2 12.06 2c2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>WhatsApp</a>':'')+'</div></div><div class="hf-legal">Информация на сайте носит справочный характер и не является публичной офертой (ст. 437 ГК РФ). Актуальные цены, характеристики и наличие уточняйте у менеджера.</div></footer>'
+ ):(
+  '<footer class="hfooter"><div class="hf-top"><div class="hf-brand"><span class="hf-logo">'+esc(hideElicor()?(wl.brand||'Каталог техники'):'ELICOR')+'</span><span>Встраиваемая техника, кухонные мойки, смесители и готовые комплекты</span></div>'+(hideElicor()&&wl.phone?'<div class="hcontact-acts"><a class="tel-btn" href="tel:'+esc(wl.phone.replace(/[^\d+]/g,''))+'">'+esc(wl.phone)+'</a></div>':'')+'</div><div class="hf-legal">Информация на сайте носит справочный характер и не является публичной офертой (ст. 437 ГК РФ). Актуальные цены, характеристики и наличие уточняйте у менеджера.</div></footer>'
  );
  $('#home').innerHTML=
   '<div><div class="hhero">'+secTiles+setsTile+'</div>'+builderBanner+partnerBar+'</div>'+
@@ -2025,7 +2053,7 @@ const countGroup=g=>D.items.filter(x=>inSec(x)&&(firm==='Все'||x.f===firm)&&(
 const countFirm=f=>D.items.filter(x=>inSec(x)&&(grp==='Все'||x.g===grp)&&(f==='Все'||x.f===f)).length;
 const countSection=s=>D.items.filter(x=>itemSec(x)===s.id).length;
 function syncTitle(){
- const brandNm=(clientShow&&wl.brand)?wl.brand:'ELICOR';
+ const brandNm=hideElicor()?(wl.brand||'Каталог техники'):'ELICOR';
  if($('#ord').style.display==='block'){document.title='Мой заказ — '+brandNm;return}
  if(view==='builder'&&!qs.trim()){document.title='Подобрать свой комплект — '+brandNm;return}
  if(view==='sets'&&!qs.trim()){document.title='Готовые комплекты — '+brandNm;return}
@@ -2366,7 +2394,7 @@ async function makePdf(){
  doc.addFileToVFS('pf-r.ttf',FONTS[0]);doc.addFont('pf-r.ttf','PF','normal');
  doc.addFileToVFS('pf-b.ttf',FONTS[1]);doc.addFont('pf-b.ttf','PF','bold');
  const nm='',ph='',cm=$('#cm').value.trim(),sig=brandSig();
- let y=16;doc.setFont('PF','bold');doc.setFontSize(16);doc.text('Заказ · '+(sig.name||(clientShow?'Каталог':(TITLE||'ELICOR'))),L,y);
+ let y=16;doc.setFont('PF','bold');doc.setFontSize(16);doc.text('Заказ · '+(sig.name||(hideElicor()?'Каталог':(TITLE||'ELICOR'))),L,y);
  y+=7;doc.setFont('PF','normal');doc.setFontSize(10);
  ['Дата: '+new Date().toLocaleDateString('ru-RU')].concat(sig.phone?['Контакты: '+sig.phone]:[],nm?['Клиент: '+nm]:[],ph?['Телефон: '+ph]:[],cm?['Комментарий: '+cm]:[]).forEach(t=>doc.splitTextToSize(t,R-L).forEach(l=>{doc.text(l,L,y);y+=5}));
  y+=3;
@@ -2409,7 +2437,7 @@ async function giveFile(blob,name,m,who){
   try{await navigator.share({files:[f]});m.textContent='Готово. Выберите WhatsApp и отправьте файл '+(who||'нам')+'.';return}catch(x){if(x.name==='AbortError')return}}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
  m.textContent='Файл сохранён на устройство. Отправьте его '+(who||'нам')+'.'}
-const fname=ext=>'Заказ_'+(safeFname(brandSig().name)||(clientShow?'каталог':'ELICOR'))+'.'+ext;
+const fname=ext=>'Заказ_'+(safeFname(brandSig().name)||(hideElicor()?'каталог':'ELICOR'))+'.'+ext;
 function run(btn,label,job){return async()=>{const m=$('#msg');m.textContent='';
  if(!sel().length){m.textContent='Сначала выберите позиции в каталоге.';return}
  btn.disabled=true;btn.textContent='Готовлю…';
