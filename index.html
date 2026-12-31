@@ -62,7 +62,7 @@ input,textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px sol
 .chip{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--ink);padding:7px 12px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
 .chip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
 main{max-width:1000px;margin:0 auto;padding:10px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
-.it{display:flex;flex-direction:column;gap:12px;background:var(--card-bg);border:1px solid var(--ln);border-radius:16px;padding:12px;box-shadow:var(--card-sh);transition:border-color .15s,box-shadow .15s}
+.it{display:flex;flex-direction:column;gap:12px;background:var(--card-bg);border:1px solid var(--ln);border-radius:16px;padding:12px;box-shadow:var(--card-sh);transition:border-color .15s,box-shadow .15s;min-width:0;max-width:100%;box-sizing:border-box}
 @media (hover:hover){.it:hover{box-shadow:var(--card-sh-hv);border-color:rgba(37,99,235,.42)}}
 .it.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 4px 16px rgba(11,87,208,.10)}
 .it.promo{background:var(--acs);border-color:var(--ac)}
@@ -110,7 +110,7 @@ main{max-width:1000px;margin:0 auto;padding:10px;display:grid;gap:12px;grid-temp
 .d::after{content:none}
 .d.open::before{content:"Свернуть характеристики ▴"}
 .k{color:var(--ink);font-weight:600}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
 .pr{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
 .pr.req{font-size:13.5px;color:var(--mut);white-space:nowrap}
 .q{display:flex;align-items:center;border:1px solid var(--ln);border-radius:999px;background:var(--sf);overflow:hidden}
@@ -709,6 +709,24 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-d
   .top-right{grid-column:2 / 4;grid-row:2;justify-self:end;margin-top:10px}
   #cshowbtn .cs-txt{display:inline}
   .ctxrow{grid-column:1 / -1;grid-row:3}
+}
+@media (max-width:460px){
+  .row{row-gap:10px;column-gap:6px;align-items:center}
+  .row .pr{flex:1 1 auto;min-width:92px;font-size:19px}
+  .row-acts{display:contents}
+  .row .cmpb,.row .favb,.row .shr{width:34px;height:34px;flex:0 0 34px;font-size:14px}
+  .row .jbtn{height:34px;padding:0 9px;font-size:12px}
+  .row .q{flex:1 0 100%;width:100%;justify-content:space-between;height:40px;border-radius:11px;box-sizing:border-box}
+  .row .q .qadd{width:100%;height:40px;font-size:14px;border-radius:11px}
+  .row .q button:not(.qadd){width:52px;height:40px;font-size:21px}
+  header{padding:10px 12px 8px}
+  .brand-logo{font-size:18px;padding:7px 16px}
+  .catbtn,.lg{font-size:12.5px;padding:7px 10px}
+}
+@media (max-width:350px){
+  .row .cmpb,.row .favb,.row .shr{width:31px;height:31px;flex:0 0 31px}
+  .row .jbtn{height:31px;padding:0 7px;font-size:11.5px}
+  .row .pr{font-size:17.5px}
 }
 </style>
 </head>
