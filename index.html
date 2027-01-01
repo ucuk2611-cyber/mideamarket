@@ -4776,6 +4776,10 @@ loadCatalogData().then(res=>{
  syncTitle();
  loadOpt()}).catch(()=>{$('#list').innerHTML='<p style="padding:14px">Не удалось загрузить каталог. Откройте сайт по ссылке с хостинга, а не как файл на компьютере.</p>'});
 (function(){const sp=document.getElementById('splash');if(!sp)return;const hide=()=>{sp.classList.add('hide');setTimeout(()=>sp.remove(),520)};setTimeout(hide,1500);sp.onclick=hide})();
+// Register lightweight pass-through Service Worker for reliable PWA install prompt in Yandex Browser & Chromium
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+ navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 (function(){
  const h=$('#ioshint'),txt=$('#ioshinttxt'),go=$('#ioshintgo'),x=$('#ioshintx');
  if(!h)return;
