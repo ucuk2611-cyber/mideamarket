@@ -336,11 +336,12 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
  .hnew{gap:16px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
  .hsearch{max-width:520px}
 }
-.ios-hint{display:flex;align-items:center;gap:10px;max-width:1000px;margin:8px 10px 0;padding:10px 12px;background:var(--acs);border:1px solid var(--ln);border-radius:10px;font-size:12.5px;line-height:1.35;color:var(--ink)}
-.ios-hint img{width:34px;height:34px;border-radius:8px;flex:none}
+.ios-hint{display:flex;align-items:center;gap:10px;max-width:1000px;margin:8px 10px 0;padding:10px 12px;background:var(--acs);border:1px solid var(--ln);border-radius:12px;font-size:12.5px;line-height:1.35;color:var(--ink)}
+.ios-hint img{width:36px;height:36px;border-radius:9px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .ios-hint .ht{flex:1;min-width:0}
 .ios-hint b{color:var(--ac)}
-.ios-hint button{width:28px;height:28px;border:0;background:none;color:var(--mut);font-size:20px;line-height:1;cursor:pointer;flex:none;padding:0}
+.ios-hint .hgo{appearance:none;border:0;background:var(--btn-bg);color:var(--on);font:inherit;font-size:12px;font-weight:800;padding:7px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;flex:none}
+.ios-hint .hx{width:26px;height:26px;border:0;background:none;color:var(--mut);font-size:20px;line-height:1;cursor:pointer;flex:none;padding:0}
 @media (min-width:900px){.ios-hint{max-width:1320px;margin:10px 20px 0}}
 #ltools{max-width:1000px;margin:0 auto;padding:8px 10px 0;display:grid;gap:7px;box-sizing:border-box;overflow-x:hidden}
 #ltools>div{min-width:0;max-width:100%}
@@ -806,7 +807,7 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-d
 <div class="hsearch"><input id="hs" type="search" placeholder="Поиск по модели или названию…" autocomplete="off"><button id="hsclr" type="button" aria-label="Очистить поиск" hidden>×</button></div>
 <div class="ctxrow" id="ctxrow" hidden><div class="ctx" id="ctx"></div></div>
 </header>
-<div class="ios-hint" id="ioshint" hidden><img src="apple-touch-icon-elicor.png?v=7" alt="" width="34" height="34"><div class="ht">Добавьте каталог на экран «Домой»: нажмите <b>Поделиться</b> → <b>На экран «Домой»</b></div><button id="ioshintx" type="button" aria-label="Скрыть подсказку">×</button></div>
+<div class="ios-hint" id="ioshint" hidden><img src="apple-touch-icon-elicor.png?v=7" alt="" width="36" height="36"><div class="ht" id="ioshinttxt">Добавьте каталог на экран «Домой» как приложение</div><button type="button" class="hgo" id="ioshintgo" hidden>Установить</button><button type="button" class="hx" id="ioshintx" aria-label="Скрыть подсказку">×</button></div>
 <section id="home-skel" aria-hidden="true">
   <div class="sk-hero">
     <div class="sk-box sk-big"><div class="sk-ln" style="width:72%"></div><div class="sk-sq" style="align-self:flex-end"></div></div>
@@ -3398,13 +3399,77 @@ loadCatalogData().then(res=>{
  loadOpt()}).catch(()=>{$('#list').innerHTML='<p style="padding:14px">Не удалось загрузить каталог. Откройте сайт по ссылке с хостинга, а не как файл на компьютере.</p>'});
 (function(){const sp=document.getElementById('splash');if(!sp)return;const hide=()=>{sp.classList.add('hide');setTimeout(()=>sp.remove(),520)};setTimeout(hide,1500);sp.onclick=hide})();
 (function(){
- const h=$('#ioshint');if(!h)return;
- const isIOS=/iP(ad|hone|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const h=$('#ioshint'),txt=$('#ioshinttxt'),go=$('#ioshintgo'),x=$('#ioshintx');
+ if(!h)return;
  const isStandalone=window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
- let closed=false;try{closed=localStorage.getItem('ios_hint_closed')==='1'}catch(e){}
- if(isIOS&&!isStandalone&&!closed){
+ let closed=false,installed=false,isDizSaved=false;
+ try{
+  closed=localStorage.getItem('ios_hint_closed')==='1';
+  installed=localStorage.getItem('elicor_pwa_installed')==='1';
+  isDizSaved=!!JSON.parse(localStorage.getItem('midea_auth2')||'{}').diz||sessionStorage.getItem('elicor_cshow')==='1';
+ }catch(e){}
+ if(isStandalone){try{localStorage.setItem('elicor_pwa_installed','1')}catch(e){}return}
+ if(closed||installed||isDizSaved)return;
+
+ const dismiss=()=>{h.hidden=true;try{localStorage.setItem('ios_hint_closed','1')}catch(e){}};
+ if(x)x.onclick=dismiss;
+
+ // Android / Chrome / Edge: 1-click native PWA install prompt
+ let deferredPrompt=null;
+ addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  if(hideElicor())return;
+  if(txt)txt.innerHTML='Установите каталог <b>ELICOR</b> на главный экран как приложение';
+  if(go){
+   go.textContent='Установить';go.hidden=false;
+   go.onclick=async()=>{
+    if(!deferredPrompt)return;
+    deferredPrompt.prompt();
+    const res=await deferredPrompt.userChoice.catch(()=>null);
+    deferredPrompt=null;
+    if(res&&res.outcome==='accepted'){
+     h.hidden=true;
+     try{localStorage.setItem('elicor_pwa_installed','1')}catch(err){}
+    }
+   };
+  }
   h.hidden=false;
-  $('#ioshintx').onclick=()=>{h.hidden=true;try{localStorage.setItem('ios_hint_closed','1')}catch(e){}};
+ });
+ addEventListener('appinstalled',()=>{
+  h.hidden=true;
+  try{localStorage.setItem('elicor_pwa_installed','1')}catch(e){}
+ });
+
+ // iOS: detect Safari vs in-app browser (WhatsApp / Telegram / etc.)
+ const ua=navigator.userAgent||'';
+ const isIOS=/iP(ad|hone|od)/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(isIOS){
+  const isSafari=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser|Instagram|FBAN|FBAV|Telegram|WhatsApp/.test(ua);
+  if(!isSafari){
+   if(txt)txt.innerHTML='Чтобы добавить на экран «Домой», откройте сайт в <b>Safari</b> (значок компаса справа внизу)';
+   if(go)go.hidden=true;
+   h.hidden=false;
+  }else{
+   if(txt)txt.innerHTML='Добавьте каталог <b>ELICOR</b> на экран «Домой» как приложение';
+   if(go){
+    go.textContent='Как добавить';go.hidden=false;
+    go.onclick=()=>{
+     let m=$('#ios-guide-mod');
+     if(!m){m=document.createElement('div');m.id='ios-guide-mod';m.className='mod-ov';document.body.appendChild(m)}
+     m.innerHTML='<div class="mod-box" role="dialog" aria-modal="true" style="max-width:350px">'+
+      '<div class="mod-hd"><div><b>Добавить на экран «Домой»</b><div class="mod-sub">Всего 2 шага в Safari</div></div><button type="button" class="mod-btn" data-igx style="padding:6px 11px;font-size:18px;line-height:1" aria-label="Закрыть">×</button></div>'+
+      '<div class="mod-bd" style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.4">'+
+       '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--ln)"><span style="font-size:20px;flex:none">⬆️</span><div><b>Шаг 1.</b> Нажмите кнопку <b>«Поделиться»</b> внизу экрана Safari</div></div>'+
+       '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--ln)"><span style="font-size:20px;flex:none">➕</span><div><b>Шаг 2.</b> Пролистайте чуть вниз, нажмите <b>«На экран „Домой“»</b> → <b>«Добавить»</b></div></div>'+
+      '</div>'+
+      '<div class="mod-ft"><button type="button" class="mod-btn pri" data-igx style="width:100%">Понятно</button></div></div>';
+     m.hidden=false;document.body.classList.add('locked');
+     m.onclick=ev=>{if(ev.target===m||ev.target.closest('[data-igx]')){m.hidden=true;if($('#pick').hidden&&$('#lb').hidden&&!document.querySelector('.mod-ov:not([hidden])'))document.body.classList.remove('locked')}};
+    };
+   }
+   h.hidden=false;
+  }
  }
 })();
 </script>
