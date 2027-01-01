@@ -863,7 +863,7 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-d
 <div class="top"><h1>Ваш заказ</h1><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="lg" id="ordpx" hidden></button><button class="lg del" id="clr">Очистить корзину</button></div></div>
 <div id="projbar" class="proj-bar" hidden></div>
 <div id="lines"></div>
-<div class="dsc" id="discrow" hidden><label for="disc">Персональная скидка на корзину, %</label><input id="disc" type="number" inputmode="numeric" min="0" max="50" step="1" placeholder="0" autocomplete="off"><div class="dsc-chips" id="discchips"><button type="button" class="mb-chip" data-dsc="0">0%</button><button type="button" class="mb-chip" data-dsc="3">−3%</button><button type="button" class="mb-chip" data-dsc="5">−5%</button><button type="button" class="mb-chip" data-dsc="7">−7%</button><button type="button" class="mb-chip" data-dsc="10">−10%</button></div></div>
+<div class="dsc" id="discrow" hidden><label for="disc">Персональная скидка на корзину, %</label><input id="disc" type="number" inputmode="numeric" min="0" max="50" step="1" placeholder="0" autocomplete="off"></div>
 <div id="marginbox" class="margin-box" hidden></div>
 <textarea id="cm" rows="2" placeholder="Комментарий к заказу (необязательно)"></textarea>
 <div class="acts">
@@ -2597,9 +2597,6 @@ $('#projbar').onclick=e=>{
 };
 function renderMarginBox(){
  const el=$('#marginbox');if(!el)return;
- const curBulkPct=isClientDiscView()?cliDiscPct:discPct;
- const dc=$('#discchips');
- if(dc)dc.querySelectorAll('[data-dsc]').forEach(b=>b.classList.toggle('on',Number(b.dataset.dsc)===curBulkPct));
  const a=sel().filter(hasPrice);
  if((!W&&!DIZ)||clientShow||!a.length){el.hidden=true;return}
  if(DIZ){
@@ -2669,13 +2666,6 @@ function renderMarginBox(){
    '<button type="button" class="mb-chip'+(wl.markup===30?' on':'')+'" data-mk="30">+30%</button>'+
   '</div>';
 }
-if($('#discchips'))$('#discchips').onclick=e=>{
- const b=e.target.closest('[data-dsc]');if(!b||!isAuth())return;
- applyBulkDisc(b.dataset.dsc);
- const curP=isClientDiscView()?cliDiscPct:discPct;
- $('#disc').value=curP||'';lines();bar();
- showToast(curP?(isClientDiscView()?'Скидка клиенту на всё: −'+curP+'%':'Скидка на всё: −'+curP+'%'):'Скидки сброшены');
-};
 $('#marginbox').onclick=e=>{
  const bd=e.target.closest('[data-dd]');
  if(bd){
