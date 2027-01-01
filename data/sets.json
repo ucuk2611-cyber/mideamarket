@@ -1,6 +1,17 @@
 {
   "sets": [
     {
+      "id": "set-mydgurdc",
+      "name": "Gefest · Белый",
+      "brand": "Gefest",
+      "color": "белый",
+      "desc": "Духовой шкаф + газовая панель",
+      "items": [
+        "g5",
+        "g11"
+      ]
+    },
+    {
       "id": "set-myaen7dj",
       "name": "REEX · Белый (газ)",
       "brand": "REEX",
