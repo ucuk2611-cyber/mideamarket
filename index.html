@@ -345,7 +345,7 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .ios-hint b{color:var(--ac)}
 .ios-hint .hgo{appearance:none;border:0;background:var(--btn-bg);color:var(--on);font:inherit;font-size:12px;font-weight:800;padding:7px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;flex:none}
 .ios-hint .hx{width:26px;height:26px;border:0;background:none;color:var(--mut);font-size:20px;line-height:1;cursor:pointer;flex:none;padding:0}
-@media (min-width:900px){.ios-hint{display:none!important}}
+@media (min-width:900px){.ios-hint{max-width:min(760px,calc(100% - 48px));margin:12px auto 0;padding:11px 16px;border-radius:14px;font-size:13.5px}}
 #ltools{max-width:1000px;margin:0 auto;padding:8px 10px 0;display:grid;gap:7px;box-sizing:border-box;overflow-x:hidden}
 #ltools>div{min-width:0;max-width:100%}
 .qchips{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
@@ -4798,7 +4798,7 @@ loadCatalogData().then(res=>{
   e.preventDefault();
   deferredPrompt=e;
   if(hideElicor())return;
-  if(txt)txt.innerHTML='Установите каталог <b>ELICOR</b> на главный экран как приложение';
+  if(txt)txt.innerHTML=window.innerWidth>=900?'Установите каталог <b>ELICOR</b> на рабочий стол как приложение':'Установите каталог <b>ELICOR</b> на главный экран как приложение';
   if(go){
    go.textContent='Установить';go.hidden=false;
    go.onclick=async()=>{
