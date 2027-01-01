@@ -1,0 +1,418 @@
+{
+ "source": "https://kuppersberg.ru",
+ "comment": "URL карточек Kuppersberg; цены берутся со страниц, не из этого файла.",
+ "items": [
+  {
+   "id": "kp3",
+   "url": "https://kuppersberg.ru/products/egs_600/"
+  },
+  {
+   "id": "kp4",
+   "url": "https://kuppersberg.ru/products/igs_601/"
+  },
+  {
+   "id": "kp5",
+   "url": "https://kuppersberg.ru/products/fg_30_b/"
+  },
+  {
+   "id": "kp6",
+   "url": "https://kuppersberg.ru/products/fg_60_b/"
+  },
+  {
+   "id": "kp7",
+   "url": "https://kuppersberg.ru/products/fg_60_w/"
+  },
+  {
+   "id": "kp8",
+   "url": "https://kuppersberg.ru/products/fg_61_b/"
+  },
+  {
+   "id": "kp9",
+   "url": "https://kuppersberg.ru/products/fg_66_b/"
+  },
+  {
+   "id": "kp10",
+   "url": "https://kuppersberg.ru/products/fs_60_b/"
+  },
+  {
+   "id": "kp11",
+   "url": "https://kuppersberg.ru/products/fs_60_x/"
+  },
+  {
+   "id": "kp12",
+   "url": "https://kuppersberg.ru/products/fs_66_b/"
+  },
+  {
+   "id": "kp13",
+   "url": "https://kuppersberg.ru/products/fg_66_w/"
+  },
+  {
+   "id": "kp14",
+   "url": "https://kuppersberg.ru/products/fg_76_b/"
+  },
+  {
+   "id": "kp15",
+   "url": "https://kuppersberg.ru/products/fg_78_b/"
+  },
+  {
+   "id": "kp16",
+   "url": "https://kuppersberg.ru/products/fg_96_bg/"
+  },
+  {
+   "id": "kp17",
+   "url": "https://kuppersberg.ru/products/fg_98_b/"
+  },
+  {
+   "id": "kp18",
+   "url": "https://kuppersberg.ru/products/fs_610_ant_bronze/"
+  },
+  {
+   "id": "kp19",
+   "url": "https://kuppersberg.ru/products/fs_610_c_bronze/"
+  },
+  {
+   "id": "kp20",
+   "url": "https://kuppersberg.ru/products/fs_610_w_bronze/"
+  },
+  {
+   "id": "kp21",
+   "url": "https://kuppersberg.ru/products/fs_66_x/"
+  },
+  {
+   "id": "kp22",
+   "url": "https://kuppersberg.ru/products/fs_710_ant_bronze/"
+  },
+  {
+   "id": "kp23",
+   "url": "https://kuppersberg.ru/products/fs_710_c_bronze/"
+  },
+  {
+   "id": "kp24",
+   "url": "https://kuppersberg.ru/products/fs_76_b/"
+  },
+  {
+   "id": "kp25",
+   "url": "https://kuppersberg.ru/products/fs_76_x/"
+  },
+  {
+   "id": "kp26",
+   "url": "https://kuppersberg.ru/products/fs_910_c_bronze/"
+  },
+  {
+   "id": "kp27",
+   "url": "https://kuppersberg.ru/products/tg_62_b/"
+  },
+  {
+   "id": "kp28",
+   "url": "https://kuppersberg.ru/products/tg_72_b/"
+  },
+  {
+   "id": "kp30",
+   "url": "https://kuppersberg.ru/products/inlinea_52_wx/"
+  },
+  {
+   "id": "kp31",
+   "url": "https://kuppersberg.ru/products/inpush_60_x/"
+  },
+  {
+   "id": "kp32",
+   "url": "https://kuppersberg.ru/products/inlinea_70_bx/"
+  },
+  {
+   "id": "kp33",
+   "url": "https://kuppersberg.ru/products/inlinea_70_wx/"
+  },
+  {
+   "id": "kp34",
+   "url": "https://kuppersberg.ru/products/inlinea_72_beige/"
+  },
+  {
+   "id": "kp35",
+   "url": "https://kuppersberg.ru/products/inlumia_70_bg/"
+  },
+  {
+   "id": "kp36",
+   "url": "https://kuppersberg.ru/products/intro_70_white/"
+  },
+  {
+   "id": "kp38",
+   "url": "https://kuppersberg.ru/products/hf_603_w/"
+  },
+  {
+   "id": "kp39",
+   "url": "https://kuppersberg.ru/products/hf_608_black/"
+  },
+  {
+   "id": "kp40",
+   "url": "https://kuppersberg.ru/products/hf_608_gr/"
+  },
+  {
+   "id": "kp41",
+   "url": "https://kuppersberg.ru/products/hf_608_w/"
+  },
+  {
+   "id": "kp42",
+   "url": "https://kuppersberg.ru/products/hf_609_b/"
+  },
+  {
+   "id": "kp43",
+   "url": "https://kuppersberg.ru/products/hf_609_w/"
+  },
+  {
+   "id": "kp44",
+   "url": "https://kuppersberg.ru/products/hf_614_bb/"
+  },
+  {
+   "id": "kp45",
+   "url": "https://kuppersberg.ru/products/hf_615_b/"
+  },
+  {
+   "id": "kp46",
+   "url": "https://kuppersberg.ru/products/hf_618_ant/"
+  },
+  {
+   "id": "kp47",
+   "url": "https://kuppersberg.ru/products/hf_678_b/"
+  },
+  {
+   "id": "kp48",
+   "url": "https://kuppersberg.ru/products/ho_603_black_glass/"
+  },
+  {
+   "id": "kp49",
+   "url": "https://kuppersberg.ru/products/ho_603_black_line/"
+  },
+  {
+   "id": "kp50",
+   "url": "https://kuppersberg.ru/products/ho_608_bb_glass/"
+  },
+  {
+   "id": "kp51",
+   "url": "https://kuppersberg.ru/products/ho_608_p_bl_black/"
+  },
+  {
+   "id": "kp52",
+   "url": "https://kuppersberg.ru/products/ho_615_w/"
+  },
+  {
+   "id": "kp53",
+   "url": "https://kuppersberg.ru/products/ho_620_b/"
+  },
+  {
+   "id": "kp54",
+   "url": "https://kuppersberg.ru/products/ho_620_bl/"
+  },
+  {
+   "id": "kp55",
+   "url": "https://kuppersberg.ru/products/ho_622_b/"
+  },
+  {
+   "id": "kp56",
+   "url": "https://kuppersberg.ru/products/ho_622_bb/"
+  },
+  {
+   "id": "kp57",
+   "url": "https://kuppersberg.ru/products/ho_622_bl/"
+  },
+  {
+   "id": "kp58",
+   "url": "https://kuppersberg.ru/products/ho_622_bx/"
+  },
+  {
+   "id": "kp59",
+   "url": "https://kuppersberg.ru/products/ho_632_b/"
+  },
+  {
+   "id": "kp60",
+   "url": "https://kuppersberg.ru/products/ho_677_bb/"
+  },
+  {
+   "id": "kp61",
+   "url": "https://kuppersberg.ru/products/ho_677_bx/"
+  },
+  {
+   "id": "kp62",
+   "url": "https://kuppersberg.ru/products/ht_611_bb/"
+  },
+  {
+   "id": "kp63",
+   "url": "https://kuppersberg.ru/products/ht_612_black/"
+  },
+  {
+   "id": "kp64",
+   "url": "https://kuppersberg.ru/products/ht_612_bx/"
+  },
+  {
+   "id": "kp65",
+   "url": "https://kuppersberg.ru/products/ht_613_black/"
+  },
+  {
+   "id": "kp66",
+   "url": "https://kuppersberg.ru/products/ht_617_b/"
+  },
+  {
+   "id": "kp67",
+   "url": "https://kuppersberg.ru/products/sr_610_ant_bronze/"
+  },
+  {
+   "id": "kp68",
+   "url": "https://kuppersberg.ru/products/kso_610_b/"
+  },
+  {
+   "id": "kp69",
+   "url": "https://kuppersberg.ru/products/kso_610_w/"
+  },
+  {
+   "id": "kp71",
+   "url": "https://kuppersberg.ru/products/ici_604/"
+  },
+  {
+   "id": "kp72",
+   "url": "https://kuppersberg.ru/products/ici_606_beg/"
+  },
+  {
+   "id": "kp73",
+   "url": "https://kuppersberg.ru/products/ici_608/"
+  },
+  {
+   "id": "kp74",
+   "url": "https://kuppersberg.ru/products/ici_615/"
+  },
+  {
+   "id": "kp75",
+   "url": "https://kuppersberg.ru/products/ici_818/"
+  },
+  {
+   "id": "kp76",
+   "url": "https://kuppersberg.ru/products/ics_604/"
+  },
+  {
+   "id": "kp77",
+   "url": "https://kuppersberg.ru/products/ics_606_c/"
+  },
+  {
+   "id": "kp78",
+   "url": "https://kuppersberg.ru/products/ics_622_r/"
+  },
+  {
+   "id": "kp80",
+   "url": "https://kuppersberg.ru/products/hmf_627_b/"
+  },
+  {
+   "id": "kp81",
+   "url": "https://kuppersberg.ru/products/hmf_627_beg/"
+  },
+  {
+   "id": "kp82",
+   "url": "https://kuppersberg.ru/products/hmf_630_bb/"
+  },
+  {
+   "id": "kp83",
+   "url": "https://kuppersberg.ru/products/hmw_611_bb/"
+  },
+  {
+   "id": "kp84",
+   "url": "https://kuppersberg.ru/products/hmw_620_b/"
+  },
+  {
+   "id": "kp85",
+   "url": "https://kuppersberg.ru/products/hmw_622_b/"
+  },
+  {
+   "id": "kp86",
+   "url": "https://kuppersberg.ru/products/hmw_626_b/"
+  },
+  {
+   "id": "kp87",
+   "url": "https://kuppersberg.ru/products/hmw_628_ant/"
+  },
+  {
+   "id": "kp88",
+   "url": "https://kuppersberg.ru/products/hmw_634_b/"
+  },
+  {
+   "id": "kp89",
+   "url": "https://kuppersberg.ru/products/hmw_650_bl/"
+  },
+  {
+   "id": "kp90",
+   "url": "https://kuppersberg.ru/products/hmw_652_b/"
+  },
+  {
+   "id": "kp92",
+   "url": "https://kuppersberg.ru/products/gim_6078/"
+  },
+  {
+   "id": "kp93",
+   "url": "https://kuppersberg.ru/products/gim_6095/"
+  },
+  {
+   "id": "kp94",
+   "url": "https://kuppersberg.ru/products/glm_6081/"
+  },
+  {
+   "id": "kp95",
+   "url": "https://kuppersberg.ru/products/glm_4581/"
+  },
+  {
+   "id": "kp96",
+   "url": "https://kuppersberg.ru/products/glm_6075/"
+  },
+  {
+   "id": "kp97",
+   "url": "https://kuppersberg.ru/products/gsm_4574/"
+  },
+  {
+   "id": "kp98",
+   "url": "https://kuppersberg.ru/products/gsm_6073/"
+  },
+  {
+   "id": "kp99",
+   "url": "https://kuppersberg.ru/products/tabletki_dlya_pmm_kd_100_100_sht_/"
+  },
+  {
+   "id": "kp101",
+   "url": "https://kuppersberg.ru/products/wm_480_w/"
+  },
+  {
+   "id": "kp103",
+   "url": "https://kuppersberg.ru/products/sfb_1781/"
+  },
+  {
+   "id": "kp105",
+   "url": "https://kuppersberg.ru/products/eco_601/"
+  },
+  {
+   "id": "kp106",
+   "url": "https://kuppersberg.ru/products/eco_626/"
+  },
+  {
+   "id": "kp107",
+   "url": "https://kuppersberg.ru/products/ecs_603/"
+  },
+  {
+   "id": "kp108",
+   "url": "https://kuppersberg.ru/products/ecs_603_c/"
+  },
+  {
+   "id": "kp109",
+   "url": "https://kuppersberg.ru/products/ecs_622_c/"
+  },
+  {
+   "id": "kp110",
+   "url": "https://kuppersberg.ru/products/ecs_623/"
+  },
+  {
+   "id": "kp111",
+   "url": "https://kuppersberg.ru/products/ecs_624/"
+  },
+  {
+   "id": "kp112",
+   "url": "https://kuppersberg.ru/products/ecs_632_f/"
+  },
+  {
+   "id": "kp113",
+   "url": "https://kuppersberg.ru/products/ecs_635/"
+  }
+ ]
+}
