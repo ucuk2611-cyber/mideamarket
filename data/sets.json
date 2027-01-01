@@ -1,6 +1,17 @@
 {
   "sets": [
     {
+      "id": "set-mydh4f7s",
+      "name": "Gefest · Бежевый",
+      "brand": "Gefest",
+      "color": "бежевый",
+      "desc": "Духовой шкаф + газовая панель",
+      "items": [
+        "g1",
+        "g10"
+      ]
+    },
+    {
       "id": "set-mydgurdc",
       "name": "Gefest · Белый",
       "brand": "Gefest",
