@@ -339,8 +339,17 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .fbar-main{display:flex;align-items:center;gap:7px}
 .fbar-main #sort{flex:1;min-width:0;margin:0;padding:9px 10px;font-size:13px;font-weight:700;border-radius:11px;background:var(--sf);color:var(--ink);border:1px solid var(--ln);box-sizing:border-box}
 .fbar-main .colbtn{flex:0 0 auto;padding:9px 11px;font-size:13px;border-radius:11px}
-#fmorebtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:11px;padding:9px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
-#fmorebtn.on{border-color:var(--ac);background:var(--acs);color:var(--ac)}
+#fmorebtn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;padding:1.5px;border:0;border-radius:12px;background:rgba(59,130,246,.32);color:var(--ink);font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 3px 14px rgba(37,99,235,.26);flex:0 0 auto}
+#fmorebtn::before{content:"";position:absolute;inset:-140%;z-index:0;background:conic-gradient(from 0deg,transparent 0deg 250deg,rgba(59,130,246,.35) 285deg,#60a5fa 320deg,#ffffff 344deg,rgba(59,130,246,.45) 360deg);animation:fmOrbit 2.8s linear infinite;pointer-events:none}
+#fmorebtn .fm-in{position:relative;z-index:1;overflow:hidden;display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border-radius:10.5px;background:linear-gradient(135deg,rgba(37,99,235,.22),var(--sf) 72%);color:var(--ink);line-height:1.15}
+#fmorebtn .fm-in::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 22%,rgba(255,255,255,.32) 47%,rgba(147,197,253,.14) 55%,transparent 78%);transform:translateX(-140%);animation:steelPlate 3.2s ease-in-out infinite}
+#fmorebtn .fm-ico{width:14px;height:14px;flex:none;color:#60a5fa}
+:root[data-theme="light"] #fmorebtn .fm-in{background:linear-gradient(135deg,#dbeafe,#ffffff 75%);color:#0f2a5c}
+:root[data-theme="light"] #fmorebtn .fm-ico{color:#1d4ed8}
+#fmorebtn.on .fm-in{background:var(--btn-bg);color:#fff}
+#fmorebtn.on .fm-ico{color:#fff}
+#fmorebtn.on #fmorecnt{background:rgba(255,255,255,.26);color:#fff}
+@keyframes fmOrbit{to{transform:rotate(360deg)}}
 #fmorecnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--ac);color:var(--on);font-size:11px;font-weight:800}
 #fmorecnt:empty{display:none}
 .fdrawer-ov{display:none}
@@ -791,7 +800,7 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-d
         <option value="pd">Сначала дороже</option>
       </select>
       <button class="colbtn" id="stkbtn" type="button" hidden><span>В наличии</span></button>
-      <button id="fmorebtn" type="button" aria-haspopup="dialog"><span>Фильтры</span><span id="fmorecnt"></span></button>
+      <button id="fmorebtn" type="button" aria-haspopup="dialog"><span class="fm-in"><svg class="fm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2.2" fill="currentColor"/><circle cx="15" cy="12" r="2.2" fill="currentColor"/><circle cx="11" cy="18" r="2.2" fill="currentColor"/></svg><span>Фильтры</span><span id="fmorecnt"></span></span></button>
     </div>
     <div class="fdrawer-ov" id="fdrawer">
       <div class="fdrawer-box" role="dialog" aria-modal="true" aria-label="Фильтры">
