@@ -766,8 +766,8 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-d
 }
 @media (min-width:1240px){
   #cshowbtn .cs-txt{display:inline}
-  header .brand-logo{grid-column:1 / -1;grid-row:1;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
-  header:has(.ctxrow:not([hidden])) .brand-logo{top:34px}
+  header .brand-logo{grid-column:1 / -1;grid-row:1;position:absolute;left:50%;top:calc(50% - 3px);transform:translate(-50%,-50%);z-index:2}
+  header:has(.ctxrow:not([hidden])) .brand-logo{top:29px}
 }
 @media (max-width:460px){
   .row{row-gap:10px;column-gap:6px;align-items:center}
