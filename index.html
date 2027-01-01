@@ -2897,25 +2897,32 @@ function setupPdfDoc(){
  doc.addFileToVFS('pf-b.ttf',FONTS[1]);doc.addFont('pf-b.ttf','PF','bold');
  return doc;
 }
-function imgToJpegData(src,maxPx,quality){
+function imgToJpegData(src,maxPx,quality,keepOrig){
  if(!src)return Promise.resolve(null);
  return fetch(src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(bl=>new Promise((ok,no)=>{
   const u=URL.createObjectURL(bl),im=new Image();
   im.onload=()=>{
+   const nw=im.naturalWidth||1,nh=im.naturalHeight||1;
+   if(keepOrig&&(bl.type==='image/jpeg'||bl.type==='image/png')){
+    const fr=new FileReader();
+    fr.onload=()=>{URL.revokeObjectURL(u);ok({dataUrl:fr.result,w:nw,h:nh,ext:bl.type==='image/png'?'png':'jpeg'})};
+    fr.onerror=()=>{URL.revokeObjectURL(u);no(new Error('fr'))};
+    fr.readAsDataURL(bl);return;
+   }
    try{
-    const k=Math.min(1,maxPx/Math.max(im.naturalWidth||1,im.naturalHeight||1));
-    const w=Math.max(1,Math.round((im.naturalWidth||maxPx)*k)),h=Math.max(1,Math.round((im.naturalHeight||maxPx)*k));
+    const k=maxPx>0?Math.min(1,maxPx/Math.max(nw,nh)):1;
+    const w=Math.max(1,Math.round(nw*k)),h=Math.max(1,Math.round(nh*k));
     const cv=document.createElement('canvas');cv.width=w;cv.height=h;
     const cx=cv.getContext('2d');cx.fillStyle='#ffffff';cx.fillRect(0,0,w,h);cx.drawImage(im,0,0,w,h);
-    const dataUrl=cv.toDataURL('image/jpeg',quality||0.88);
-    URL.revokeObjectURL(u);ok({dataUrl,w,h});
+    const dataUrl=cv.toDataURL('image/jpeg',quality||0.95);
+    URL.revokeObjectURL(u);ok({dataUrl,w,h,ext:'jpeg'});
    }catch(e){URL.revokeObjectURL(u);no(e)}
   };
   im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};
   im.src=u;
  })).catch(()=>null);
 }
-async function loadBatchJpegs(urls,maxPx,onProg){
+async function loadBatchJpegs(urls,maxPx,onProg,quality,keepOrig){
  const uniq=[...new Set((urls||[]).filter(Boolean))];
  const map=new Map();
  if(!uniq.length){if(onProg)onProg(0,0);return map}
@@ -2923,7 +2930,7 @@ async function loadBatchJpegs(urls,maxPx,onProg){
  const workers=Array.from({length:Math.min(8,uniq.length)},async()=>{
   while(idx<uniq.length){
    const u=uniq[idx++];
-   const res=await imgToJpegData(u,maxPx,0.88);
+   const res=await imgToJpegData(u,maxPx,quality||0.95,!!keepOrig);
    if(res)map.set(u,res);
    done++;if(onProg)onProg(done,uniq.length);
   }
@@ -2966,7 +2973,7 @@ function mgrBrandTitle(brandId){
 // --- #1 BRAND PRICE LIST GENERATOR (PDF + EXCEL WITH REAL PHOTOS) ---
 async function generateBrandPricePdf(items,opts,onProg){
  await ensurePdfWithFonts();
- const pics=await loadBatchJpegs(items.map(x=>x.i),230,(d,t)=>{if(onProg)onProg('Загрузка фото: '+d+' / '+t,t?Math.round(d/t*72):72)});
+ const pics=await loadBatchJpegs(items.map(x=>x.i),720,(d,t)=>{if(onProg)onProg('Загрузка фото: '+d+' / '+t,t?Math.round(d/t*72):72)},0.96,false);
  if(onProg)onProg('Собираю PDF-прайс…',84);
  const doc=setupPdfDoc();
  const L=12,R=198,PW=R-L,date=new Date().toLocaleDateString('ru-RU');
@@ -3107,7 +3114,7 @@ async function generateBrandPriceXlsx(items,opts,onProg){
  if(onProg)onProg('Загружаю модуль Excel с фото…',8);
  await ensureExcelJs();
  if(!window.ExcelJS)throw new Error('Модуль ExcelJS не загрузился');
- const pics=await loadBatchJpegs(items.map(x=>x.i),155,(d,t)=>{if(onProg)onProg('Загрузка фото: '+d+' / '+t,10+(t?Math.round(d/t*72):72))});
+ const pics=await loadBatchJpegs(items.map(x=>x.i),0,(d,t)=>{if(onProg)onProg('Загрузка фото: '+d+' / '+t,10+(t?Math.round(d/t*72):72))},0.98,true);
  if(onProg)onProg('Формирую файл .xlsx…',88);
 
  const wb=new ExcelJS.Workbook();
@@ -3117,8 +3124,7 @@ async function generateBrandPriceXlsx(items,opts,onProg){
  const date=new Date().toLocaleDateString('ru-RU');
 
  const cols=[
-  {header:'Фото',key:'ph',width:13.5},
-  {header:'Категория',key:'g',width:22},
+  {header:'Фото',key:'ph',width:21},
   {header:'Модель',key:'m',width:22},
   {header:'Наименование',key:'t',width:30},
   {header:'Цвет',key:'c',width:13}
@@ -3183,7 +3189,6 @@ async function generateBrandPriceXlsx(items,opts,onProg){
 
   const rowObj={
    ph:'',
-   g:x.g||'',
    m:x.m||'',
    t:(x.f?x.f+' · ':'')+(x.t||''),
    c:colTxt,
@@ -3195,7 +3200,7 @@ async function generateBrandPriceXlsx(items,opts,onProg){
    gap:gp!==null?gp:''
   };
   const row=ws.addRow(rowObj);
-  row.height=64;
+  row.height=104;
   const zebra=idx%2===1;
   row.eachCell({includeEmpty:true},(cell,cn)=>{
    cell.font={name:'Arial',size:9.5,color:{argb:'FF0F172A'}};
@@ -3224,14 +3229,14 @@ async function generateBrandPriceXlsx(items,opts,onProg){
    cg.font={name:'Arial',size:9.5,bold:true,color:{argb:'FF15803D'}};
   }
 
-  // Embed real JPEG thumbnail centered inside Column A
+  // Embed original full-quality photo (+65% larger) centered inside Column A
   const pic=x.i&&pics.get(x.i);
   if(pic){
    let imgId=imgIdCache.get(x.i);
-   if(imgId==null){imgId=wb.addImage({base64:pic.dataUrl,extension:'jpeg'});imgIdCache.set(x.i,imgId)}
-   const maxBox=74,sc=Math.min(maxBox/pic.w,maxBox/pic.h);
+   if(imgId==null){imgId=wb.addImage({base64:pic.dataUrl,extension:pic.ext||'jpeg'});imgIdCache.set(x.i,imgId)}
+   const maxBox=122,sc=Math.min(maxBox/pic.w,maxBox/pic.h);
    const dw=Math.round(pic.w*sc),dh=Math.round(pic.h*sc);
-   const xPad=Math.max(0.06,((94-dw)/2)/94),yPad=Math.max(0.05,((85-dh)/2)/85);
+   const xPad=Math.max(0.05,((148-dw)/2)/148),yPad=Math.max(0.04,((139-dh)/2)/139);
    ws.addImage(imgId,{tl:{col:xPad,row:(rNum-1)+yPad},ext:{width:dw,height:dh}});
   }
  });
