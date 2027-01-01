@@ -239,25 +239,36 @@ select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;border:
 .brand-logo{
   position:relative;overflow:hidden;
   display:inline-flex;align-items:center;justify-content:center;
-  border:1px solid rgba(255,255,255,.18);
-  background:linear-gradient(160deg,#2a2f36 0%,#12151a 48%,#1e2329 100%);
-  box-shadow:0 3px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.5);
-  font:inherit;font-weight:800;font-size:20px;letter-spacing:.03em;
-  padding:8px 22px;border-radius:11px;cursor:pointer;line-height:1;flex:none;
+  border:1px solid rgba(96,165,250,.44);
+  background:linear-gradient(155deg,#172845 0%,#0c1526 52%,#13233e 100%);
+  box-shadow:0 4px 16px rgba(26,95,214,.24),inset 0 1px 0 rgba(147,197,253,.35),inset 0 -1px 0 rgba(0,0,0,.45);
+  font:inherit;font-weight:800;font-size:20px;letter-spacing:.12em;
+  padding:8px 22px;border-radius:12px;cursor:pointer;line-height:1;flex:none;
+  transition:border-color .18s,box-shadow .18s,transform .15s;
+}
+.brand-logo:hover{border-color:rgba(147,197,253,.78);box-shadow:0 6px 22px rgba(37,99,235,.34),inset 0 1px 0 rgba(191,219,254,.45)}
+.brand-logo::before{
+  content:"";position:absolute;inset:0 14% auto;height:1.5px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(147,197,253,.9),transparent);
 }
 .brand-logo::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.26) 46%,rgba(255,255,255,.06) 54%,transparent 75%);
+  background:linear-gradient(110deg,transparent 25%,rgba(191,219,254,.28) 46%,rgba(96,165,250,.10) 54%,transparent 75%);
   transform:translateX(-130%);
   animation:steelPlate 3.6s ease-in-out infinite;
 }
 .brand-logo span{
-  position:relative;z-index:1;
-  background:linear-gradient(105deg,#d9e0e8 0%,#d9e0e8 34%,#eef2f6 44%,#ffffff 50%,#eef2f6 56%,#d9e0e8 66%,#d9e0e8 100%);
+  position:relative;z-index:1;padding-left:.12em;
+  background:linear-gradient(105deg,#dbeafe 0%,#dbeafe 34%,#f8fafc 44%,#ffffff 50%,#f8fafc 56%,#bfdbfe 66%,#dbeafe 100%);
   background-size:300% 100%;
   background-position:100% 0;
   -webkit-background-clip:text;background-clip:text;color:transparent;
   animation:steelText 3.4s linear infinite;
+}
+:root[data-theme="light"] .brand-logo{
+  border-color:rgba(37,99,235,.35);
+  background:linear-gradient(150deg,#1e3a8a 0%,#1d4ed8 55%,#1e40af 100%);
+  box-shadow:0 4px 16px rgba(29,78,216,.24),inset 0 1px 0 rgba(255,255,255,.32);
 }
 @keyframes steelText{
   0%{background-position:100% 0}
@@ -740,14 +751,14 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-d
 .adm-row input{width:58px;padding:6px 7px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;font-size:13px;font-weight:800;text-align:center}
 .adm-stat{font-size:11.5px;color:var(--mut);background:var(--sf);border:1px solid var(--ln);border-radius:9px;padding:7px 9px;line-height:1.4}
 @media (min-width:900px){
-  header{display:grid;grid-template-columns:auto minmax(140px,230px) 1fr auto auto;align-items:center;column-gap:10px;padding:8px 20px}
+  header{display:grid;grid-template-columns:auto minmax(140px,220px) 1fr auto auto;align-items:center;column-gap:10px;padding:8px 20px}
   .brand-row{display:contents}
   .top-ctrl{display:contents}
   .top-ctrl .catbtn{grid-column:1;grid-row:1;justify-self:start}
-  .hsearch{grid-column:2;grid-row:1;width:100%;max-width:230px;margin:0}
+  .hsearch{grid-column:2;grid-row:1;width:100%;max-width:220px;margin:0}
   .hsearch input{padding:7px 28px 7px 32px;font-size:13px}
-  .brand-logo{grid-column:3;grid-row:1;justify-self:center;font-size:23px;letter-spacing:.13em;padding:7px 30px;min-width:168px;border-radius:11px}
-  .brand-logo span{padding-left:.13em}
+  .brand-logo{grid-column:3;grid-row:1;justify-self:center;font-size:22px;letter-spacing:.15em;padding:8px 28px;min-width:162px;border-radius:12px}
+  .brand-logo span{padding-left:.15em}
   .top-right{grid-column:4;grid-row:1;justify-self:end;margin:0}
   .brand-right{grid-column:5;grid-row:1;justify-self:end;margin:0}
   #cshowbtn .cs-txt{display:none}
@@ -755,6 +766,8 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-d
 }
 @media (min-width:1240px){
   #cshowbtn .cs-txt{display:inline}
+  header .brand-logo{grid-column:1 / -1;grid-row:1;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
+  header:has(.ctxrow:not([hidden])) .brand-logo{top:28px}
 }
 @media (max-width:460px){
   .row{row-gap:10px;column-gap:6px;align-items:center}
