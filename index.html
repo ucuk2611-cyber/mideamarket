@@ -3124,12 +3124,12 @@ async function generateBrandPriceXlsx(items,opts,onProg){
  const date=new Date().toLocaleDateString('ru-RU');
 
  const cols=[
-  {header:'Фото',key:'ph',width:21},
+  {header:'Фото',key:'ph',width:27.5},
   {header:'Модель',key:'m',width:22},
-  {header:'Наименование',key:'t',width:30},
+  {header:'Наименование',key:'t',width:28},
   {header:'Цвет',key:'c',width:13}
  ];
- if(opts.withDesc)cols.push({header:'Характеристики',key:'d',width:44});
+ if(opts.withDesc)cols.push({header:'Характеристики',key:'d',width:48});
  cols.push({header:'Наличие',key:'stk',width:15});
  if(opts.priceMode==='both'||opts.priceMode==='opt')cols.push({header:opts.extraDisc>0?'Опт (−'+opts.extraDisc+'%), ₽':'Опт, ₽',key:'opt',width:18});
  if(opts.priceMode==='both'||opts.priceMode==='ret')cols.push({header:'РРЦ, ₽',key:'ret',width:16});
@@ -3187,12 +3187,13 @@ async function generateBrandPriceXlsx(items,opts,onProg){
   const prof=(op>0&&rp>op)?(rp-op):null;
   const gp=(prof!==null&&rp>0)?Math.round(prof/rp*100):null;
 
+  const specLines=opts.withDesc?fmtDesc(x.d).flatMap(s=>s.split(/\s*•\s*/)).map(s=>s.trim()).filter(Boolean).slice(0,10):[];
   const rowObj={
    ph:'',
    m:x.m||'',
    t:(x.f?x.f+' · ':'')+(x.t||''),
    c:colTxt,
-   d:opts.withDesc?fmtDesc(x.d).slice(0,6).join('; '):'',
+   d:specLines.join('\n'),
    stk:stkTxt,
    opt:op>0?op:'',
    ret:rp>0?rp:'',
@@ -3200,7 +3201,9 @@ async function generateBrandPriceXlsx(items,opts,onProg){
    gap:gp!==null?gp:''
   };
   const row=ws.addRow(rowObj);
-  row.height=104;
+  const estLines=specLines.reduce((sum,l)=>sum+Math.max(1,Math.ceil(l.length/44)),0);
+  const rowHpt=Math.max(146,estLines*13.5+14);
+  row.height=rowHpt;
   const zebra=idx%2===1;
   row.eachCell({includeEmpty:true},(cell,cn)=>{
    cell.font={name:'Arial',size:9.5,color:{argb:'FF0F172A'}};
@@ -3229,15 +3232,22 @@ async function generateBrandPriceXlsx(items,opts,onProg){
    cg.font={name:'Arial',size:9.5,bold:true,color:{argb:'FF15803D'}};
   }
 
-  // Embed original full-quality photo (+65% larger) centered inside Column A
+  // Pin original full-quality photo (+40% larger) strictly inside Column A cell via twoCellAnchor using exact EMUs (never stretches, never drifts in WhatsApp/mobile!)
   const pic=x.i&&pics.get(x.i);
   if(pic){
    let imgId=imgIdCache.get(x.i);
    if(imgId==null){imgId=wb.addImage({base64:pic.dataUrl,extension:pic.ext||'jpeg'});imgIdCache.set(x.i,imgId)}
-   const maxBox=122,sc=Math.min(maxBox/pic.w,maxBox/pic.h);
-   const dw=Math.round(pic.w*sc),dh=Math.round(pic.h*sc);
-   const xPad=Math.max(0.05,((148-dw)/2)/148),yPad=Math.max(0.04,((139-dh)/2)/139);
-   ws.addImage(imgId,{tl:{col:xPad,row:(rNum-1)+yPad},ext:{width:dw,height:dh}});
+   const EMU=9525,cellW=198,cellH=Math.round(rowHpt*96/72),pad=11;
+   const availW=cellW-pad*2,availH=cellH-pad*2;
+   const sc=Math.min(availW/pic.w,availH/pic.h);
+   const dw=pic.w*sc,dh=pic.h*sc;
+   const x0=Math.round(((cellW-dw)/2)*EMU),x1=Math.round(((cellW+dw)/2)*EMU);
+   const y0=Math.round(((cellH-dh)/2)*EMU),y1=Math.round(((cellH+dh)/2)*EMU);
+   ws.addImage(imgId,{
+    tl:{nativeCol:0,nativeColOff:x0,nativeRow:rNum-1,nativeRowOff:y0},
+    br:{nativeCol:0,nativeColOff:x1,nativeRow:rNum-1,nativeRowOff:y1},
+    editAs:'twoCell'
+   });
   }
  });
 
