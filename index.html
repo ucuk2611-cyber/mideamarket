@@ -682,6 +682,12 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-d
 .bp-cpr{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
 .bp-cbtn{appearance:none;border:0;background:var(--btn-bg);color:var(--on);font:inherit;font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
 .bp-cbtn.cur{background:#16a34a;color:#fff}
+.bp-sws{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:2px 0}
+.bp-sws .sw{width:20px;height:20px;border-radius:50%;border:2px solid rgba(128,128,128,.35);cursor:pointer;padding:0;transition:transform .12s,box-shadow .12s;flex:none}
+.bp-sws .sw:hover{transform:scale(1.12)}
+.bp-sws .sw.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ac);transform:scale(1.08)}
+.bp-sw-lbl{font-size:11px;color:var(--mut);font-weight:700;width:100%;line-height:1.2}
+.bp-sw-lbl b{color:var(--ink)}
 /* B2B Wholesale: Client Show, White-label, Projects, Margin, Price Excel */
 .cshow-exit{opacity:.55;padding:7px 9px!important;font-size:13px!important;border-style:dashed!important}
 .cshow-exit:hover{opacity:1;border-style:solid!important}
@@ -745,6 +751,10 @@ a.brand-logo,a.htile-big,a.htile,a.hbrand,a.qchip,a.tile,a.builder-banner{text-d
 .ln-drow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px}
 .ln-dlbl{font-size:11.5px;color:var(--mut);font-weight:700}
 .ln-dinp{width:52px;padding:3px 6px;border-radius:7px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;text-align:center}
+.ln-pinp{width:88px;padding:3px 7px;border-radius:7px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.ln-pinp.custom{border-color:var(--ac);background:var(--acs);color:var(--ac)}
+.ln-prst{appearance:none;border:1px solid var(--ln);background:var(--sf);color:var(--mut);width:24px;height:24px;border-radius:7px;font-size:13px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:.12s}
+.ln-prst:hover{border-color:var(--ac);color:var(--ac)}
 .ln-lim{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(245,158,11,.14);color:#b45309}
 :root[data-theme="dark"] .ln-lim{color:#fbbf24}
 .ln-lim.fix{background:rgba(148,163,184,.18);color:var(--mut)}
@@ -1467,6 +1477,7 @@ try{
   PROJ.list.forEach(p=>{
    if(!p.itemDisc||typeof p.itemDisc!=='object')p.itemDisc={};
    if(!p.cliDisc||typeof p.cliDisc!=='object')p.cliDisc={};
+   if(!p.customPrice||typeof p.customPrice!=='object')p.customPrice={};
   });
   if(!PROJ.list.some(p=>p.id===PROJ.activeId))PROJ.activeId=PROJ.list[0].id;
  }else{
@@ -1476,12 +1487,14 @@ try{
   PROJ.list[0].discPct=oldD;
   PROJ.list[0].itemDisc={};
   PROJ.list[0].cliDisc={};
+  PROJ.list[0].customPrice={};
  }
 }catch(e){}
 const activeProj=()=>PROJ.list.find(p=>p.id===PROJ.activeId)||PROJ.list[0];
 qty=Object.assign({},activeProj().qty||{});
 let itemDisc=Object.assign({},activeProj().itemDisc||{});
 let cliDisc=Object.assign({},activeProj().cliDisc||{});
+let customPrice=Object.assign({},activeProj().customPrice||{});
 let cliDiscPct=Math.max(0,Math.min(50,Math.round(Number(activeProj().cliDiscPct)||0)));
 function saveProjects(){try{localStorage.setItem('elicor_projects_v1',JSON.stringify(PROJ))}catch(e){}}
 function syncActiveProject(){
@@ -1489,6 +1502,7 @@ function syncActiveProject(){
  p.qty=Object.assign({},qty);
  p.itemDisc=Object.assign({},itemDisc);
  p.cliDisc=Object.assign({},cliDisc);
+ p.customPrice=Object.assign({},customPrice);
  p.discPct=discPct;
  p.cliDiscPct=cliDiscPct;
  const cmEl=$('#cm');if(cmEl)p.cm=cmEl.value;
@@ -1628,17 +1642,29 @@ let clientShow=false;
 try{clientShow=sessionStorage.getItem('elicor_cshow')==='1'}catch(e){}
 const sell=()=>D.items.flatMap(x=>x.v||[x]);
 const sel=()=>sell().filter(x=>qty[x.id]>0);
-const subtotal=()=>sel().reduce((a,x)=>a+pr(x)*qty[x.id],0);
 const hasPrice=x=>!!x&&!x.np&&Number(x.p)>0;
+const hasCustomPrice=x=>!!(MGR&&x&&customPrice[x.id]>0);
+const cartPr=x=>hasCustomPrice(x)?Number(customPrice[x.id]):pr(x);
+const cartHasPrice=x=>hasCustomPrice(x)||hasPrice(x);
+function setCustomPrice(id,val){
+ if(!MGR)return;
+ const x=byId[id];if(!x)return;
+ const s=String(val==null?'':val).trim();
+ const n=Math.round(Number(s));
+ if(!s||!Number.isFinite(n)||n<=0||(hasPrice(x)&&n===pr(x)))delete customPrice[id];
+ else customPrice[id]=n;
+ syncActiveProject();
+}
+const subtotal=()=>sel().reduce((a,x)=>a+cartPr(x)*qty[x.id],0);
 const priceText=x=>hasPrice(x)?money(pr(x)):'По запросу';
-const reqCount=()=>sel().filter(x=>!hasPrice(x)).length;
+const reqCount=()=>sel().filter(x=>!cartHasPrice(x)).length;
 const isAuth=()=>!!(W||MGR||DIZ);
 const isLogged=()=>isAuth()&&!clientShow;
 const showSupplierContacts=()=>MGR||(!!W&&!DIZ&&!clientShow);
 const hideElicor=()=>!MGR&&(DIZ||clientShow);
 let discPct=0;try{discPct=Math.max(0,Math.min(100,Math.round(Number(activeProj().discPct!=null?activeProj().discPct:localStorage.getItem('midea_disc_pct'))||0)))}catch(e){}
 try{localStorage.removeItem('midea_disc')}catch(e){}
-const lineDiscAmt=x=>isAuth()&&hasPrice(x)?Math.round(pr(x)*qty[x.id]*activeLineDiscPct(x)/100):0;
+const lineDiscAmt=x=>isAuth()&&cartHasPrice(x)?Math.round(cartPr(x)*qty[x.id]*activeLineDiscPct(x)/100):0;
 const discount=()=>sel().reduce((a,x)=>a+lineDiscAmt(x),0);
 const total=()=>subtotal()-discount();
 const keepDisc=()=>{try{if(discPct)localStorage.setItem('midea_disc_pct',String(discPct));else localStorage.removeItem('midea_disc_pct')}catch(e){}syncActiveProject()};
@@ -2412,14 +2438,18 @@ function renderBuilder(){
    '</div>';
   }
   const v=chosen.v?variant(chosen):chosen;
+  const host=chosen.baseId&&byId[chosen.baseId]?byId[chosen.baseId]:chosen;
+  const vv=host.v&&host.v.length>1?host.v:null;
   const hp=hasPrice(v);
+  const swHtml=vv?'<div class="bp-sws"><div class="bp-sw-lbl">Цвет: <b class="cname">'+esc(v.k||'')+'</b></div>'+vv.map((z,i)=>'<button type="button" class="sw'+(z.id===v.id?' on':'')+'" style="background:'+esc(z.h||'#ccc')+'" title="'+esc(z.k)+'" aria-label="'+esc(z.k)+'" data-bsw="'+esc(sid)+'|'+esc(z.id)+'|'+i+'"></button>').join('')+'</div>':'';
   return '<div class="bld-slot filled">'+
    '<div class="bld-shd"><div class="bld-cat"><span class="bld-num">✓</span><b>'+esc(cat.name)+'</b></div><button type="button" class="bld-x" data-brmslot="'+esc(sid)+'" title="Убрать категорию" aria-label="Убрать категорию">×</button></div>'+
    '<div class="bld-item">'+
     (v.i?'<img src="'+esc(v.i)+'" alt="'+esc(v.m||chosen.m)+'" data-blb="'+esc(v.i)+'" data-blbt="'+esc(full(v)+' · '+priceText(v))+'">':'')+
     '<div class="bld-info">'+
-     '<a href="#all=1&q='+encodeURIComponent(v.m||chosen.m)+'" class="bld-name" data-bqv="'+esc(chosen.id)+'">'+esc(full(v))+'</a>'+
-     '<div class="bld-meta">'+esc([chosen.f,v.c||chosen.c].filter(Boolean).join(' · '))+'</div>'+
+     '<a href="#all=1&q='+encodeURIComponent(v.m||chosen.m)+'" class="bld-name" data-bqv="'+esc(v.id)+'">'+esc(full(v))+'</a>'+
+     '<div class="bld-meta">'+esc([host.f||chosen.f,v.k||v.c||chosen.c].filter(Boolean).join(' · '))+'</div>'+
+     swHtml+
      '<div class="bld-pr'+(hp?'':' req')+'">'+esc(priceText(v))+'</div>'+
      '<div>'+stockBadge(v)+'</div>'+
     '</div>'+
@@ -2456,18 +2486,37 @@ function openBuilderPicker(slotId){
   const exact=colsAll.find(c=>c.name.toLowerCase()===fCol.toLowerCase())||colsAll.find(c=>c.name.toLowerCase().includes(fCol.toLowerCase()));
   fCol=exact?exact.name:'';
  }
+ const curInit=bldSel[slotId]||'';
+ if(curInit&&byId[curInit]&&byId[curInit].baseId){
+  const h=byId[byId[curInit].baseId];
+  if(h&&h.v){const vi=h.v.findIndex(z=>z.id===curInit);if(vi>=0)picked[h.id]=vi}
+ }
  const ov=document.createElement('div');
  ov.className='mod-ov';
  const renderModal=()=>{
   let list=allCat;
   if(subGrp!=='Все')list=list.filter(x=>x.g===subGrp);
   if(fFirm!=='Все')list=list.filter(x=>x.f===fFirm);
-  if(fStk&&STOCK)list=list.filter(x=>{const q=stockQty(x.v?variant(x):x);return q===null||q>0});
+  if(fStk&&STOCK)list=list.filter(x=>{
+   if(x.v&&x.v.length)return x.v.some(z=>{const q=stockQty(z);return q===null||q>0});
+   const q=stockQty(x);return q===null||q>0;
+  });
   if(fCol)list=list.filter(x=>itemColors(x).some(c=>c.name.toLowerCase()===fCol.toLowerCase()));
+  if(fCol){
+   list.forEach(x=>{
+    if(x.v&&x.v.length){
+     const curV=variant(x);
+     if(!curV||(curV.k||'').trim().toLowerCase()!==fCol.toLowerCase()){
+      const mi=x.v.findIndex(z=>(z.k||'').trim().toLowerCase()===fCol.toLowerCase());
+      if(mi>=0)picked[x.id]=mi;
+     }
+    }
+   });
+  }
   const toks=normSearch(fQ).split(' ').filter(Boolean);
   if(toks.length){
    list=list.filter(x=>{
-    const hay=normSearch(x.m+' '+x.t+' '+(x.f||'')+' '+(x.c||'')+' '+x.d);
+    const hay=normSearch(x.m+' '+x.t+' '+(x.f||'')+' '+(x.c||'')+' '+x.d+(x.v?' '+x.v.map(v=>v.k+' '+(v.m||'')).join(' '):''));
     const comp=hay.replace(/ /g,'');
     return toks.every(t=>hay.includes(t)||comp.includes(t));
    });
@@ -2481,17 +2530,19 @@ function openBuilderPicker(slotId){
 
   const subHtml=cat.subtabs?'<div class="bp-subchips"><button type="button" class="sfchip'+(subGrp==='Все'?' on':'')+'" data-bpsub="Все">Все панели</button>'+cat.subtabs.map(sg=>'<button type="button" class="sfchip'+(subGrp===sg?' on':'')+'" data-bpsub="'+esc(sg)+'">'+esc(sg.replace(' варочные панели',''))+'</button>').join('')+'</div>':'';
   const cardsHtml=list.length?list.map(x=>{
-   const v=x.v?variant(x):x;
-   const isCur=curId===x.id;
+   const vv=x.v||[],v=vv.length?variant(x):x;
+   const isCur=curId===v.id||(!vv.length&&curId===x.id);
    const cs=itemColors(x);
-   const colLbl=cs.length?cs[0].name:(v.c||x.c||'');
-   return '<div class="bp-card'+(isCur?' cur':'')+'">'+
+   const colLbl=vv.length?(v.k||''):(cs.length?cs[0].name:(v.c||x.c||''));
+   const swHtml=vv.length>1?'<div class="bp-sws"><div class="bp-sw-lbl">Цвет: <b class="cname">'+esc(v.k||'')+'</b></div>'+vv.map((z,i)=>'<button type="button" class="sw'+(z.id===v.id?' on':'')+'" style="background:'+esc(z.h||'#ccc')+'" title="'+esc(z.k)+'" aria-label="'+esc(z.k)+'" data-bpsw="'+esc(x.id)+'|'+i+'"></button>').join('')+'</div>':'';
+   return '<div class="bp-card'+(isCur?' cur':'')+'" data-bpxid="'+esc(x.id)+'">'+
     (v.i?'<img src="'+esc(v.i)+'" alt="'+esc(v.m||x.m)+'" data-bplb="'+esc(v.i)+'" data-bplbt="'+esc(full(v)+' · '+priceText(v))+'">':'')+
     '<div class="bp-cbody">'+
-     '<div class="bp-cname" data-bpqv="'+esc(x.id)+'" title="Открыть характеристики">'+esc(full(v))+'</div>'+
+     '<div class="bp-cname" data-bpqv="'+esc(v.id)+'" title="Открыть характеристики">'+esc(full(v))+'</div>'+
      '<div class="bp-cmeta">'+esc([x.f,colLbl].filter(Boolean).join(' · '))+'</div>'+
-     '<div>'+stockBadge(v)+'</div>'+
-     '<div class="bp-cfoot"><span class="bp-cpr">'+esc(priceText(v))+'</span><button type="button" class="bp-cbtn'+(isCur?' cur':'')+'" data-bpchoose="'+esc(x.id)+'">'+(isCur?'✓ Выбрано':'Выбрать')+'</button></div>'+
+     swHtml+
+     '<div class="bp-stkwrap">'+stockBadge(v)+'</div>'+
+     '<div class="bp-cfoot"><span class="bp-cpr">'+esc(priceText(v))+'</span><button type="button" class="bp-cbtn'+(isCur?' cur':'')+'" data-bpchoose="'+esc(v.id)+'">'+(isCur?'✓ Выбрано':'Выбрать')+'</button></div>'+
     '</div></div>';
   }).join(''):'<p style="padding:18px;color:var(--mut);grid-column:1/-1;text-align:center">По выбранным фильтрам моделей нет. Попробуйте сбросить цвет или бренд.</p>';
 
@@ -2533,6 +2584,34 @@ function openBuilderPicker(slotId){
   if(ev.target===ov||ev.target.closest('[data-bpx]')){close();return}
   const sub=ev.target.closest('[data-bpsub]');
   if(sub){subGrp=sub.dataset.bpsub;renderModal();return}
+  const sw=ev.target.closest('[data-bpsw]');
+  if(sw){
+   const [xid,vi]=sw.dataset.bpsw.split('|'),x=byId[xid],i=+vi;
+   if(x&&x.v&&x.v[i]){
+    picked[xid]=i;
+    const v=x.v[i],card=sw.closest('.bp-card'),curId=bldSel[slotId]||'';
+    if(card){
+     const isCur=curId===v.id;
+     card.classList.toggle('cur',isCur);
+     const im=card.querySelector('img');
+     if(im){im.src=v.i;im.alt=v.m||x.m;im.dataset.bplb=v.i;im.dataset.bplbt=full(v)+' · '+priceText(v)}
+     const nm=card.querySelector('.bp-cname');
+     if(nm){nm.textContent=full(v);nm.dataset.bpqv=v.id}
+     const mt=card.querySelector('.bp-cmeta');
+     if(mt)mt.textContent=[x.f,v.k||''].filter(Boolean).join(' · ');
+     const cn=card.querySelector('.cname');
+     if(cn)cn.textContent=v.k||'';
+     const swWrap=card.querySelector('.bp-stkwrap');
+     if(swWrap)swWrap.innerHTML=stockBadge(v);
+     const prEl=card.querySelector('.bp-cpr');
+     if(prEl)prEl.textContent=priceText(v);
+     const btn=card.querySelector('[data-bpchoose]');
+     if(btn){btn.dataset.bpchoose=v.id;btn.classList.toggle('cur',isCur);btn.textContent=isCur?'✓ Выбрано':'Выбрать'}
+     card.querySelectorAll('.sw').forEach((b,j)=>b.classList.toggle('on',j===i));
+    }
+   }
+   return;
+  }
   const lb=ev.target.closest('[data-bplb]');
   if(lb){openLb(lb.dataset.bplb,lb.dataset.bplbt||'');return}
   const qv=ev.target.closest('[data-bpqv]');
@@ -2550,6 +2629,17 @@ function openBuilderPicker(slotId){
 $('#builder').onclick=e=>{
  const bc=e.target.closest('[data-bcol]');if(bc){bldColor=bc.dataset.bcol;saveBuilder();renderBuilder();return}
  const bs=e.target.closest('[data-bstk]');if(bs){bldOnlyStock=!bldOnlyStock;saveBuilder();renderBuilder();return}
+ const bsw=e.target.closest('[data-bsw]');
+ if(bsw){
+  const [sid,vid,vi]=bsw.dataset.bsw.split('|');
+  const v=byId[vid];
+  if(v){
+   bldSel[sid]=vid;
+   if(v.baseId)picked[v.baseId]=+vi;
+   saveBuilder();renderBuilder();
+  }
+  return;
+ }
  const rm=e.target.closest('[data-brmslot]');
  if(rm){
   const sid=rm.dataset.brmslot;
@@ -2776,7 +2866,7 @@ function renderDesktopCart(){
  }
 
  const itemsHtml=a.map(x=>{
-  const q=qty[x.id],hp=hasPrice(x),da=lineDiscAmt(x),net=hp?(pr(x)*q-da):0;
+  const q=qty[x.id],hp=cartHasPrice(x),da=lineDiscAmt(x),net=hp?(cartPr(x)*q-da):0;
   return '<div class="dc-it" data-dcid="'+esc(x.id)+'">'+
    (x.i?'<img src="'+esc(x.i)+'" alt="">':'<div style="width:46px;height:46px;border-radius:7px;background:#fff"></div>')+
    '<div class="dc-info">'+
@@ -3114,6 +3204,7 @@ function switchProject(id){
  qty=Object.assign({},target.qty||{});
  itemDisc=Object.assign({},target.itemDisc||{});
  cliDisc=Object.assign({},target.cliDisc||{});
+ customPrice=Object.assign({},target.customPrice||{});
  discPct=Math.max(0,Math.min(50,Math.round(Number(target.discPct)||0)));
  cliDiscPct=Math.max(0,Math.min(50,Math.round(Number(target.cliDiscPct)||0)));
  $('#cm').value=target.cm||'';
@@ -3128,10 +3219,10 @@ function createProject(){
  if(nm===null)return;
  const clean=nm.trim().slice(0,36)||defName;
  syncActiveProject();
- const np={id:'p_'+Date.now().toString(36),name:clean,qty:{},itemDisc:{},cliDisc:{},cm:'',discPct:0,cliDiscPct:0,updated:Date.now()};
+ const np={id:'p_'+Date.now().toString(36),name:clean,qty:{},itemDisc:{},cliDisc:{},customPrice:{},cm:'',discPct:0,cliDiscPct:0,updated:Date.now()};
  PROJ.list.push(np);
  PROJ.activeId=np.id;
- qty={};itemDisc={};cliDisc={};discPct=0;cliDiscPct=0;$('#cm').value='';
+ qty={};itemDisc={};cliDisc={};customPrice={};discPct=0;cliDiscPct=0;$('#cm').value='';
  try{localStorage.setItem('midea_q','{}');localStorage.removeItem('midea_disc_pct')}catch(e){}
  saveProjects();draw();bar();lines();
  showToast('Создан проект «'+clean+'»');
@@ -3154,6 +3245,7 @@ function deleteActiveProject(){
  qty=Object.assign({},nx.qty||{});
  itemDisc=Object.assign({},nx.itemDisc||{});
  cliDisc=Object.assign({},nx.cliDisc||{});
+ customPrice=Object.assign({},nx.customPrice||{});
  discPct=Math.max(0,Math.min(50,Math.round(Number(nx.discPct)||0)));
  cliDiscPct=Math.max(0,Math.min(50,Math.round(Number(nx.cliDiscPct)||0)));
  $('#cm').value=nx.cm||'';
@@ -3169,7 +3261,7 @@ $('#projbar').onclick=e=>{
 };
 function renderMarginBox(){
  const el=$('#marginbox');if(!el)return;
- const a=sel().filter(hasPrice);
+ const a=sel().filter(cartHasPrice);
  if((!W&&!DIZ)||clientShow||!a.length){el.hidden=true;return}
  if(DIZ){
   let retSum=0,myDscAmt=0,cliDscAmt=0;
@@ -3207,10 +3299,12 @@ function renderMarginBox(){
  }
  let optRaw=0,dscAmt=0,cliRaw=0,cliDscAmt=0;
  a.forEach(x=>{
-  const base=(optPr(x)||retPr(x))*qty[x.id];
+  const opUnit=(MGR&&wholesale()&&hasCustomPrice(x))?Number(customPrice[x.id]):(optPr(x)||retPr(x));
+  const base=opUnit*qty[x.id];
   optRaw+=base;
   dscAmt+=Math.round(base*itemDiscPct(x)/100);
-  const cBase=clientPr(x)*qty[x.id];
+  const clUnit=(MGR&&!wholesale()&&hasCustomPrice(x))?Number(customPrice[x.id]):clientPr(x);
+  const cBase=clUnit*qty[x.id];
   cliRaw+=cBase;
   cliDscAmt+=Math.round(cBase*cliDiscPctOf(x)/100);
  });
@@ -3273,29 +3367,40 @@ function lines(){const a=sel();
  const canEditDisc=isAuth();
  const curBulkPct=isClientDiscView()?cliDiscPct:discPct;
  $('#lines').innerHTML=a.length?a.map(x=>{
-  const hp=hasPrice(x),q=qty[x.id],dp=activeLineDiscPct(x),da=lineDiscAmt(x),lim=activeLineMaxDisc(x);
-  const baseSum=hp?pr(x)*q:0,netSum=baseSum-da;
-  const priceLine=hp?(da>0?'<span class="ln-old">'+money(baseSum)+'</span><span class="ln-new">'+money(netSum)+'</span> · −'+dp+'%':money(pr(x))+' × '+q+' = '+money(baseSum)):'По запросу × '+q;
-  let discCtrl='';
+  const hp=cartHasPrice(x),q=qty[x.id],unitP=cartPr(x),dp=activeLineDiscPct(x),da=lineDiscAmt(x),lim=activeLineMaxDisc(x),isCust=hasCustomPrice(x);
+  const baseSum=hp?unitP*q:0,netSum=baseSum-da;
+  const priceLine=hp?(da>0?'<span class="ln-old">'+money(baseSum)+'</span><span class="ln-new">'+money(netSum)+'</span> · −'+dp+'%':money(unitP)+' × '+q+' = '+money(baseSum)):'По запросу × '+q;
+  let ctrlParts=[];
+  if(MGR){
+   ctrlParts.push('<span class="ln-dlbl">Цена:</span><input class="ln-pinp'+(isCust?' custom':'')+'" type="number" inputmode="numeric" min="0" step="100" data-iprice="'+esc(x.id)+'" value="'+(hp?unitP:'')+'" placeholder="цена" title="Редактировать цену для этого заказа"><span class="ln-dlbl">₽</span>'+(isCust?'<button type="button" class="ln-prst" data-iprst="'+esc(x.id)+'" title="Вернуть цену каталога ('+(hasPrice(x)?money(pr(x)):'По запросу')+')">↺</button>':''));
+  }
   if(canEditDisc&&hp){
    if(!MGR&&lim===0){
-    discCtrl='<div class="ln-drow"><span class="ln-lim fix">'+(clientShow?'Фикс. цена':'🔒 Фикс. цена · без скидки')+'</span></div>';
+    ctrlParts.push('<span class="ln-lim fix">'+(clientShow?'Фикс. цена':'🔒 Фикс. цена · без скидки')+'</span>');
    }else{
     const limBadge=lim===0?'<span class="ln-lim fix">фикс. цена</span>':(lim<DISC_CFG.highMax?'<span class="ln-lim">макс. '+lim+'%</span>':'');
-    discCtrl='<div class="ln-drow"><span class="ln-dlbl">'+(clientShow?'Скидка:':(isClientDiscView()?'Скидка клиенту:':'Скидка:'))+'</span><input class="ln-dinp" type="number" inputmode="numeric" min="0" max="'+(MGR?50:lim)+'" step="1" data-idisc="'+esc(x.id)+'" value="'+(dp||'')+'" placeholder="0"><span class="ln-dlbl">%</span>'+limBadge+'</div>';
+    ctrlParts.push('<span class="ln-dlbl">'+(clientShow?'Скидка:':(isClientDiscView()?'Скидка клиенту:':'Скидка:'))+'</span><input class="ln-dinp" type="number" inputmode="numeric" min="0" max="'+(MGR?50:lim)+'" step="1" data-idisc="'+esc(x.id)+'" value="'+(dp||'')+'" placeholder="0"><span class="ln-dlbl">%</span>'+limBadge);
    }
   }
+  const discCtrl=ctrlParts.length?'<div class="ln-drow">'+ctrlParts.join('')+'</div>':'';
   return '<div class="ln" data-id="'+x.id+'"><div class="ln-l">'+(x.i?'<img class="ln-img" src="'+esc(x.i)+'" alt="">':'')+'<div style="min-width:0"><div class="m">'+esc(full(x))+'</div><div class="t">'+priceLine+'</div>'+discCtrl+'</div></div><div class="q"><button data-a="-1" aria-label="Меньше">−</button><span>'+q+'</span><button data-a="1" aria-label="Больше">+</button></div></div>';
  }).join('')+'<div id="sum">'+sumHtml()+'</div>':'<p style="color:var(--mut)">Пока ничего не выбрано. Вернитесь в каталог и нажмите «В корзину» у нужных позиций.</p>';
  $('#disc').value=curBulkPct||'';$('#disc').disabled=!isAuth()||!a.length;
  renderMarginBox();
  wa()}
-$('#lines').onclick=e=>{const r=e.target.closest('.ln'),b=e.target.closest('button[data-a]');if(r&&b)chg(r.dataset.id,+b.dataset.a)};
+$('#lines').onclick=e=>{
+ const rst=e.target.closest('[data-iprst]');
+ if(rst){delete customPrice[rst.dataset.iprst];syncActiveProject();lines();bar();showToast('Цена возвращена к каталожной');return}
+ const r=e.target.closest('.ln'),b=e.target.closest('button[data-a]');if(r&&b)chg(r.dataset.id,+b.dataset.a);
+};
 $('#lines').onchange=e=>{
+ const pinp=e.target.closest('[data-iprice]');
+ if(pinp){setCustomPrice(pinp.dataset.iprice,pinp.value);lines();bar();return}
  const inp=e.target.closest('[data-idisc]');if(!inp)return;
  setActiveItemDisc(inp.dataset.idisc,inp.value,true);
  lines();bar();
 };
+$('#lines').onkeydown=e=>{if(e.key==='Enter'&&(e.target.matches('[data-iprice]')||e.target.matches('[data-idisc]'))){e.preventDefault();e.target.blur()}};
 $('#disc').oninput=e=>{applyBulkDisc(e.target.value);lines();bar()};
 $('#disc').onblur=e=>{const curP=isClientDiscView()?cliDiscPct:discPct;e.target.value=curP||'';lines();bar()};
 $('#open').onclick=()=>{$('#ord').style.display='block';$('#msg').textContent='';lines();pushNav({ord:true});syncTitle()};
@@ -3305,10 +3410,10 @@ $('#cm').oninput=()=>{syncActiveProject();wa()};
 function orderText(){const a=sel();
  let t='Заказ по каталогу\n\n';
  t+=a.map((x,i)=>{
-  const hp=hasPrice(x),da=lineDiscAmt(x),dp=activeLineDiscPct(x);
+  const hp=cartHasPrice(x),da=lineDiscAmt(x),dp=activeLineDiscPct(x),up=cartPr(x);
   if(!hp)return (i+1)+'. '+full(x)+' — '+qty[x.id]+' × По запросу';
-  const net=pr(x)*qty[x.id]-da;
-  return (i+1)+'. '+full(x)+' — '+qty[x.id]+' × '+money(pr(x))+(da>0?' (−'+dp+'%)':'')+' = '+money(net);
+  const net=up*qty[x.id]-da;
+  return (i+1)+'. '+full(x)+' — '+qty[x.id]+' × '+money(up)+(da>0?' (−'+dp+'%)':'')+' = '+money(net);
  }).join('\n');
  if(reqCount()>0)t+='\n\nПозиции «По запросу»: '+reqCount()+' — стоимость уточнит менеджер.';
  if(discount()>0)t+='\n\nСумма: '+money(subtotal())+'\nСкидка (на согласование): −'+money(discount());
@@ -3360,8 +3465,8 @@ async function makePdf(){
   const p=pics[x.id];if(p){const k=Math.min(16/p.w,20/p.h),w=p.w*k,hh=p.h*k;doc.addImage(p.d,'JPEG',L+8+(16-w)/2,y+1.5+(20-hh)/2,w,hh)}
   let ty=y+5.5;doc.setFont('PF','bold');doc.setFontSize(9.5);t1.forEach(l=>{doc.text(l,L+28,ty);ty+=4.3});
   doc.setFont('PF','normal');doc.setFontSize(8.5);doc.setTextColor(90);t2.forEach(l=>{doc.text(l,L+28,ty);ty+=4.3});doc.setTextColor(0);
-  doc.setFontSize(9.5);doc.text(String(i+1),L,y+5.5);doc.text(String(qty[x.id]),146,y+5.5,{align:'right'});const da=lineDiscAmt(x),dp=activeLineDiscPct(x);doc.text(hasPrice(x)?pm(pr(x))+(da>0?' (−'+dp+'%)':''):'По запросу',172,y+5.5,{align:'right'});
-  doc.setFont('PF','bold');doc.text(hasPrice(x)?pm(pr(x)*qty[x.id]-da):'—',R,y+5.5,{align:'right'});
+  doc.setFontSize(9.5);doc.text(String(i+1),L,y+5.5);doc.text(String(qty[x.id]),146,y+5.5,{align:'right'});const da=lineDiscAmt(x),dp=activeLineDiscPct(x),hp=cartHasPrice(x),up=cartPr(x);doc.text(hp?pm(up)+(da>0?' (−'+dp+'%)':''):'По запросу',172,y+5.5,{align:'right'});
+  doc.setFont('PF','bold');doc.text(hp?pm(up*qty[x.id]-da):'—',R,y+5.5,{align:'right'});
   doc.setDrawColor(215);doc.line(L,y+h-.5,R,y+h-.5);y+=h});
  const dsc=discount(),rq=reqCount();
  if(y+(dsc>0?37:22)+(rq>0?8:0)>284){doc.addPage();y=14}
@@ -3373,7 +3478,7 @@ async function makePdf(){
  return doc.output('blob')}
 
 function makeXlsx(){const X=window.XLSX,a=sel(),n=a.length+1;
- const ws=X.utils.aoa_to_sheet([['Артикул','Наименование','Кол-во','Цена','Скидка, %','Сумма']].concat(a.map(x=>{const hp=hasPrice(x),da=lineDiscAmt(x),dp=da>0?activeLineDiscPct(x):0;return[x.m,full(x),qty[x.id],hp?pr(x):'По запросу',dp,hp?pr(x)*qty[x.id]-da:'По запросу']})));
+ const ws=X.utils.aoa_to_sheet([['Артикул','Наименование','Кол-во','Цена','Скидка, %','Сумма']].concat(a.map(x=>{const hp=cartHasPrice(x),up=cartPr(x),da=lineDiscAmt(x),dp=da>0?activeLineDiscPct(x):0;return[x.m,full(x),qty[x.id],hp?up:'По запросу',dp,hp?up*qty[x.id]-da:'По запросу']})));
  const dsc=discount(),rq=reqCount(),totCell=subtotal()===0&&rq>0?'По запросу':total(),info=[['Дата',new Date().toLocaleDateString('ru-RU')],['Комментарий',$('#cm').value.trim()]];
  if(rq>0)info.push(['Позиции «По запросу»',rq]);
  if(dsc>0){info.push(['Скидка, ₽',dsc]);X.utils.sheet_add_aoa(ws,[['','','','','Сумма',subtotal()],['','','','','Скидка, ₽',dsc],['','','','','Итого',totCell]],{origin:'A'+(n+2)})}
@@ -3399,7 +3504,7 @@ $('#pdf').onclick=run($('#pdf'),'Скачать PDF',async m=>{await ensurePdf()
  const blob=await Promise.race([makePdf(),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),45000))]);await giveFile(blob,fname('pdf'),m)});
 $('#xls').onclick=run($('#xls'),'Скачать Excel',async m=>{await ensureXlsx();if(!window.XLSX)throw new Error('нет модуля Excel');await giveFile(makeXlsx(),fname('xlsx'),m)});
 
-$('#clr').onclick=()=>{if(!sel().length)return;if(!confirm('Очистить корзину? Все выбранные позиции будут удалены.'))return;qty={};itemDisc={};cliDisc={};discPct=0;cliDiscPct=0;keepDisc();$('#disc').value='';keep();draw();bar();lines()};
+$('#clr').onclick=()=>{if(!sel().length)return;if(!confirm('Очистить корзину? Все выбранные позиции будут удалены.'))return;qty={};itemDisc={};cliDisc={};customPrice={};discPct=0;cliDiscPct=0;keepDisc();$('#disc').value='';keep();draw();bar();lines()};
 $('#kp').onclick=()=>{if(!sel().length){$('#msg').textContent='Сначала выберите позиции в каталоге.';return}openUnifiedKpModal()};
 
 // ===== MANAGER WHOLESALE SUITE (#1 Brand Price List PDF & Excel w/ Photos, #2 Wholesale KP + WA + 1C, #4 Sets PDF Booklet) =====
@@ -3892,10 +3997,13 @@ function kpComputeTotals(mode){
  const a=sel();
  let rawSum=0,netSum=0,retSum=0,reqCnt=0;
  const rows=a.map(x=>{
-  const q=qty[x.id],hp=hasPrice(x);
+  const q=qty[x.id],hp=cartHasPrice(x);
   let base=0,dp=0;
   if(hp){
-   if(isB2B){
+   if(MGR&&hasCustomPrice(x)){
+    base=Number(customPrice[x.id]);
+    dp=isB2B?(itemDiscPct(x)||(!useW?cliDiscPctOf(x):0)):cliDiscPctOf(x);
+   }else if(isB2B){
     base=optPr(x)||retPr(x);
     dp=itemDiscPct(x)||(!useW?cliDiscPctOf(x):0);
    }else if(eff==='markup'&&!DIZ&&W&&wl.markup>=MIN_MARKUP&&optPr(x)>0){
